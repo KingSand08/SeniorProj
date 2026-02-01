@@ -11,3 +11,8 @@ run_config:
 --------------------------------------------------
 Training for model (dataset properties of: # of files: 24576, Train Partition: 90.00%, Test Partition: 0.00%, Val Partition: 10.00%)
 Epoch 1:
+[0:00:32] TRAINING SET     | Acc: 24.60% | Precision: 0.246 | F1-Score: 0.114 | Recall Score: 0.143 | Loss: 2.1187
+[0:00:02] VALIDATION SET   | Acc: 24.25% | Precision: 0.242 | F1-Score: 0.085 | Recall Score: 0.134 | Loss: 2.0142
+[0:00:34.446332]
+-------------------------------------------
+Epoch 2:
