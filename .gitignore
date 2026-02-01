@@ -8,3 +8,4 @@
 # Tone AI Data Files
 training data/files
 *.pt
+.ipynb_checkpoints
