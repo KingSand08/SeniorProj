@@ -1,0 +1,13 @@
+run_started: 2026-02-01T14:07:16
+metrics: loss, acc, precision, f1_macro, recall_macro, val_loss (early stop monitor)
+early_stopping: patience=4, min_delta=0.0
+run_config:
+  lr: 9.323621351781485e-05
+  weight_decay: 7.510418138777534e-05
+  dropout_p: 0.46974947078209456
+  hidden_dim: 256
+  label_smoothing: 0.00884925020519195
+  optimizer: SGD
+--------------------------------------------------
+Training for model (dataset properties of: # of files: 24576, Train Partition: 90.00%, Test Partition: 0.00%, Val Partition: 10.00%)
+Epoch 1:

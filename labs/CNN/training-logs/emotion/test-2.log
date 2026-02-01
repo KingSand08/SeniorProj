@@ -1,0 +1,47 @@
+run_started: 2026-02-01T13:57:05
+metrics: loss, acc, precision, f1_macro, recall_macro, val_loss (early stop monitor)
+early_stopping: patience=4, min_delta=0.0
+run_config:
+  lr: 4.091220574443785e-05
+  weight_decay: 4.982752357076433e-08
+  dropout_p: 0.14607232426760908
+  hidden_dim: 256
+  label_smoothing: 0.019967378215835975
+  optimizer: AdamW
+--------------------------------------------------
+Training for model (dataset properties of: # of files: 24576, Train Partition: 90.00%, Test Partition: 0.00%, Val Partition: 10.00%)
+Epoch 1:
+[0:00:32] TRAINING SET     | Acc: 26.02% | Precision: 0.260 | F1-Score: 0.143 | Recall Score: 0.161 | Loss: 2.2881
+[0:00:02] VALIDATION SET   | Acc: 27.71% | Precision: 0.277 | F1-Score: 0.180 | Recall Score: 0.210 | Loss: 1.9303
+[0:00:34.964180]
+-------------------------------------------
+Epoch 2:
+[0:00:32] TRAINING SET     | Acc: 32.89% | Precision: 0.329 | F1-Score: 0.265 | Recall Score: 0.279 | Loss: 1.8102
+[0:00:02] VALIDATION SET   | Acc: 32.79% | Precision: 0.328 | F1-Score: 0.260 | Recall Score: 0.287 | Loss: 1.8137
+[0:00:35.032590]
+-------------------------------------------
+Epoch 3:
+[0:00:32] TRAINING SET     | Acc: 36.54% | Precision: 0.365 | F1-Score: 0.326 | Recall Score: 0.328 | Loss: 1.7101
+[0:00:02] VALIDATION SET   | Acc: 34.13% | Precision: 0.341 | F1-Score: 0.283 | Recall Score: 0.307 | Loss: 1.8260
+early_stop_counter: 1/4
+[0:00:34.918550]
+-------------------------------------------
+Epoch 4:
+[0:00:32] TRAINING SET     | Acc: 39.39% | Precision: 0.394 | F1-Score: 0.366 | Recall Score: 0.362 | Loss: 1.6410
+[0:00:02] VALIDATION SET   | Acc: 35.07% | Precision: 0.351 | F1-Score: 0.299 | Recall Score: 0.314 | Loss: 1.8354
+early_stop_counter: 2/4
+[0:00:34.992337]
+-------------------------------------------
+Epoch 5:
+[0:00:33] TRAINING SET     | Acc: 41.80% | Precision: 0.418 | F1-Score: 0.395 | Recall Score: 0.389 | Loss: 1.5763
+[0:00:02] VALIDATION SET   | Acc: 35.31% | Precision: 0.353 | F1-Score: 0.303 | Recall Score: 0.320 | Loss: 1.8643
+early_stop_counter: 3/4
+[0:00:35.153481]
+-------------------------------------------
+Epoch 6:
+[0:00:33] TRAINING SET     | Acc: 44.38% | Precision: 0.444 | F1-Score: 0.423 | Recall Score: 0.414 | Loss: 1.5178
+[0:00:02] VALIDATION SET   | Acc: 34.58% | Precision: 0.346 | F1-Score: 0.297 | Recall Score: 0.314 | Loss: 1.9234
+early_stop_counter: 4/4
+EARLY STOP: no val_loss improvement for 4 epochs.
+restored_best: epoch=2 best_val_loss=1.813668 best_val_f1=0.260038
+[0:03:30.348461] Finished Training
