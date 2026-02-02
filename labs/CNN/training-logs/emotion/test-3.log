@@ -1,0 +1,25 @@
+run_started: 2026-02-01T23:18:44
+metrics: loss, acc, precision, f1_macro, recall_macro, val_loss (early stop monitor)
+early_stopping: patience=3, min_delta=0.0
+run_config:
+  trail.number: 3
+  lr: 1.640928673064794e-05
+  weight_decay: 7.122305833333853e-08
+  dropout_p: 0.03252579649263976
+  hidden_dim: 128
+  label_smoothing: 0.03046137691733707
+  optimizer: AdamW
+--------------------------------------------------
+Training for model (dataset properties of: # of files: 24576, Train Partition: 90.00%, Test Partition: 0.00%, Val Partition: 10.00%)
+[Train 3] Epoch 1:
+[0:00:34] TRAINING SET     | Acc: 24.50% | Precision: 0.245  | Recall Score: 0.156 | F1-Score: 0.140 | Loss: 2.5910
+[0:00:02] VALIDATION SET   | Acc: 25.59% | Precision: 0.256 | Recall Score: 0.154 | F1-Score: 0.121 | Loss: 2.0093
+[0:00:37.510067][Best Epoch: 1 (val_loss: 2.0093) (val_f1: 0.1211)] Epoch 1 Finished
+-------------------------------------------
+[Train 3] Epoch 2:
+[0:00:34] TRAINING SET     | Acc: 29.30% | Precision: 0.293  | Recall Score: 0.184 | F1-Score: 0.171 | Loss: 1.9168
+[0:00:02] VALIDATION SET   | Acc: 26.00% | Precision: 0.260 | Recall Score: 0.163 | F1-Score: 0.139 | Loss: 2.0193
+EARLY STOP COUNTER (1/3)
+[0:00:37.451551][Best Epoch: 1 (val_loss: 2.0093) (val_f1: 0.1211)] Epoch 2 Finished
+-------------------------------------------
+[Train 3] Epoch 3:

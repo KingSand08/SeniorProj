@@ -185,7 +185,10 @@ def train(
     early_stop_patience=4,
     early_stop_min_delta=0.0,
     train_num:int = -1,
-    class_names=None
+    class_names=None,
+    hard_early_stop = True,
+    hard_early_stop_loss_lim = 2.1,
+    hard_early_stop_epoch_lim = 4,
 ):
     training_start_time = time.time()
     history = []
@@ -231,15 +234,15 @@ def train(
     best_epoch = None
     best_state = None
     bad_epochs = 0
-    last_val_state = None 
+    last_val_state = None
 
     # Training Sequence
-    for i in tqdm(range(epochs), desc="Epoch Progress", leave=False):
+    for cur_epoch in tqdm(range(epochs), desc="Epoch Progress", leave=False):
         epoch_start_time = time.time()
         if train_num != -1:
-            _log(f"[Train {train_num}] Epoch {i+1}:")
+            _log(f"[Train {train_num}] Epoch {cur_epoch+1}:")
         else:
-            _log(f"Epoch {i+1}:")
+            _log(f"Epoch {cur_epoch+1}:")
 
         # Train Epoch Handling
         start_time = time.time()
@@ -262,7 +265,7 @@ def train(
                 best_val_state = val_m
                 best_cm = cm
                 best_train_state_at_best_val_state = train_m
-                best_epoch = i + 1
+                best_epoch = cur_epoch + 1
                 best_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
                 bad_epochs = 0
             elif last_val_state is not None and (val_loss - last_val_state["loss"]) > early_stop_min_delta:
@@ -271,7 +274,7 @@ def train(
             if bad_epochs > 0:
                 _log(f"EARLY STOP COUNTER ({bad_epochs}/{early_stop_patience})")
             
-            if bad_epochs >= early_stop_patience:
+            if hard_early_stop and ((bad_epochs >= early_stop_patience) or (cur_epoch > hard_early_stop_epoch_lim and val_m["loss"] > hard_early_stop_loss_lim)):
                 _log(f"EARLY STOP ACTIVATED: no val_loss improvement for {early_stop_patience} epochs.")
                 break
 
@@ -279,7 +282,7 @@ def train(
 
         epoch_end_time = time.time()
         epoch_duration = timedelta(seconds=epoch_end_time - epoch_start_time)
-        _log(f"[{epoch_duration}][Best Epoch: {best_epoch} (val_loss: {best_val_state['loss']:.4f}) (val_f1: {best_val_state['f1']:.4f})] Epoch {i+1} Finished")
+        _log(f"[{epoch_duration}][Best Epoch: {best_epoch} (val_loss: {best_val_state['loss']:.4f}) (val_f1: {best_val_state['f1']:.4f})] Epoch {cur_epoch+1} Finished")
         _log("-------------------------------------------")
 
     if best_state is not None:
@@ -300,7 +303,7 @@ def train(
         "best_train_loss": best_train_state_at_best_val_state["loss"],
     }
     
-    row = {"epoch": i + 1, "train": train_m}
+    row = {"epoch": cur_epoch + 1, "train": train_m}
     row["train"] = train_m
     if dataloader_val is not None:
         row["val"] = val_m
