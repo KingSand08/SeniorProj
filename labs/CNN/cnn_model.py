@@ -153,7 +153,7 @@ def train(
     run_config=None,
     early_stop_patience=4,
     early_stop_min_delta=0.0,
-    train_num:int = None,
+    train_num:int = -1,
 ):
     training_start_time = time.time()
     history = []
@@ -193,14 +193,17 @@ def train(
     # Early stopping state (val_loss)
     best_val_loss = float("inf")
     best_val_f1_at_best_loss = None
+    best_val_state = None
+    best_train_state_at_best_val_state = None 
     best_epoch = None
     best_state = None
     bad_epochs = 0
+    last_val_state = None 
 
     # Training Sequence
     for i in tqdm(range(epochs), desc="Epoch Progress", leave=False):
         epoch_start_time = time.time()
-        if train_num:
+        if train_num != -1:
             _log(f"[Train {train_num}] Epoch {i+1}:")
         else:
             _log(f"Epoch {i+1}:")
@@ -210,7 +213,7 @@ def train(
         train_m = train_single_epoch(model, loss_fn, optimizer, device, dataloader, metrics, prof)
         end_time = time.time()
         duration = timedelta(seconds=end_time - start_time)
-        _log(f"[{str(duration).split('.')[0]}] TRAINING SET     | Acc: {train_m['acc']*100:.2f}% | Precision: {train_m['precision']:.3f} | F1-Score: {train_m['f1']:.3f} | Recall Score: {train_m['recall']:.3f} | Loss: {train_m['loss']:.4f}")
+        _log(f"[{str(duration).split('.')[0]}] TRAINING SET     | Acc: {train_m['acc']*100:.2f}% | Precision: {train_m['precision']:.3f}  | Recall Score: {train_m['recall']:.3f} | F1-Score: {train_m['f1']:.3f} | Loss: {train_m['loss']:.4f}")
 
         # Evaluation Epoch Handling
         if dataloader_val is not None:
@@ -218,40 +221,52 @@ def train(
             val_m = _eval_epoch(model, loss_fn, device, dataloader_val, metrics, split_name="VAL")
             end_time = time.time()
             duration = timedelta(seconds=end_time - start_time)
-            _log(f"[{str(duration).split('.')[0]}] VALIDATION SET   | Acc: {val_m['acc']*100:.2f}% | Precision: {val_m['precision']:.3f} | F1-Score: {val_m['f1']:.3f} | Recall Score: {val_m['recall']:.3f} | Loss: {val_m['loss']:.4f}")
+            _log(f"[{str(duration).split('.')[0]}] VALIDATION SET   | Acc: {val_m['acc']*100:.2f}% | Precision: {val_m['precision']:.3f} | Recall Score: {val_m['recall']:.3f} | F1-Score: {val_m['f1']:.3f} | Loss: {val_m['loss']:.4f}")
             
             val_loss = float(val_m["loss"])
-            improved = (best_val_loss - val_loss) > early_stop_min_delta
-            if improved:
-                best_val_loss = val_loss
-                best_val_f1_at_best_loss = float(val_m["f1"])
+                
+            if best_val_state is None or (best_val_state["loss"] - val_loss) > early_stop_min_delta:
+                best_val_state = val_m
+                best_train_state_at_best_val_state = train_m
                 best_epoch = i + 1
                 best_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
                 bad_epochs = 0
-            else:
+            elif last_val_state is not None and (val_loss - last_val_state["loss"]) > early_stop_min_delta:
                 bad_epochs += 1
-                _log(f"early_stop_counter: {bad_epochs}/{early_stop_patience}")
+                _log(f"EARLY STOP COUNTER ({bad_epochs}/{early_stop_patience})")
+            
+            else:
+                bad_epochs = 0
             
             if bad_epochs >= early_stop_patience:
-                _log(f"EARLY STOP: no val_loss improvement for {early_stop_patience} epochs.")
+                _log(f"EARLY STOP ACTIVATED: no val_loss improvement for {early_stop_patience} epochs.")
                 break
+
+            last_val_state = val_m
 
         epoch_end_time = time.time()
         epoch_duration = timedelta(seconds=epoch_end_time - epoch_start_time)
-        _log(f"[{epoch_duration}]")
+        _log(f"[{epoch_duration}][Best Epoch: {best_epoch} (val_loss: {best_val_state['loss']:.4f}) (val_f1: {best_val_state['f1']:.4f})] Epoch {i+1} Finished")
         _log("-------------------------------------------")
 
     if best_state is not None:
         model.load_state_dict(best_state)
-        _log(f"restored_best: epoch={best_epoch} best_val_loss={best_val_loss:.6f} best_val_f1={best_val_f1_at_best_loss:.6f}")
-    
+        _log(f"Restored to Best Epoch: Epoch {best_epoch}:\nBEST VALIDATION STATE:\nBest Acc: {best_val_state['acc']*100:.2f}% | Best Precision: {best_val_state['precision']:.3f} | Best Recall Score: {best_val_state['']:.3f} | Best F1-Score: {best_val_state['f1']:.3f} | Best Loss: {best_val_state['loss']:.4f}\nBEST TRAINING STATE:\nBest Acc: {best_train_state_at_best_val_state['acc']*100:.2f}% | Best Precision: {best_train_state_at_best_val_state['precision']:.3f} | Best Recall Score: {best_train_state_at_best_val_state['recall']:.3f} | Best F1-Score: {best_train_state_at_best_val_state['f1']:.3f} | Best Loss: {best_train_state_at_best_val_state['loss']:.4f}")
+            
     summary = {
         "best_epoch": best_epoch,
-        "best_val_loss": best_val_loss if dataloader_val is not None else None,
-        "best_val_f1": best_val_f1_at_best_loss if dataloader_val is not None else None,
+        "best_val_acc": best_val_state["acc"] if dataloader_val is not None else None,
+        "best_val_precision": best_val_state["precision"] if dataloader_val is not None else None,
+        "best_val_f1": best_val_state["f1"] if dataloader_val is not None else None,
+        "best_val_recall": best_val_state["recall"] if dataloader_val is not None else None,
+        "best_val_loss": best_val_state["loss"] if dataloader_val is not None else None,
+        "best_train_acc": best_train_state_at_best_val_state["acc"],
+        "best_train_precision": best_train_state_at_best_val_state["precision"],
+        "best_train_f1": best_train_state_at_best_val_state["f1"],
+        "best_train_recall": best_train_state_at_best_val_state["recall"],
+        "best_train_loss": best_train_state_at_best_val_state["loss"],
     }
     
-
     row = {"epoch": i + 1, "train": train_m}
     row["train"] = train_m
     if dataloader_val is not None:
