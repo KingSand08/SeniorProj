@@ -251,7 +251,7 @@ def train(
 
     if best_state is not None:
         model.load_state_dict(best_state)
-        _log(f"Restored to Best Epoch: Epoch {best_epoch}:\nBEST VALIDATION STATE:\nBest Acc: {best_val_state['acc']*100:.2f}% | Best Precision: {best_val_state['precision']:.3f} | Best Recall Score: {best_val_state['']:.3f} | Best F1-Score: {best_val_state['f1']:.3f} | Best Loss: {best_val_state['loss']:.4f}\nBEST TRAINING STATE:\nBest Acc: {best_train_state_at_best_val_state['acc']*100:.2f}% | Best Precision: {best_train_state_at_best_val_state['precision']:.3f} | Best Recall Score: {best_train_state_at_best_val_state['recall']:.3f} | Best F1-Score: {best_train_state_at_best_val_state['f1']:.3f} | Best Loss: {best_train_state_at_best_val_state['loss']:.4f}")
+        _log(f"Restored to Best Epoch: Epoch {best_epoch}:\nBEST VALIDATION STATE:\nBest Acc: {best_val_state['acc']*100:.2f}% | Best Precision: {best_val_state['precision']:.3f} | Best Recall Score: {best_val_state['recall']:.3f} | Best F1-Score: {best_val_state['f1']:.3f} | Best Loss: {best_val_state['loss']:.4f}\nBEST TRAINING STATE:\nBest Acc: {best_train_state_at_best_val_state['acc']*100:.2f}% | Best Precision: {best_train_state_at_best_val_state['precision']:.3f} | Best Recall Score: {best_train_state_at_best_val_state['recall']:.3f} | Best F1-Score: {best_train_state_at_best_val_state['f1']:.3f} | Best Loss: {best_train_state_at_best_val_state['loss']:.4f}")
             
     summary = {
         "best_epoch": best_epoch,
