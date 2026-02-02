@@ -1,0 +1,120 @@
+run_started: 2026-02-02T04:05:01
+metrics: loss, acc, precision, f1_macro, recall_macro, val_loss (early stop monitor)
+early_stopping: patience=3, min_delta=0.0
+run_config:
+  trail.number: 46
+  lr: 9.356026473460021e-05
+  weight_decay: 1.3778536058171988e-08
+  dropout_p: 0.4582664347831222
+  hidden_dim: 64
+  label_smoothing: 0.06634431080856669
+  optimizer: Adam
+--------------------------------------------------
+Training for model (dataset properties of: # of files: 24576, Train Partition: 90.00%, Test Partition: 0.00%, Val Partition: 10.00%)
+[Train 46] Epoch 1:
+[0:00:33] TRAINING SET     | Acc: 25.84% | Precision: 0.258  | Recall Score: 0.167 | F1-Score: 0.153 | Loss: 2.1947
+[0:00:02] VALIDATION SET   | Acc: 28.56% | Precision: 0.286 | Recall Score: 0.238 | F1-Score: 0.181 | Loss: 1.9112
+[0:00:35.791996][Best Epoch: 1 (val_loss: 1.9112) (val_f1: 0.1815)] Epoch 1 Finished
+-------------------------------------------
+[Train 46] Epoch 2:
+[0:00:33] TRAINING SET     | Acc: 31.99% | Precision: 0.320  | Recall Score: 0.276 | F1-Score: 0.265 | Loss: 1.8586
+[0:00:02] VALIDATION SET   | Acc: 32.47% | Precision: 0.325 | Recall Score: 0.283 | F1-Score: 0.252 | Loss: 1.8151
+[0:00:35.900042][Best Epoch: 2 (val_loss: 1.8151) (val_f1: 0.2523)] Epoch 2 Finished
+-------------------------------------------
+[Train 46] Epoch 3:
+[0:00:33] TRAINING SET     | Acc: 35.02% | Precision: 0.350  | Recall Score: 0.308 | F1-Score: 0.306 | Loss: 1.7827
+[0:00:02] VALIDATION SET   | Acc: 35.31% | Precision: 0.353 | Recall Score: 0.310 | F1-Score: 0.291 | Loss: 1.7702
+[0:00:35.894923][Best Epoch: 3 (val_loss: 1.7702) (val_f1: 0.2908)] Epoch 3 Finished
+-------------------------------------------
+[Train 46] Epoch 4:
+[0:00:33] TRAINING SET     | Acc: 38.19% | Precision: 0.382  | Recall Score: 0.344 | F1-Score: 0.344 | Loss: 1.7319
+[0:00:02] VALIDATION SET   | Acc: 36.17% | Precision: 0.362 | Recall Score: 0.325 | F1-Score: 0.303 | Loss: 1.7544
+[0:00:35.866898][Best Epoch: 4 (val_loss: 1.7544) (val_f1: 0.3031)] Epoch 4 Finished
+-------------------------------------------
+[Train 46] Epoch 5:
+[0:00:33] TRAINING SET     | Acc: 39.85% | Precision: 0.398  | Recall Score: 0.363 | F1-Score: 0.364 | Loss: 1.6944
+[0:00:02] VALIDATION SET   | Acc: 37.39% | Precision: 0.374 | Recall Score: 0.337 | F1-Score: 0.319 | Loss: 1.7421
+[0:00:35.791448][Best Epoch: 5 (val_loss: 1.7421) (val_f1: 0.3193)] Epoch 5 Finished
+-------------------------------------------
+[Train 46] Epoch 6:
+[0:00:33] TRAINING SET     | Acc: 41.74% | Precision: 0.417  | Recall Score: 0.381 | F1-Score: 0.384 | Loss: 1.6560
+[0:00:02] VALIDATION SET   | Acc: 40.07% | Precision: 0.401 | Recall Score: 0.366 | F1-Score: 0.361 | Loss: 1.7150
+[0:00:35.876595][Best Epoch: 6 (val_loss: 1.7150) (val_f1: 0.3606)] Epoch 6 Finished
+-------------------------------------------
+[Train 46] Epoch 7:
+[0:00:33] TRAINING SET     | Acc: 43.56% | Precision: 0.436  | Recall Score: 0.403 | F1-Score: 0.407 | Loss: 1.6248
+[0:00:02] VALIDATION SET   | Acc: 41.74% | Precision: 0.417 | Recall Score: 0.399 | F1-Score: 0.390 | Loss: 1.7386
+EARLY STOP COUNTER (1/3)
+[0:00:35.838329][Best Epoch: 6 (val_loss: 1.7150) (val_f1: 0.3606)] Epoch 7 Finished
+-------------------------------------------
+[Train 46] Epoch 8:
+[0:00:33] TRAINING SET     | Acc: 45.65% | Precision: 0.456  | Recall Score: 0.423 | F1-Score: 0.430 | Loss: 1.5939
+[0:00:02] VALIDATION SET   | Acc: 41.90% | Precision: 0.419 | Recall Score: 0.401 | F1-Score: 0.396 | Loss: 1.7484
+EARLY STOP COUNTER (2/3)
+[0:00:35.902737][Best Epoch: 6 (val_loss: 1.7150) (val_f1: 0.3606)] Epoch 8 Finished
+-------------------------------------------
+[Train 46] Epoch 9:
+[0:00:33] TRAINING SET     | Acc: 46.85% | Precision: 0.468  | Recall Score: 0.438 | F1-Score: 0.445 | Loss: 1.5636
+[0:00:02] VALIDATION SET   | Acc: 42.35% | Precision: 0.424 | Recall Score: 0.397 | F1-Score: 0.392 | Loss: 1.6982
+[0:00:35.842702][Best Epoch: 9 (val_loss: 1.6982) (val_f1: 0.3925)] Epoch 9 Finished
+-------------------------------------------
+[Train 46] Epoch 10:
+[0:00:33] TRAINING SET     | Acc: 48.71% | Precision: 0.487  | Recall Score: 0.455 | F1-Score: 0.464 | Loss: 1.5243
+[0:00:02] VALIDATION SET   | Acc: 42.11% | Precision: 0.421 | Recall Score: 0.397 | F1-Score: 0.398 | Loss: 1.7053
+EARLY STOP COUNTER (1/3)
+[0:00:35.860958][Best Epoch: 9 (val_loss: 1.6982) (val_f1: 0.3925)] Epoch 10 Finished
+-------------------------------------------
+[Train 46] Epoch 11:
+[0:00:33] TRAINING SET     | Acc: 50.16% | Precision: 0.502  | Recall Score: 0.471 | F1-Score: 0.480 | Loss: 1.4951
+[0:00:02] VALIDATION SET   | Acc: 42.84% | Precision: 0.428 | Recall Score: 0.406 | F1-Score: 0.412 | Loss: 1.7279
+EARLY STOP COUNTER (2/3)
+[0:00:35.875657][Best Epoch: 9 (val_loss: 1.6982) (val_f1: 0.3925)] Epoch 11 Finished
+-------------------------------------------
+[Train 46] Epoch 12:
+[0:00:33] TRAINING SET     | Acc: 51.43% | Precision: 0.514  | Recall Score: 0.487 | F1-Score: 0.496 | Loss: 1.4689
+[0:00:02] VALIDATION SET   | Acc: 43.25% | Precision: 0.432 | Recall Score: 0.414 | F1-Score: 0.416 | Loss: 1.7703
+EARLY STOP COUNTER (3/3)
+EARLY STOP ACTIVATED: no val_loss improvement for 3 epochs.
+Restored to Best Epoch: Epoch 9:
+BEST VALIDATION STATE:
+Best Acc: 42.35% | Best Precision: 0.424 | Best Recall Score: 0.397 | Best F1-Score: 0.392 | Best Loss: 1.6982
+BEST TRAINING STATE:
+Best Acc: 46.85% | Best Precision: 0.468 | Best Recall Score: 0.438 | Best F1-Score: 0.445 | Best Loss: 1.5636
+[0:07:10.284063] Finished Training
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-
+CONFUSION MATRIX (raw counts):
+target\pred    Neutral      Joy    Trust     Fear Surprise  Sadness  Disgust    Anger Anticipation
+Neutral            106       60        2       17        1       29        9        3        1
+Joy                 13      398       29       47        3        3        5       28        2
+Trust               14      174       76       41       13        0        2        3        9
+Fear                15      133       30      149       20       50       15       22        1
+Surprise             5       84       38       68       40        0        4        4        1
+Sadness              6        4        0        8        0       91       12        1        0
+Disgust             12       55       25       31        9       31       53       15        1
+Anger                9       61       13       18        8        1       10      111        1
+Anticipation         7       48       16        9        5        0        3        0       17
+------------------------------------------------------
+CONFUSION MATRIX (normalized by recall; rows sum to 1):
+target\pred    Neutral      Joy    Trust     Fear Surprise  Sadness  Disgust    Anger Anticipation
+Neutral          0.465    0.263    0.009    0.075    0.004    0.127    0.039    0.013    0.004
+Joy              0.025    0.754    0.055    0.089    0.006    0.006    0.009    0.053    0.004
+Trust            0.042    0.524    0.229    0.123    0.039    0.000    0.006    0.009    0.027
+Fear             0.034    0.306    0.069    0.343    0.046    0.115    0.034    0.051    0.002
+Surprise         0.020    0.344    0.156    0.279    0.164    0.000    0.016    0.016    0.004
+Sadness          0.049    0.033    0.000    0.066    0.000    0.746    0.098    0.008    0.000
+Disgust          0.052    0.237    0.108    0.134    0.039    0.134    0.228    0.065    0.004
+Anger            0.039    0.263    0.056    0.078    0.034    0.004    0.043    0.478    0.004
+Anticipation     0.067    0.457    0.152    0.086    0.048    0.000    0.029    0.000    0.162
+------------------------------------------------------
+CONFUSION MATRIX (normalized by precision; cols sum to 1):
+target\pred    Neutral      Joy    Trust     Fear Surprise  Sadness  Disgust    Anger Anticipation
+Neutral          0.567    0.059    0.009    0.044    0.010    0.141    0.080    0.016    0.030
+Joy              0.070    0.391    0.127    0.121    0.030    0.015    0.044    0.150    0.061
+Trust            0.075    0.171    0.332    0.106    0.131    0.000    0.018    0.016    0.273
+Fear             0.080    0.131    0.131    0.384    0.202    0.244    0.133    0.118    0.030
+Surprise         0.027    0.083    0.166    0.175    0.404    0.000    0.035    0.021    0.030
+Sadness          0.032    0.004    0.000    0.021    0.000    0.444    0.106    0.005    0.000
+Disgust          0.064    0.054    0.109    0.080    0.091    0.151    0.469    0.080    0.030
+Anger            0.048    0.060    0.057    0.046    0.081    0.005    0.088    0.594    0.030
+Anticipation     0.037    0.047    0.070    0.023    0.051    0.000    0.027    0.000    0.515
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-
