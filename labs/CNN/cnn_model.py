@@ -4,6 +4,7 @@ from datetime import timedelta, datetime
 import torch as pt
 from torch import nn
 from torchsummary import summary
+from ignite.metrics import ConfusionMatrix
 # from sklearn.metrics import accuracy_score, f1_score, recall_score
 import numpy as np
 from tqdm.notebook import tqdm
@@ -48,6 +49,31 @@ class CNNNetwork(nn.Module):
         x=self.dropout(x)
         logits=self.linear2(x)
         return logits
+
+
+
+def _format_cm(cm: pt.Tensor, class_names=None) -> str:
+    cm = cm.detach().cpu()
+    n = cm.shape[0]
+    names = class_names if class_names is not None else [str(i) for i in range(n)]
+
+    # widen left column if labels are longer than 12 chars
+    left_w = max(12, max(len(str(x)) for x in names) + 2)
+
+    is_float = pt.is_floating_point(cm)
+
+    lines = []
+    header = "target\\pred".ljust(left_w) + " ".join([str(name).rjust(8) for name in names])
+    lines.append(header)
+
+    for i, name in enumerate(names):
+        if is_float:
+            row = " ".join([f"{float(v):8.3f}" for v in cm[i]])
+        else:
+            row = " ".join([str(int(v)).rjust(8) for v in cm[i]])
+        lines.append(str(name).ljust(left_w) + row)
+
+    return "\n".join(lines)
 
 
 
@@ -125,7 +151,8 @@ def _eval_epoch(
             metrics["precision"].update(logits, target)
             metrics["f1_score"].update(logits, target)
             metrics["recall"].update(logits, target)
-
+            metrics["confusion_matrix"].update((logits, target))
+            
         eval_epoch_res = {
             "loss": float(metrics["avg_loss"].compute().item()),
             "acc": float(metrics["accuracy"].compute().item()),
@@ -133,9 +160,13 @@ def _eval_epoch(
             "f1": float(metrics["f1_score"].compute().item()),
             "recall": float(metrics["recall"].compute().item()),
         }
+        
+        cm = metrics["confusion_matrix"].compute()
+        
         for m in metrics.values():
             m.reset()
-        return eval_epoch_res
+        
+        return eval_epoch_res, cm
 
 
 def train(
@@ -154,6 +185,7 @@ def train(
     early_stop_patience=4,
     early_stop_min_delta=0.0,
     train_num:int = -1,
+    class_names=None
 ):
     training_start_time = time.time()
     history = []
@@ -195,6 +227,7 @@ def train(
     best_val_f1_at_best_loss = None
     best_val_state = None
     best_train_state_at_best_val_state = None 
+    best_cm = None
     best_epoch = None
     best_state = None
     bad_epochs = 0
@@ -218,7 +251,7 @@ def train(
         # Evaluation Epoch Handling
         if dataloader_val is not None:
             start_time = time.time()
-            val_m = _eval_epoch(model, loss_fn, device, dataloader_val, metrics, split_name="VAL")
+            val_m, cm = _eval_epoch(model, loss_fn, device, dataloader_val, metrics, split_name="VAL")
             end_time = time.time()
             duration = timedelta(seconds=end_time - start_time)
             _log(f"[{str(duration).split('.')[0]}] VALIDATION SET   | Acc: {val_m['acc']*100:.2f}% | Precision: {val_m['precision']:.3f} | Recall Score: {val_m['recall']:.3f} | F1-Score: {val_m['f1']:.3f} | Loss: {val_m['loss']:.4f}")
@@ -227,16 +260,16 @@ def train(
                 
             if best_val_state is None or (best_val_state["loss"] - val_loss) > early_stop_min_delta:
                 best_val_state = val_m
+                best_cm = cm
                 best_train_state_at_best_val_state = train_m
                 best_epoch = i + 1
                 best_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
                 bad_epochs = 0
             elif last_val_state is not None and (val_loss - last_val_state["loss"]) > early_stop_min_delta:
                 bad_epochs += 1
+
+            if bad_epochs > 0:
                 _log(f"EARLY STOP COUNTER ({bad_epochs}/{early_stop_patience})")
-            
-            else:
-                bad_epochs = 0
             
             if bad_epochs >= early_stop_patience:
                 _log(f"EARLY STOP ACTIVATED: no val_loss improvement for {early_stop_patience} epochs.")
@@ -275,10 +308,27 @@ def train(
 
     training_end_time = time.time()
     training_duration = timedelta(seconds=training_end_time - training_start_time)
-
     _log(f"[{training_duration}] Finished Training")
 
+    _log("+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-")
+    # Confusion Matrix
+    if best_cm is not None:
+        _log("CONFUSION MATRIX (raw counts):")
+        _log(_format_cm(best_cm, class_names=class_names))
+        _log("------------------------------------------------------")
+        
+        cm_recall = ConfusionMatrix.normalize(best_cm, average="recall")
+        _log("CONFUSION MATRIX (normalized by recall; rows sum to 1):")
+        _log(_format_cm(cm_recall, class_names=class_names))
+        _log("------------------------------------------------------")
+        
+        cm_precision = ConfusionMatrix.normalize(best_cm, average="precision")
+        _log("CONFUSION MATRIX (normalized by precision; cols sum to 1):")
+        _log(_format_cm(cm_precision, class_names=class_names))
+    _log("+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-")
+
+    # Close log    
     if log_fh is not None:
         log_fh.close()
-        
+
     return history, summary

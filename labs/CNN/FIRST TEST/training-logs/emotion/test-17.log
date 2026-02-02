@@ -1,0 +1,577 @@
+run_started: 2026-02-01T20:48:23
+metrics: loss, acc, precision, f1_macro, recall_macro, val_loss (early stop monitor)
+early_stopping: patience=4, min_delta=0.0
+run_config:
+  trail.number: 17
+  lr: 8.970864291805235e-05
+  weight_decay: 1.2222226936847787e-05
+  dropout_p: 0.2261631564388042
+  hidden_dim: 128
+  label_smoothing: 0.09972744654682567
+  optimizer: Adam
+--------------------------------------------------
+Training for model (dataset properties of: # of files: 24576, Train Partition: 90.00%, Test Partition: 0.00%, Val Partition: 10.00%)
+[Train 17] Epoch 1:
+[0:00:33] TRAINING SET     | Acc: 26.81% | Precision: 0.268  | Recall Score: 0.183 | F1-Score: 0.172 | Loss: 2.1705
+[0:00:02] VALIDATION SET   | Acc: 29.50% | Precision: 0.295 | Recall Score: 0.247 | F1-Score: 0.198 | Loss: 1.9089
+[0:00:35.478437][Best Epoch: 1 (val_loss: 1.9089) (val_f1: 0.1983)] Epoch 1 Finished
+-------------------------------------------
+[Train 17] Epoch 2:
+[0:00:33] TRAINING SET     | Acc: 33.70% | Precision: 0.337  | Recall Score: 0.293 | F1-Score: 0.284 | Loss: 1.8496
+[0:00:02] VALIDATION SET   | Acc: 32.51% | Precision: 0.325 | Recall Score: 0.287 | F1-Score: 0.259 | Loss: 1.8553
+[0:00:35.456164][Best Epoch: 2 (val_loss: 1.8553) (val_f1: 0.2587)] Epoch 2 Finished
+-------------------------------------------
+[Train 17] Epoch 3:
+[0:00:33] TRAINING SET     | Acc: 36.75% | Precision: 0.368  | Recall Score: 0.328 | F1-Score: 0.324 | Loss: 1.7881
+[0:00:02] VALIDATION SET   | Acc: 35.31% | Precision: 0.353 | Recall Score: 0.310 | F1-Score: 0.285 | Loss: 1.8211
+[0:00:35.426612][Best Epoch: 3 (val_loss: 1.8211) (val_f1: 0.2849)] Epoch 3 Finished
+-------------------------------------------
+[Train 17] Epoch 4:
+[0:00:33] TRAINING SET     | Acc: 39.52% | Precision: 0.395  | Recall Score: 0.357 | F1-Score: 0.356 | Loss: 1.7438
+[0:00:02] VALIDATION SET   | Acc: 37.23% | Precision: 0.372 | Recall Score: 0.338 | F1-Score: 0.317 | Loss: 1.7905
+[0:00:35.407545][Best Epoch: 4 (val_loss: 1.7905) (val_f1: 0.3173)] Epoch 4 Finished
+-------------------------------------------
+[Train 17] Epoch 5:
+[0:00:33] TRAINING SET     | Acc: 41.09% | Precision: 0.411  | Recall Score: 0.374 | F1-Score: 0.375 | Loss: 1.6987
+[0:00:02] VALIDATION SET   | Acc: 38.20% | Precision: 0.382 | Recall Score: 0.343 | F1-Score: 0.327 | Loss: 1.7682
+[0:00:35.410119][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 5 Finished
+-------------------------------------------
+[Train 17] Epoch 6:
+[0:00:33] TRAINING SET     | Acc: 43.33% | Precision: 0.433  | Recall Score: 0.400 | F1-Score: 0.404 | Loss: 1.6632
+[0:00:02] VALIDATION SET   | Acc: 40.48% | Precision: 0.405 | Recall Score: 0.375 | F1-Score: 0.363 | Loss: 1.7710
+EARLY STOP COUNTER (1/4)
+[0:00:35.427460][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 6 Finished
+-------------------------------------------
+[Train 17] Epoch 7:
+[0:00:33] TRAINING SET     | Acc: 45.53% | Precision: 0.455  | Recall Score: 0.422 | F1-Score: 0.429 | Loss: 1.6248
+[0:00:02] VALIDATION SET   | Acc: 40.48% | Precision: 0.405 | Recall Score: 0.376 | F1-Score: 0.365 | Loss: 1.8023
+EARLY STOP COUNTER (2/4)
+[0:00:35.804220][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 7 Finished
+-------------------------------------------
+[Train 17] Epoch 8:
+[0:00:34] TRAINING SET     | Acc: 47.08% | Precision: 0.471  | Recall Score: 0.440 | F1-Score: 0.447 | Loss: 1.5922
+[0:00:02] VALIDATION SET   | Acc: 41.66% | Precision: 0.417 | Recall Score: 0.386 | F1-Score: 0.379 | Loss: 1.7976
+[0:00:36.738247][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 8 Finished
+-------------------------------------------
+[Train 17] Epoch 9:
+[0:00:34] TRAINING SET     | Acc: 48.76% | Precision: 0.488  | Recall Score: 0.458 | F1-Score: 0.466 | Loss: 1.5597
+[0:00:02] VALIDATION SET   | Acc: 41.70% | Precision: 0.417 | Recall Score: 0.398 | F1-Score: 0.390 | Loss: 1.8427
+EARLY STOP COUNTER (1/4)
+[0:00:36.698650][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 9 Finished
+-------------------------------------------
+[Train 17] Epoch 10:
+[0:00:35] TRAINING SET     | Acc: 51.27% | Precision: 0.513  | Recall Score: 0.484 | F1-Score: 0.492 | Loss: 1.5240
+[0:00:02] VALIDATION SET   | Acc: 41.54% | Precision: 0.415 | Recall Score: 0.396 | F1-Score: 0.392 | Loss: 1.8471
+EARLY STOP COUNTER (2/4)
+[0:00:37.663070][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 10 Finished
+-------------------------------------------
+[Train 17] Epoch 11:
+[0:00:36] TRAINING SET     | Acc: 52.13% | Precision: 0.521  | Recall Score: 0.495 | F1-Score: 0.504 | Loss: 1.5005
+[0:00:02] VALIDATION SET   | Acc: 42.72% | Precision: 0.427 | Recall Score: 0.406 | F1-Score: 0.402 | Loss: 1.8151
+[0:00:38.551733][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 11 Finished
+-------------------------------------------
+[Train 17] Epoch 12:
+[0:00:36] TRAINING SET     | Acc: 54.08% | Precision: 0.541  | Recall Score: 0.514 | F1-Score: 0.523 | Loss: 1.4610
+[0:00:02] VALIDATION SET   | Acc: 42.80% | Precision: 0.428 | Recall Score: 0.407 | F1-Score: 0.400 | Loss: 1.8849
+EARLY STOP COUNTER (1/4)
+[0:00:39.075488][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 12 Finished
+-------------------------------------------
+[Train 17] Epoch 13:
+[0:00:35] TRAINING SET     | Acc: 55.35% | Precision: 0.554  | Recall Score: 0.529 | F1-Score: 0.538 | Loss: 1.4430
+[0:00:02] VALIDATION SET   | Acc: 42.11% | Precision: 0.421 | Recall Score: 0.397 | F1-Score: 0.397 | Loss: 1.9745
+EARLY STOP COUNTER (2/4)
+[0:00:38.179124][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 13 Finished
+-------------------------------------------
+[Train 17] Epoch 14:
+[0:00:35] TRAINING SET     | Acc: 57.50% | Precision: 0.575  | Recall Score: 0.552 | F1-Score: 0.561 | Loss: 1.4116
+[0:00:02] VALIDATION SET   | Acc: 41.99% | Precision: 0.420 | Recall Score: 0.398 | F1-Score: 0.393 | Loss: 1.9331
+[0:00:38.143467][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 14 Finished
+-------------------------------------------
+[Train 17] Epoch 15:
+[0:00:36] TRAINING SET     | Acc: 59.13% | Precision: 0.591  | Recall Score: 0.568 | F1-Score: 0.578 | Loss: 1.3823
+[0:00:02] VALIDATION SET   | Acc: 41.94% | Precision: 0.419 | Recall Score: 0.403 | F1-Score: 0.402 | Loss: 1.9564
+EARLY STOP COUNTER (1/4)
+[0:00:39.047113][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 15 Finished
+-------------------------------------------
+[Train 17] Epoch 16:
+[0:00:36] TRAINING SET     | Acc: 60.39% | Precision: 0.604  | Recall Score: 0.580 | F1-Score: 0.589 | Loss: 1.3538
+[0:00:02] VALIDATION SET   | Acc: 41.82% | Precision: 0.418 | Recall Score: 0.402 | F1-Score: 0.395 | Loss: 2.0543
+EARLY STOP COUNTER (2/4)
+[0:00:38.960375][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 16 Finished
+-------------------------------------------
+[Train 17] Epoch 17:
+[0:00:36] TRAINING SET     | Acc: 62.04% | Precision: 0.620  | Recall Score: 0.597 | F1-Score: 0.607 | Loss: 1.3308
+[0:00:02] VALIDATION SET   | Acc: 42.72% | Precision: 0.427 | Recall Score: 0.406 | F1-Score: 0.402 | Loss: 1.9988
+[0:00:38.812187][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 17 Finished
+-------------------------------------------
+[Train 17] Epoch 18:
+[0:00:35] TRAINING SET     | Acc: 63.58% | Precision: 0.636  | Recall Score: 0.612 | F1-Score: 0.622 | Loss: 1.3064
+[0:00:02] VALIDATION SET   | Acc: 41.50% | Precision: 0.415 | Recall Score: 0.396 | F1-Score: 0.391 | Loss: 2.0799
+EARLY STOP COUNTER (1/4)
+[0:00:37.885728][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 18 Finished
+-------------------------------------------
+[Train 17] Epoch 19:
+[0:00:34] TRAINING SET     | Acc: 65.09% | Precision: 0.651  | Recall Score: 0.629 | F1-Score: 0.638 | Loss: 1.2788
+[0:00:02] VALIDATION SET   | Acc: 40.56% | Precision: 0.406 | Recall Score: 0.387 | F1-Score: 0.382 | Loss: 2.1277
+EARLY STOP COUNTER (2/4)
+[0:00:36.843159][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 19 Finished
+-------------------------------------------
+[Train 17] Epoch 20:
+[0:00:34] TRAINING SET     | Acc: 66.46% | Precision: 0.665  | Recall Score: 0.642 | F1-Score: 0.651 | Loss: 1.2559
+[0:00:02] VALIDATION SET   | Acc: 41.46% | Precision: 0.415 | Recall Score: 0.393 | F1-Score: 0.386 | Loss: 2.1278
+EARLY STOP COUNTER (3/4)
+[0:00:36.811626][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 20 Finished
+-------------------------------------------
+[Train 17] Epoch 21:
+[0:00:34] TRAINING SET     | Acc: 67.31% | Precision: 0.673  | Recall Score: 0.651 | F1-Score: 0.660 | Loss: 1.2436
+[0:00:02] VALIDATION SET   | Acc: 41.13% | Precision: 0.411 | Recall Score: 0.395 | F1-Score: 0.391 | Loss: 2.0812
+[0:00:36.827286][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 21 Finished
+-------------------------------------------
+[Train 17] Epoch 22:
+[0:00:34] TRAINING SET     | Acc: 68.74% | Precision: 0.687  | Recall Score: 0.666 | F1-Score: 0.675 | Loss: 1.2162
+[0:00:02] VALIDATION SET   | Acc: 40.15% | Precision: 0.402 | Recall Score: 0.393 | F1-Score: 0.387 | Loss: 2.2363
+EARLY STOP COUNTER (1/4)
+[0:00:37.047759][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 22 Finished
+-------------------------------------------
+[Train 17] Epoch 23:
+[0:00:34] TRAINING SET     | Acc: 70.09% | Precision: 0.701  | Recall Score: 0.683 | F1-Score: 0.690 | Loss: 1.2012
+[0:00:02] VALIDATION SET   | Acc: 41.25% | Precision: 0.413 | Recall Score: 0.402 | F1-Score: 0.398 | Loss: 2.1924
+[0:00:36.913480][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 23 Finished
+-------------------------------------------
+[Train 17] Epoch 24:
+[0:00:34] TRAINING SET     | Acc: 71.58% | Precision: 0.716  | Recall Score: 0.695 | F1-Score: 0.704 | Loss: 1.1749
+[0:00:02] VALIDATION SET   | Acc: 40.52% | Precision: 0.405 | Recall Score: 0.390 | F1-Score: 0.382 | Loss: 2.1884
+[0:00:36.987987][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 24 Finished
+-------------------------------------------
+[Train 17] Epoch 25:
+[0:00:34] TRAINING SET     | Acc: 72.64% | Precision: 0.726  | Recall Score: 0.707 | F1-Score: 0.716 | Loss: 1.1601
+[0:00:02] VALIDATION SET   | Acc: 40.44% | Precision: 0.404 | Recall Score: 0.390 | F1-Score: 0.383 | Loss: 2.2250
+EARLY STOP COUNTER (1/4)
+[0:00:37.024346][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 25 Finished
+-------------------------------------------
+[Train 17] Epoch 26:
+[0:00:35] TRAINING SET     | Acc: 73.94% | Precision: 0.739  | Recall Score: 0.722 | F1-Score: 0.729 | Loss: 1.1360
+[0:00:02] VALIDATION SET   | Acc: 39.79% | Precision: 0.398 | Recall Score: 0.386 | F1-Score: 0.375 | Loss: 2.2508
+EARLY STOP COUNTER (2/4)
+[0:00:37.192693][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 26 Finished
+-------------------------------------------
+[Train 17] Epoch 27:
+[0:00:34] TRAINING SET     | Acc: 75.29% | Precision: 0.753  | Recall Score: 0.734 | F1-Score: 0.741 | Loss: 1.1110
+[0:00:02] VALIDATION SET   | Acc: 40.72% | Precision: 0.407 | Recall Score: 0.388 | F1-Score: 0.385 | Loss: 2.3109
+EARLY STOP COUNTER (3/4)
+[0:00:37.125452][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 27 Finished
+-------------------------------------------
+[Train 17] Epoch 28:
+[0:00:34] TRAINING SET     | Acc: 76.20% | Precision: 0.762  | Recall Score: 0.744 | F1-Score: 0.751 | Loss: 1.1004
+[0:00:02] VALIDATION SET   | Acc: 40.52% | Precision: 0.405 | Recall Score: 0.388 | F1-Score: 0.381 | Loss: 2.2139
+[0:00:37.101464][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 28 Finished
+-------------------------------------------
+[Train 17] Epoch 29:
+[0:00:34] TRAINING SET     | Acc: 77.23% | Precision: 0.772  | Recall Score: 0.753 | F1-Score: 0.760 | Loss: 1.0781
+[0:00:02] VALIDATION SET   | Acc: 39.95% | Precision: 0.400 | Recall Score: 0.393 | F1-Score: 0.384 | Loss: 2.2957
+EARLY STOP COUNTER (1/4)
+[0:00:37.143137][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 29 Finished
+-------------------------------------------
+[Train 17] Epoch 30:
+[0:00:34] TRAINING SET     | Acc: 78.20% | Precision: 0.782  | Recall Score: 0.764 | F1-Score: 0.770 | Loss: 1.0648
+[0:00:02] VALIDATION SET   | Acc: 39.59% | Precision: 0.396 | Recall Score: 0.386 | F1-Score: 0.381 | Loss: 2.3341
+EARLY STOP COUNTER (2/4)
+[0:00:37.140715][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 30 Finished
+-------------------------------------------
+[Train 17] Epoch 31:
+[0:00:34] TRAINING SET     | Acc: 79.29% | Precision: 0.793  | Recall Score: 0.775 | F1-Score: 0.781 | Loss: 1.0395
+[0:00:02] VALIDATION SET   | Acc: 39.34% | Precision: 0.393 | Recall Score: 0.378 | F1-Score: 0.376 | Loss: 2.4194
+EARLY STOP COUNTER (3/4)
+[0:00:36.795118][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 31 Finished
+-------------------------------------------
+[Train 17] Epoch 32:
+[0:00:34] TRAINING SET     | Acc: 80.20% | Precision: 0.802  | Recall Score: 0.785 | F1-Score: 0.791 | Loss: 1.0360
+[0:00:02] VALIDATION SET   | Acc: 39.50% | Precision: 0.395 | Recall Score: 0.381 | F1-Score: 0.373 | Loss: 2.3434
+[0:00:36.828197][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 32 Finished
+-------------------------------------------
+[Train 17] Epoch 33:
+[0:00:34] TRAINING SET     | Acc: 81.21% | Precision: 0.812  | Recall Score: 0.798 | F1-Score: 0.803 | Loss: 1.0138
+[0:00:02] VALIDATION SET   | Acc: 39.42% | Precision: 0.394 | Recall Score: 0.380 | F1-Score: 0.374 | Loss: 2.3921
+EARLY STOP COUNTER (1/4)
+[0:00:36.703233][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 33 Finished
+-------------------------------------------
+[Train 17] Epoch 34:
+[0:00:34] TRAINING SET     | Acc: 81.37% | Precision: 0.814  | Recall Score: 0.798 | F1-Score: 0.804 | Loss: 1.0174
+[0:00:02] VALIDATION SET   | Acc: 38.61% | Precision: 0.386 | Recall Score: 0.379 | F1-Score: 0.369 | Loss: 2.4564
+EARLY STOP COUNTER (2/4)
+[0:00:36.748299][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 34 Finished
+-------------------------------------------
+[Train 17] Epoch 35:
+[0:00:34] TRAINING SET     | Acc: 82.14% | Precision: 0.821  | Recall Score: 0.807 | F1-Score: 0.812 | Loss: 0.9996
+[0:00:02] VALIDATION SET   | Acc: 37.84% | Precision: 0.378 | Recall Score: 0.367 | F1-Score: 0.360 | Loss: 2.4318
+[0:00:36.448721][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 35 Finished
+-------------------------------------------
+[Train 17] Epoch 36:
+[0:00:34] TRAINING SET     | Acc: 83.45% | Precision: 0.835  | Recall Score: 0.819 | F1-Score: 0.824 | Loss: 0.9756
+[0:00:02] VALIDATION SET   | Acc: 40.15% | Precision: 0.402 | Recall Score: 0.387 | F1-Score: 0.382 | Loss: 2.3946
+[0:00:36.244145][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 36 Finished
+-------------------------------------------
+[Train 17] Epoch 37:
+[0:00:34] TRAINING SET     | Acc: 84.25% | Precision: 0.842  | Recall Score: 0.828 | F1-Score: 0.831 | Loss: 0.9615
+[0:00:02] VALIDATION SET   | Acc: 38.69% | Precision: 0.387 | Recall Score: 0.382 | F1-Score: 0.372 | Loss: 2.4532
+EARLY STOP COUNTER (1/4)
+[0:00:36.556848][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 37 Finished
+-------------------------------------------
+[Train 17] Epoch 38:
+[0:00:34] TRAINING SET     | Acc: 84.72% | Precision: 0.847  | Recall Score: 0.834 | F1-Score: 0.838 | Loss: 0.9562
+[0:00:02] VALIDATION SET   | Acc: 39.02% | Precision: 0.390 | Recall Score: 0.387 | F1-Score: 0.377 | Loss: 2.3697
+[0:00:36.340563][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 38 Finished
+-------------------------------------------
+[Train 17] Epoch 39:
+[0:00:34] TRAINING SET     | Acc: 85.40% | Precision: 0.854  | Recall Score: 0.841 | F1-Score: 0.844 | Loss: 0.9428
+[0:00:02] VALIDATION SET   | Acc: 38.08% | Precision: 0.381 | Recall Score: 0.371 | F1-Score: 0.363 | Loss: 2.4408
+EARLY STOP COUNTER (1/4)
+[0:00:36.833385][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 39 Finished
+-------------------------------------------
+[Train 17] Epoch 40:
+[0:00:34] TRAINING SET     | Acc: 86.15% | Precision: 0.862  | Recall Score: 0.848 | F1-Score: 0.852 | Loss: 0.9262
+[0:00:02] VALIDATION SET   | Acc: 37.35% | Precision: 0.373 | Recall Score: 0.371 | F1-Score: 0.361 | Loss: 2.4674
+EARLY STOP COUNTER (2/4)
+[0:00:36.694193][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 40 Finished
+-------------------------------------------
+[Train 17] Epoch 41:
+[0:00:34] TRAINING SET     | Acc: 86.93% | Precision: 0.869  | Recall Score: 0.857 | F1-Score: 0.861 | Loss: 0.9168
+[0:00:02] VALIDATION SET   | Acc: 39.22% | Precision: 0.392 | Recall Score: 0.384 | F1-Score: 0.380 | Loss: 2.3389
+[0:00:36.900564][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 41 Finished
+-------------------------------------------
+[Train 17] Epoch 42:
+[0:00:34] TRAINING SET     | Acc: 87.58% | Precision: 0.876  | Recall Score: 0.864 | F1-Score: 0.867 | Loss: 0.9040
+[0:00:02] VALIDATION SET   | Acc: 38.28% | Precision: 0.383 | Recall Score: 0.370 | F1-Score: 0.360 | Loss: 2.4967
+EARLY STOP COUNTER (1/4)
+[0:00:36.882455][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 42 Finished
+-------------------------------------------
+[Train 17] Epoch 43:
+[0:00:34] TRAINING SET     | Acc: 88.08% | Precision: 0.881  | Recall Score: 0.868 | F1-Score: 0.872 | Loss: 0.9000
+[0:00:02] VALIDATION SET   | Acc: 38.28% | Precision: 0.383 | Recall Score: 0.370 | F1-Score: 0.363 | Loss: 2.5216
+EARLY STOP COUNTER (2/4)
+[0:00:36.762427][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 43 Finished
+-------------------------------------------
+[Train 17] Epoch 44:
+[0:00:34] TRAINING SET     | Acc: 88.21% | Precision: 0.882  | Recall Score: 0.870 | F1-Score: 0.874 | Loss: 0.8937
+[0:00:02] VALIDATION SET   | Acc: 37.92% | Precision: 0.379 | Recall Score: 0.366 | F1-Score: 0.357 | Loss: 2.4822
+[0:00:36.523426][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 44 Finished
+-------------------------------------------
+[Train 17] Epoch 45:
+[0:00:34] TRAINING SET     | Acc: 88.89% | Precision: 0.889  | Recall Score: 0.877 | F1-Score: 0.881 | Loss: 0.8761
+[0:00:02] VALIDATION SET   | Acc: 38.85% | Precision: 0.389 | Recall Score: 0.380 | F1-Score: 0.371 | Loss: 2.5004
+EARLY STOP COUNTER (1/4)
+[0:00:36.864293][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 45 Finished
+-------------------------------------------
+[Train 17] Epoch 46:
+[0:00:34] TRAINING SET     | Acc: 89.72% | Precision: 0.897  | Recall Score: 0.885 | F1-Score: 0.888 | Loss: 0.8659
+[0:00:02] VALIDATION SET   | Acc: 38.28% | Precision: 0.383 | Recall Score: 0.371 | F1-Score: 0.363 | Loss: 2.4607
+[0:00:36.642563][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 46 Finished
+-------------------------------------------
+[Train 17] Epoch 47:
+[0:00:34] TRAINING SET     | Acc: 90.04% | Precision: 0.900  | Recall Score: 0.890 | F1-Score: 0.893 | Loss: 0.8598
+[0:00:02] VALIDATION SET   | Acc: 38.77% | Precision: 0.388 | Recall Score: 0.381 | F1-Score: 0.372 | Loss: 2.5509
+EARLY STOP COUNTER (1/4)
+[0:00:36.887893][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 47 Finished
+-------------------------------------------
+[Train 17] Epoch 48:
+[0:00:34] TRAINING SET     | Acc: 90.25% | Precision: 0.903  | Recall Score: 0.894 | F1-Score: 0.896 | Loss: 0.8562
+[0:00:02] VALIDATION SET   | Acc: 39.06% | Precision: 0.391 | Recall Score: 0.380 | F1-Score: 0.376 | Loss: 2.4474
+[0:00:36.926140][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 48 Finished
+-------------------------------------------
+[Train 17] Epoch 49:
+[0:00:34] TRAINING SET     | Acc: 90.77% | Precision: 0.908  | Recall Score: 0.899 | F1-Score: 0.901 | Loss: 0.8416
+[0:00:02] VALIDATION SET   | Acc: 38.89% | Precision: 0.389 | Recall Score: 0.379 | F1-Score: 0.375 | Loss: 2.5302
+EARLY STOP COUNTER (1/4)
+[0:00:36.507169][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 49 Finished
+-------------------------------------------
+[Train 17] Epoch 50:
+[0:00:33] TRAINING SET     | Acc: 91.19% | Precision: 0.912  | Recall Score: 0.905 | F1-Score: 0.906 | Loss: 0.8413
+[0:00:02] VALIDATION SET   | Acc: 39.10% | Precision: 0.391 | Recall Score: 0.378 | F1-Score: 0.376 | Loss: 2.4683
+[0:00:35.655694][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 50 Finished
+-------------------------------------------
+[Train 17] Epoch 51:
+[0:00:34] TRAINING SET     | Acc: 91.33% | Precision: 0.913  | Recall Score: 0.906 | F1-Score: 0.907 | Loss: 0.8332
+[0:00:02] VALIDATION SET   | Acc: 38.41% | Precision: 0.384 | Recall Score: 0.372 | F1-Score: 0.369 | Loss: 2.5468
+EARLY STOP COUNTER (1/4)
+[0:00:36.659528][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 51 Finished
+-------------------------------------------
+[Train 17] Epoch 52:
+[0:00:34] TRAINING SET     | Acc: 91.85% | Precision: 0.918  | Recall Score: 0.910 | F1-Score: 0.912 | Loss: 0.8232
+[0:00:02] VALIDATION SET   | Acc: 37.43% | Precision: 0.374 | Recall Score: 0.362 | F1-Score: 0.358 | Loss: 2.5677
+EARLY STOP COUNTER (2/4)
+[0:00:36.473988][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 52 Finished
+-------------------------------------------
+[Train 17] Epoch 53:
+[0:00:33] TRAINING SET     | Acc: 92.38% | Precision: 0.924  | Recall Score: 0.916 | F1-Score: 0.918 | Loss: 0.8180
+[0:00:02] VALIDATION SET   | Acc: 37.47% | Precision: 0.375 | Recall Score: 0.363 | F1-Score: 0.358 | Loss: 2.5269
+[0:00:35.936404][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 53 Finished
+-------------------------------------------
+[Train 17] Epoch 54:
+[0:00:34] TRAINING SET     | Acc: 92.58% | Precision: 0.926  | Recall Score: 0.919 | F1-Score: 0.920 | Loss: 0.8110
+[0:00:02] VALIDATION SET   | Acc: 38.69% | Precision: 0.387 | Recall Score: 0.378 | F1-Score: 0.374 | Loss: 2.5527
+EARLY STOP COUNTER (1/4)
+[0:00:36.373596][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 54 Finished
+-------------------------------------------
+[Train 17] Epoch 55:
+[0:00:34] TRAINING SET     | Acc: 92.99% | Precision: 0.930  | Recall Score: 0.924 | F1-Score: 0.926 | Loss: 0.8043
+[0:00:02] VALIDATION SET   | Acc: 38.61% | Precision: 0.386 | Recall Score: 0.377 | F1-Score: 0.368 | Loss: 2.5638
+EARLY STOP COUNTER (2/4)
+[0:00:36.550630][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 55 Finished
+-------------------------------------------
+[Train 17] Epoch 56:
+[0:00:34] TRAINING SET     | Acc: 92.85% | Precision: 0.928  | Recall Score: 0.922 | F1-Score: 0.923 | Loss: 0.8051
+[0:00:02] VALIDATION SET   | Acc: 37.51% | Precision: 0.375 | Recall Score: 0.368 | F1-Score: 0.362 | Loss: 2.6040
+EARLY STOP COUNTER (3/4)
+[0:00:36.498025][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 56 Finished
+-------------------------------------------
+[Train 17] Epoch 57:
+[0:00:34] TRAINING SET     | Acc: 93.42% | Precision: 0.934  | Recall Score: 0.927 | F1-Score: 0.930 | Loss: 0.7910
+[0:00:02] VALIDATION SET   | Acc: 38.36% | Precision: 0.384 | Recall Score: 0.377 | F1-Score: 0.374 | Loss: 2.4925
+[0:00:36.699270][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 57 Finished
+-------------------------------------------
+[Train 17] Epoch 58:
+[0:00:34] TRAINING SET     | Acc: 93.96% | Precision: 0.940  | Recall Score: 0.933 | F1-Score: 0.935 | Loss: 0.7852
+[0:00:02] VALIDATION SET   | Acc: 38.32% | Precision: 0.383 | Recall Score: 0.365 | F1-Score: 0.365 | Loss: 2.5721
+EARLY STOP COUNTER (1/4)
+[0:00:36.965762][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 58 Finished
+-------------------------------------------
+[Train 17] Epoch 59:
+[0:00:33] TRAINING SET     | Acc: 93.70% | Precision: 0.937  | Recall Score: 0.929 | F1-Score: 0.931 | Loss: 0.7825
+[0:00:02] VALIDATION SET   | Acc: 39.59% | Precision: 0.396 | Recall Score: 0.382 | F1-Score: 0.379 | Loss: 2.5566
+[0:00:35.632141][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 59 Finished
+-------------------------------------------
+[Train 17] Epoch 60:
+[0:00:33] TRAINING SET     | Acc: 94.25% | Precision: 0.942  | Recall Score: 0.937 | F1-Score: 0.938 | Loss: 0.7741
+[0:00:02] VALIDATION SET   | Acc: 38.28% | Precision: 0.383 | Recall Score: 0.366 | F1-Score: 0.365 | Loss: 2.6142
+EARLY STOP COUNTER (1/4)
+[0:00:35.614454][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 60 Finished
+-------------------------------------------
+[Train 17] Epoch 61:
+[0:00:33] TRAINING SET     | Acc: 94.24% | Precision: 0.942  | Recall Score: 0.937 | F1-Score: 0.938 | Loss: 0.7718
+[0:00:02] VALIDATION SET   | Acc: 38.28% | Precision: 0.383 | Recall Score: 0.372 | F1-Score: 0.367 | Loss: 2.5044
+[0:00:35.523652][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 61 Finished
+-------------------------------------------
+[Train 17] Epoch 62:
+[0:00:33] TRAINING SET     | Acc: 94.69% | Precision: 0.947  | Recall Score: 0.942 | F1-Score: 0.944 | Loss: 0.7641
+[0:00:02] VALIDATION SET   | Acc: 39.26% | Precision: 0.393 | Recall Score: 0.374 | F1-Score: 0.376 | Loss: 2.5358
+EARLY STOP COUNTER (1/4)
+[0:00:35.525721][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 62 Finished
+-------------------------------------------
+[Train 17] Epoch 63:
+[0:00:33] TRAINING SET     | Acc: 94.60% | Precision: 0.946  | Recall Score: 0.942 | F1-Score: 0.943 | Loss: 0.7629
+[0:00:02] VALIDATION SET   | Acc: 37.67% | Precision: 0.377 | Recall Score: 0.363 | F1-Score: 0.364 | Loss: 2.5508
+EARLY STOP COUNTER (2/4)
+[0:00:35.498418][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 63 Finished
+-------------------------------------------
+[Train 17] Epoch 64:
+[0:00:33] TRAINING SET     | Acc: 94.85% | Precision: 0.948  | Recall Score: 0.944 | F1-Score: 0.946 | Loss: 0.7615
+[0:00:02] VALIDATION SET   | Acc: 38.16% | Precision: 0.382 | Recall Score: 0.376 | F1-Score: 0.372 | Loss: 2.5224
+[0:00:35.657812][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 64 Finished
+-------------------------------------------
+[Train 17] Epoch 65:
+[0:00:33] TRAINING SET     | Acc: 95.29% | Precision: 0.953  | Recall Score: 0.950 | F1-Score: 0.950 | Loss: 0.7507
+[0:00:02] VALIDATION SET   | Acc: 38.12% | Precision: 0.381 | Recall Score: 0.373 | F1-Score: 0.370 | Loss: 2.4843
+[0:00:35.477970][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 65 Finished
+-------------------------------------------
+[Train 17] Epoch 66:
+[0:00:33] TRAINING SET     | Acc: 95.27% | Precision: 0.953  | Recall Score: 0.949 | F1-Score: 0.950 | Loss: 0.7498
+[0:00:02] VALIDATION SET   | Acc: 37.23% | Precision: 0.372 | Recall Score: 0.353 | F1-Score: 0.352 | Loss: 2.5913
+EARLY STOP COUNTER (1/4)
+[0:00:35.495784][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 66 Finished
+-------------------------------------------
+[Train 17] Epoch 67:
+[0:00:33] TRAINING SET     | Acc: 95.70% | Precision: 0.957  | Recall Score: 0.954 | F1-Score: 0.955 | Loss: 0.7433
+[0:00:02] VALIDATION SET   | Acc: 37.88% | Precision: 0.379 | Recall Score: 0.365 | F1-Score: 0.365 | Loss: 2.5173
+[0:00:35.653180][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 67 Finished
+-------------------------------------------
+[Train 17] Epoch 68:
+[0:00:33] TRAINING SET     | Acc: 95.65% | Precision: 0.956  | Recall Score: 0.954 | F1-Score: 0.955 | Loss: 0.7439
+[0:00:02] VALIDATION SET   | Acc: 37.67% | Precision: 0.377 | Recall Score: 0.366 | F1-Score: 0.364 | Loss: 2.5576
+EARLY STOP COUNTER (1/4)
+[0:00:35.575147][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 68 Finished
+-------------------------------------------
+[Train 17] Epoch 69:
+[0:00:33] TRAINING SET     | Acc: 95.73% | Precision: 0.957  | Recall Score: 0.955 | F1-Score: 0.956 | Loss: 0.7401
+[0:00:02] VALIDATION SET   | Acc: 38.45% | Precision: 0.384 | Recall Score: 0.372 | F1-Score: 0.368 | Loss: 2.5401
+[0:00:35.508357][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 69 Finished
+-------------------------------------------
+[Train 17] Epoch 70:
+[0:00:33] TRAINING SET     | Acc: 95.98% | Precision: 0.960  | Recall Score: 0.956 | F1-Score: 0.958 | Loss: 0.7325
+[0:00:02] VALIDATION SET   | Acc: 37.88% | Precision: 0.379 | Recall Score: 0.368 | F1-Score: 0.366 | Loss: 2.5478
+EARLY STOP COUNTER (1/4)
+[0:00:35.517883][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 70 Finished
+-------------------------------------------
+[Train 17] Epoch 71:
+[0:00:33] TRAINING SET     | Acc: 95.79% | Precision: 0.958  | Recall Score: 0.955 | F1-Score: 0.956 | Loss: 0.7338
+[0:00:02] VALIDATION SET   | Acc: 37.10% | Precision: 0.371 | Recall Score: 0.363 | F1-Score: 0.360 | Loss: 2.5575
+EARLY STOP COUNTER (2/4)
+[0:00:35.925202][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 71 Finished
+-------------------------------------------
+[Train 17] Epoch 72:
+[0:00:33] TRAINING SET     | Acc: 96.01% | Precision: 0.960  | Recall Score: 0.957 | F1-Score: 0.958 | Loss: 0.7266
+[0:00:02] VALIDATION SET   | Acc: 37.02% | Precision: 0.370 | Recall Score: 0.359 | F1-Score: 0.356 | Loss: 2.5337
+[0:00:35.753289][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 72 Finished
+-------------------------------------------
+[Train 17] Epoch 73:
+[0:00:33] TRAINING SET     | Acc: 96.16% | Precision: 0.962  | Recall Score: 0.959 | F1-Score: 0.961 | Loss: 0.7278
+[0:00:02] VALIDATION SET   | Acc: 38.24% | Precision: 0.382 | Recall Score: 0.373 | F1-Score: 0.371 | Loss: 2.4860
+[0:00:35.938270][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 73 Finished
+-------------------------------------------
+[Train 17] Epoch 74:
+[0:00:34] TRAINING SET     | Acc: 96.10% | Precision: 0.961  | Recall Score: 0.960 | F1-Score: 0.960 | Loss: 0.7249
+[0:00:02] VALIDATION SET   | Acc: 37.59% | Precision: 0.376 | Recall Score: 0.363 | F1-Score: 0.361 | Loss: 2.6005
+EARLY STOP COUNTER (1/4)
+[0:00:36.685814][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 74 Finished
+-------------------------------------------
+[Train 17] Epoch 75:
+[0:00:34] TRAINING SET     | Acc: 96.46% | Precision: 0.965  | Recall Score: 0.961 | F1-Score: 0.962 | Loss: 0.7180
+[0:00:02] VALIDATION SET   | Acc: 37.84% | Precision: 0.378 | Recall Score: 0.359 | F1-Score: 0.361 | Loss: 2.5064
+[0:00:36.637544][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 75 Finished
+-------------------------------------------
+[Train 17] Epoch 76:
+[0:00:34] TRAINING SET     | Acc: 96.43% | Precision: 0.964  | Recall Score: 0.961 | F1-Score: 0.963 | Loss: 0.7203
+[0:00:02] VALIDATION SET   | Acc: 37.35% | Precision: 0.373 | Recall Score: 0.365 | F1-Score: 0.362 | Loss: 2.5803
+EARLY STOP COUNTER (1/4)
+[0:00:36.575077][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 76 Finished
+-------------------------------------------
+[Train 17] Epoch 77:
+[0:00:34] TRAINING SET     | Acc: 96.68% | Precision: 0.967  | Recall Score: 0.965 | F1-Score: 0.966 | Loss: 0.7108
+[0:00:02] VALIDATION SET   | Acc: 38.20% | Precision: 0.382 | Recall Score: 0.375 | F1-Score: 0.374 | Loss: 2.6101
+EARLY STOP COUNTER (2/4)
+[0:00:36.546040][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 77 Finished
+-------------------------------------------
+[Train 17] Epoch 78:
+[0:00:34] TRAINING SET     | Acc: 96.65% | Precision: 0.967  | Recall Score: 0.964 | F1-Score: 0.966 | Loss: 0.7110
+[0:00:02] VALIDATION SET   | Acc: 38.61% | Precision: 0.386 | Recall Score: 0.380 | F1-Score: 0.372 | Loss: 2.5579
+[0:00:36.693869][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 78 Finished
+-------------------------------------------
+[Train 17] Epoch 79:
+[0:00:35] TRAINING SET     | Acc: 96.91% | Precision: 0.969  | Recall Score: 0.968 | F1-Score: 0.968 | Loss: 0.7068
+[0:00:02] VALIDATION SET   | Acc: 37.79% | Precision: 0.378 | Recall Score: 0.370 | F1-Score: 0.368 | Loss: 2.5006
+[0:00:37.933569][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 79 Finished
+-------------------------------------------
+[Train 17] Epoch 80:
+[0:00:35] TRAINING SET     | Acc: 96.99% | Precision: 0.970  | Recall Score: 0.968 | F1-Score: 0.969 | Loss: 0.7074
+[0:00:02] VALIDATION SET   | Acc: 37.63% | Precision: 0.376 | Recall Score: 0.354 | F1-Score: 0.357 | Loss: 2.6414
+EARLY STOP COUNTER (1/4)
+[0:00:37.267421][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 80 Finished
+-------------------------------------------
+[Train 17] Epoch 81:
+[0:00:34] TRAINING SET     | Acc: 97.10% | Precision: 0.971  | Recall Score: 0.969 | F1-Score: 0.970 | Loss: 0.7029
+[0:00:02] VALIDATION SET   | Acc: 37.79% | Precision: 0.378 | Recall Score: 0.366 | F1-Score: 0.363 | Loss: 2.5547
+[0:00:36.440517][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 81 Finished
+-------------------------------------------
+[Train 17] Epoch 82:
+[0:00:34] TRAINING SET     | Acc: 96.96% | Precision: 0.970  | Recall Score: 0.969 | F1-Score: 0.969 | Loss: 0.7009
+[0:00:02] VALIDATION SET   | Acc: 37.18% | Precision: 0.372 | Recall Score: 0.358 | F1-Score: 0.358 | Loss: 2.5732
+EARLY STOP COUNTER (1/4)
+[0:00:36.538813][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 82 Finished
+-------------------------------------------
+[Train 17] Epoch 83:
+[0:00:34] TRAINING SET     | Acc: 97.05% | Precision: 0.970  | Recall Score: 0.969 | F1-Score: 0.970 | Loss: 0.7004
+[0:00:02] VALIDATION SET   | Acc: 36.00% | Precision: 0.360 | Recall Score: 0.352 | F1-Score: 0.346 | Loss: 2.6658
+EARLY STOP COUNTER (2/4)
+[0:00:36.258684][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 83 Finished
+-------------------------------------------
+[Train 17] Epoch 84:
+[0:00:33] TRAINING SET     | Acc: 97.08% | Precision: 0.971  | Recall Score: 0.969 | F1-Score: 0.970 | Loss: 0.7024
+[0:00:02] VALIDATION SET   | Acc: 38.36% | Precision: 0.384 | Recall Score: 0.379 | F1-Score: 0.375 | Loss: 2.5690
+[0:00:35.950458][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 84 Finished
+-------------------------------------------
+[Train 17] Epoch 85:
+[0:00:34] TRAINING SET     | Acc: 97.42% | Precision: 0.974  | Recall Score: 0.973 | F1-Score: 0.974 | Loss: 0.6911
+[0:00:02] VALIDATION SET   | Acc: 37.55% | Precision: 0.376 | Recall Score: 0.365 | F1-Score: 0.360 | Loss: 2.5953
+EARLY STOP COUNTER (1/4)
+[0:00:36.239653][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 85 Finished
+-------------------------------------------
+[Train 17] Epoch 86:
+[0:00:34] TRAINING SET     | Acc: 97.34% | Precision: 0.973  | Recall Score: 0.972 | F1-Score: 0.973 | Loss: 0.6914
+[0:00:02] VALIDATION SET   | Acc: 37.43% | Precision: 0.374 | Recall Score: 0.369 | F1-Score: 0.362 | Loss: 2.5257
+[0:00:36.228227][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 86 Finished
+-------------------------------------------
+[Train 17] Epoch 87:
+[0:00:33] TRAINING SET     | Acc: 97.24% | Precision: 0.972  | Recall Score: 0.971 | F1-Score: 0.971 | Loss: 0.6909
+[0:00:02] VALIDATION SET   | Acc: 37.67% | Precision: 0.377 | Recall Score: 0.373 | F1-Score: 0.364 | Loss: 2.5599
+EARLY STOP COUNTER (1/4)
+[0:00:36.001165][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 87 Finished
+-------------------------------------------
+[Train 17] Epoch 88:
+[0:00:34] TRAINING SET     | Acc: 97.58% | Precision: 0.976  | Recall Score: 0.975 | F1-Score: 0.975 | Loss: 0.6827
+[0:00:02] VALIDATION SET   | Acc: 38.77% | Precision: 0.388 | Recall Score: 0.371 | F1-Score: 0.374 | Loss: 2.6150
+EARLY STOP COUNTER (2/4)
+[0:00:36.642505][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 88 Finished
+-------------------------------------------
+[Train 17] Epoch 89:
+[0:00:34] TRAINING SET     | Acc: 97.52% | Precision: 0.975  | Recall Score: 0.974 | F1-Score: 0.975 | Loss: 0.6889
+[0:00:02] VALIDATION SET   | Acc: 37.14% | Precision: 0.371 | Recall Score: 0.368 | F1-Score: 0.365 | Loss: 2.5842
+[0:00:36.449639][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 89 Finished
+-------------------------------------------
+[Train 17] Epoch 90:
+[0:00:34] TRAINING SET     | Acc: 97.59% | Precision: 0.976  | Recall Score: 0.974 | F1-Score: 0.975 | Loss: 0.6828
+[0:00:02] VALIDATION SET   | Acc: 37.51% | Precision: 0.375 | Recall Score: 0.355 | F1-Score: 0.351 | Loss: 2.6188
+EARLY STOP COUNTER (1/4)
+[0:00:36.597760][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 90 Finished
+-------------------------------------------
+[Train 17] Epoch 91:
+[0:00:34] TRAINING SET     | Acc: 97.69% | Precision: 0.977  | Recall Score: 0.976 | F1-Score: 0.977 | Loss: 0.6791
+[0:00:02] VALIDATION SET   | Acc: 37.31% | Precision: 0.373 | Recall Score: 0.365 | F1-Score: 0.358 | Loss: 2.6282
+EARLY STOP COUNTER (2/4)
+[0:00:36.846438][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 91 Finished
+-------------------------------------------
+[Train 17] Epoch 92:
+[0:00:34] TRAINING SET     | Acc: 97.54% | Precision: 0.975  | Recall Score: 0.974 | F1-Score: 0.975 | Loss: 0.6824
+[0:00:02] VALIDATION SET   | Acc: 37.79% | Precision: 0.378 | Recall Score: 0.373 | F1-Score: 0.369 | Loss: 2.5655
+[0:00:36.730347][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 92 Finished
+-------------------------------------------
+[Train 17] Epoch 93:
+[0:00:34] TRAINING SET     | Acc: 97.82% | Precision: 0.978  | Recall Score: 0.978 | F1-Score: 0.978 | Loss: 0.6771
+[0:00:02] VALIDATION SET   | Acc: 37.43% | Precision: 0.374 | Recall Score: 0.372 | F1-Score: 0.366 | Loss: 2.6061
+EARLY STOP COUNTER (1/4)
+[0:00:36.350785][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 93 Finished
+-------------------------------------------
+[Train 17] Epoch 94:
+[0:00:33] TRAINING SET     | Acc: 97.59% | Precision: 0.976  | Recall Score: 0.975 | F1-Score: 0.975 | Loss: 0.6773
+[0:00:02] VALIDATION SET   | Acc: 36.17% | Precision: 0.362 | Recall Score: 0.353 | F1-Score: 0.355 | Loss: 2.6197
+EARLY STOP COUNTER (2/4)
+[0:00:35.597348][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 94 Finished
+-------------------------------------------
+[Train 17] Epoch 95:
+[0:00:34] TRAINING SET     | Acc: 97.89% | Precision: 0.979  | Recall Score: 0.979 | F1-Score: 0.979 | Loss: 0.6699
+[0:00:02] VALIDATION SET   | Acc: 38.93% | Precision: 0.389 | Recall Score: 0.382 | F1-Score: 0.378 | Loss: 2.6161
+[0:00:36.213332][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 95 Finished
+-------------------------------------------
+[Train 17] Epoch 96:
+[0:00:33] TRAINING SET     | Acc: 97.80% | Precision: 0.978  | Recall Score: 0.978 | F1-Score: 0.978 | Loss: 0.6735
+[0:00:02] VALIDATION SET   | Acc: 36.53% | Precision: 0.365 | Recall Score: 0.365 | F1-Score: 0.358 | Loss: 2.6399
+EARLY STOP COUNTER (1/4)
+[0:00:35.979714][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 96 Finished
+-------------------------------------------
+[Train 17] Epoch 97:
+[0:00:34] TRAINING SET     | Acc: 97.85% | Precision: 0.979  | Recall Score: 0.977 | F1-Score: 0.979 | Loss: 0.6703
+[0:00:02] VALIDATION SET   | Acc: 38.57% | Precision: 0.386 | Recall Score: 0.384 | F1-Score: 0.380 | Loss: 2.5270
+[0:00:36.276011][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 97 Finished
+-------------------------------------------
+[Train 17] Epoch 98:
+[0:00:33] TRAINING SET     | Acc: 97.98% | Precision: 0.980  | Recall Score: 0.979 | F1-Score: 0.980 | Loss: 0.6676
+[0:00:02] VALIDATION SET   | Acc: 36.49% | Precision: 0.365 | Recall Score: 0.361 | F1-Score: 0.351 | Loss: 2.6103
+EARLY STOP COUNTER (1/4)
+[0:00:36.054693][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 98 Finished
+-------------------------------------------
+[Train 17] Epoch 99:
+[0:00:34] TRAINING SET     | Acc: 97.93% | Precision: 0.979  | Recall Score: 0.979 | F1-Score: 0.979 | Loss: 0.6675
+[0:00:02] VALIDATION SET   | Acc: 36.62% | Precision: 0.366 | Recall Score: 0.370 | F1-Score: 0.357 | Loss: 2.6276
+EARLY STOP COUNTER (2/4)
+[0:00:36.232602][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 99 Finished
+-------------------------------------------
+[Train 17] Epoch 100:
+[0:00:34] TRAINING SET     | Acc: 97.96% | Precision: 0.980  | Recall Score: 0.979 | F1-Score: 0.979 | Loss: 0.6684
+[0:00:02] VALIDATION SET   | Acc: 36.86% | Precision: 0.369 | Recall Score: 0.363 | F1-Score: 0.363 | Loss: 2.6601
+EARLY STOP COUNTER (3/4)
+[0:00:36.332416][Best Epoch: 5 (val_loss: 1.7682) (val_f1: 0.3271)] Epoch 100 Finished
+-------------------------------------------
+Restored to Best Epoch: Epoch 5:
+BEST VALIDATION STATE:
+Best Acc: 38.20% | Best Precision: 0.382 | Best Recall Score: 0.343 | Best F1-Score: 0.327 | Best Loss: 1.7682
+BEST TRAINING STATE:
+Best Acc: 41.09% | Best Precision: 0.411 | Best Recall Score: 0.374 | Best F1-Score: 0.375 | Best Loss: 1.6987
+[1:00:55.852942] Finished Training
