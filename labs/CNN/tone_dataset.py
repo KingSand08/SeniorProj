@@ -6,6 +6,7 @@ import torchaudio as ta
 from torch.utils.data import Dataset, DataLoader
 import pandas as pd
 
+
 class ToneAudioDataset(Dataset):
     def __init__(self, dataset_file, audio_dirs_path, transformation, target_sample_rate, num_samples, device='cpu', dataset_type='emotion', use_cache = False, save_to_disk = False, cache_dir=None):
         self.audio_df = pd.read_excel(dataset_file, skiprows=[0])
@@ -124,5 +125,3 @@ class ToneAudioDataset(Dataset):
             last_dim_padding=(0,num_padding) # first arg for left second for right padding. Make a list of tuples for multi dim
             waveform=pt.nn.functional.pad(waveform,last_dim_padding)
         return waveform
-
-
