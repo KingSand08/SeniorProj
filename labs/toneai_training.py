@@ -19,7 +19,6 @@ def train_header(dataloader_train: DataLoader, dataloader_val: DataLoader, early
             print(f"  {k}: {v}")
     print("--------------------------------------------------")
 
-    # 
     def _n_files(dl):
         return len(dl.dataset) if dl is not None else 0
         
