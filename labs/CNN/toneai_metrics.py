@@ -47,17 +47,17 @@ class ToneAIMetrics():
                     res[k] = self._metrics["cm"].compute().detach().cpu().numpy()
                 else:
                     res[k] = float(self._metrics[k].compute().item())
-            else:
+            elif k not in self._val_only_metrics:
                 res[k] = float(self._metrics[k].compute().item())
         self._set_metric_strings(res) 
         return res
     
     def print_self(self, train_set:bool = True, duration:timedelta = None):
-        if len(self._set_metric_strings) > 0:
+        if len(self._metric_string) <= 0:
             print("Nothing to print.")
             return
                 
-        print(f"[{str(duration).split('.')[0] if duration else "UNAVAILABLE"}] {"TRAINING" if train_set else "VALIDATION"} SET   {''.join(self._metric_string)}")
+        print(f"[{str(duration).split('.')[0] if duration else 'UNAVAILABLE'}] {('TRAINING' if train_set else 'VALIDATION'):<10} SET {''.join(self._metric_string)}")
         
             
     def reset(self):
