@@ -2,8 +2,8 @@ import os
 
 EMOTION_LABELS = ["Neutral", "Joy", "Trust", "Fear", "Surprise", "Sadness", "Disgust", "Anger", "Anticipation"]
 INTENSITY_LABELS = ["Neutral","I1","I2","I3"]
-AUDIO_FILE_PATH = os.path.abspath(os.path.join(os.getcwd(), os.pardir, os.pardir, "datasets", "files")) 
-DATA_PATH = os.path.abspath(os.path.join(os.getcwd(), os.pardir, os.pardir, "datasets", "categories", "data.xlsx"))
+AUDIO_FILE_PATH = os.path.abspath(os.path.join(os.getcwd(), os.pardir, "datasets", "files")) 
+DATA_PATH = os.path.abspath(os.path.join(os.getcwd(), os.pardir, "datasets", "categories", "data.xlsx"))
 CACHE_DIR = "./cache/waveform_cache/emotion"
 SAMPLE_RATE=16000
 LONGEST_VIDEO=4 # In seconds
