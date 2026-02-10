@@ -1,9 +1,8 @@
 import os
 import threading
-from queue import Queue
 import torch as pt
 import torchaudio as ta
-from torch.utils.data import Dataset, DataLoader
+from torch.utils.data import Dataset
 import pandas as pd
 
 
@@ -40,14 +39,11 @@ class ToneAudioDataset(Dataset):
         cache_path = os.path.join(self.cache_dir, f"{idx:06d}.pt") if self.cache_dir else None
     
         # 1) RAM cache FIRST (if enabled and already present)
-        if self.use_cache:
+        if self.use_cache and idx < len(self.cached_waveforms):
             # If we've already cached up to idx, return it immediately
-            if idx < len(self.cached_waveforms):
-                return self.cached_waveforms[idx], self.cached_labels[idx]
+            return self.cached_waveforms[idx], self.cached_labels[idx]
     
         # 2) DISK cache SECOND (if enabled and file exists)
-        #    - use semaphore to avoid hitting fd limits / concurrent open storms
-        #    - optionally populate RAM cache
         if self.save_to_disk and cache_path is not None and os.path.exists(cache_path):
             with self.semaphore:
                 cached = pt.load(cache_path, map_location="cpu")
@@ -78,14 +74,14 @@ class ToneAudioDataset(Dataset):
         waveform = self._right_pad(waveform)
         waveform = self.transformation(waveform)
     
-        # Save to disk if requested
+        # 3.1) SAVE TO DISK if enabled AFTER COMPUTE
         if self.save_to_disk and cache_path is not None and not os.path.exists(cache_path):
             with self.semaphore:
                 # Double-check inside the semaphore to avoid two writers racing
                 if not os.path.exists(cache_path):
                     pt.save({"waveform": waveform, "label": label}, cache_path)
     
-        # Save to RAM if requested
+        # 3.2) SAVE TO CACHE if enabled AFTER COMPUTE
         if self.use_cache:
             self.cached_waveforms.append(waveform)
             self.cached_labels.append(label)
