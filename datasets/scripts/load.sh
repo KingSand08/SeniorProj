@@ -4,16 +4,20 @@ DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 echo "➡️ Starting To load data ➡️ "
 
-echo "⌛️ Loading CREMA-D..."
-python3 "$DIR/load-crema.py"
-echo "✅ Loaded CREMA-D..."
+echo "⌛️ Loading CREMA-D 🌿..."
+python3 "$DIR/cli_interpreter.py" load_cremad
+echo "✅ Loaded CREMA-D 🌿..."
 
-echo "⌛️ Loading EmoGator..."
-python3 "$DIR/load-emogator.py"
-echo "✅ Loaded EmoGator..."
+echo "⌛️ Loading EmoGator 🐊..."
+python3 "$DIR/cli_interpreter.py" load_emogator
+echo "✅ Loaded EmoGator 🐊..."
 
-echo "⌛️ Combining Data Files..."
-python3 "$DIR/combine_data.py"
-echo "✅ Data Files Combined..."
+echo "⌛️ Loading JL Corpus 🤖..."
+python3 "$DIR/cli_interpreter.py" load_jlcorpus
+echo "✅ Loaded JL Corpus 🤖..."
+
+echo "⌛️ Combining Data Files 🪡..."
+python3 "$DIR/cli_interpreter.py" combine
+echo "✅ Data Files Combined 👔..."
 
 echo "🏁 Finished Loading Data 🏁"
