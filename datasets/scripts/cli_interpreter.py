@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-"""
-cli_interpreter.py
-
-Small command-line entrypoint for ToneAI dataset ingestion utilities.
+"""Small command-line entrypoint for ToneAI dataset ingestion utilities.
 
 This script routes a single command to functions implemented in `dataset_manager`
 (kept in the same directory). It is intended to be run from the terminal to
@@ -30,10 +27,11 @@ Usage:
     - python3 cli_interpreter.py load_jlcorpus
     - python3 cli_interpreter.py combine
 
-Yields:
+Returns:
     - 0 : Success
     - 1 : Command ran but failed due to an exception
     - 2 : Invalid usage or unknown command
+
 """
 
 import sys

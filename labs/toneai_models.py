@@ -1,4 +1,3 @@
-import os
 import torch as pt
 from torch import nn
 
@@ -42,3 +41,18 @@ class CNNNetwork(nn.Module):
         x=self.dropout(x)
         logits=self.linear2(x)
         return logits
+
+#! Still need to test and refine (just moved over from DNN model testing)
+class RNNModel(nn.Module):
+    def __init__(self, x_train: pt.tensor, y_train: pt.tensor):
+        super().__init__()
+        self.net = nn.Sequential(
+            nn.Linear(x_train.shape[1], x_train.shape[1]),
+            nn.LeakyReLU(0.01),
+            nn.Linear(x_train.shape[1], 5504),
+            nn.LeakyReLU(0.01),
+            nn.Linear(5504, y_train.shape[1]),
+        )
+    
+    def forward(self, x):
+        return self.net(x)

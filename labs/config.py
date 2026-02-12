@@ -1,7 +1,8 @@
+"""This module is for containing all of the project constants"""
 import os
 
 EMOTION_LABELS = ["Neutral", "Joy", "Trust", "Fear", "Surprise", "Sadness", "Disgust", "Anger", "Anticipation"]
-INTENSITY_LABELS = ["Neutral", "I1", "I2", "I3"]
+INTENSITY_LABELS = ["INeutral", "I1", "I2", "I3"]
 AUDIO_FILE_PATH = os.path.abspath(os.path.join(os.getcwd(), os.pardir, "datasets", "files")) 
 DATA_PATH = os.path.abspath(os.path.join(os.getcwd(), os.pardir, "datasets", "categories", "data.xlsx"))
 CACHE_DIR = "./cache/waveform_cache/emotion"

@@ -1,9 +1,18 @@
 import os, sys, pathlib
 from collections import OrderedDict
 from typing import Callable, Optional, Dict, Any
+from pathlib import Path
+
+# Import the config variables, for these functions those would be the Tone AI dataset labels
+project_root = Path(__file__).resolve().parents[2]
+if str(project_root) not in sys.path:
+    sys.path.insert(0, str(project_root))
+
+from labs.config import EMOTION_LABELS, INTENSITY_LABELS
 
 def dataset_loader(dataset_name: str, emotion_mapper: dict, intensity_mapper: dict, file_parse_func: Callable[[str], Optional[Dict[str, Any]]], out_location: pathlib.PosixPath = None) -> pathlib.Path:
-    """
+    """Dataset Loader/Generator
+    
     Loads all the files in a dataset and maps the dataset specific emotions, to the proper ToneAI emotion types.
     Outputs the file in either the given output location `out_location`, or defaults to ./datasets/categories.
     The output is specific just to the dataset, if a combination of datasets are needed, please refer to the 
@@ -19,8 +28,12 @@ def dataset_loader(dataset_name: str, emotion_mapper: dict, intensity_mapper: di
             formatting.
         - out_location (pathlib.PosixPath): is the desired location of the out file (dataset data excel sheet).
     
-    Returns:
+    Results:
         - pathlib.Path: the filepath for the output file.
+    
+    Yields:
+        - generates dataset based excel file.
+    
     """
     if out_location is None:
         script_dir = pathlib.Path(__file__).resolve().parent
@@ -43,12 +56,10 @@ def dataset_loader(dataset_name: str, emotion_mapper: dict, intensity_mapper: di
     if not data_dir.exists():
         raise FileNotFoundError(f"[!] Data directory not found: {data_dir}")
 
-    columns = [
-        'Id', 'Dataset', 'File',                                                                # File Documentation Settings
-        'Neutral','Joy','Trust','Fear','Surprise','Sadness','Disgust','Anger','Anticipation',   # Emotion Information
-        'INeutral','I1','I2','I3',                                                              # Intensity Information
-    ]
-
+    columns = ['Id', 'Dataset', 'File',]
+    columns.extend(EMOTION_LABELS)
+    columns.extend(INTENSITY_LABELS)
+    
     # 1. Collect and sort files
     files = []
     for root, _, fnames in os.walk(data_dir):
@@ -70,12 +81,12 @@ def dataset_loader(dataset_name: str, emotion_mapper: dict, intensity_mapper: di
         ecache = emotion_mapper.get(parsed_file_data["found_emotion"])
         if ecache is None:
             continue
-        elif ecache not in ('Neutral','Joy','Trust','Fear','Surprise','Sadness','Disgust','Anger','Anticipation',):
+        elif ecache not in EMOTION_LABELS:
             raise FileNotFoundError(f"ERROR CAPTURING FILE AT EMOTION: {parsed_file_data["found_emotion"]}")
         icache = intensity_mapper.get(parsed_file_data["found_intensity"])
         if icache is None:
             continue
-        elif icache not in ('INeutral','I1','I2','I3',):
+        elif icache not in INTENSITY_LABELS:
             raise FileNotFoundError(f"ERROR CAPTURING FILE AT INTENSITY: {parsed_file_data["found_intensity"]}")
         
         # Setup row
@@ -106,16 +117,19 @@ import pathlib
 from typing import List
 
 def combine_datasets(dataset_names: List[str], out_name: str = "data.xlsx", desired_out_path:pathlib.PosixPath = None ) -> pathlib.Path:
-    """
-    Combine already-exported category sheets from /categories into one /categories/{out_name}.
+    """Combine already-exported category sheets from /categories into one /categories/{out_name}.
 
     Args:
         - dataset_names (List[str]): List of strings which refer to the database name.
         - out_name (str): Is the desired name of the output file, default value is `data.xlsx`.
         - desired_out_path (pathlib.PosixPath): Is the desired location of the out file (combined data excel sheet).
     
-    Returns:
+    Results:
         - pathlib.Path: the filepath for the output file.
+    
+    Yields:
+        - generates combined dataset based excel file.
+    
     """
 
     try:
@@ -148,15 +162,6 @@ def combine_datasets(dataset_names: List[str], out_name: str = "data.xlsx", desi
         return pd.read_excel(path)
 
     def ensure_columns(df, default_dataset: str):
-        # Back-compat: if any old column names appear
-        if "Sad" in df.columns and "Sadness" not in df.columns:
-            df = df.rename(columns={"Sad": "Sadness"})
-
-        if "Dataset" not in df.columns:
-            df["Dataset"] = default_dataset
-        if "File" not in df.columns:
-            df["File"] = ""
-
         # ensure all required emo/int columns exist
         for c in EMO_COLS + INT_COLS:
             if c not in df.columns:

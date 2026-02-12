@@ -1,14 +1,19 @@
 import math
 import time
 from datetime import timedelta, datetime
+from typing import Literal
 import torch as pt
 from tqdm.notebook import tqdm
 from toneai_metrics import ToneAIMetrics
-from torch import device as pt_device, nn
-from torch.utils.data import DataLoader
 
 
-def train_header(dataloader_train: DataLoader, dataloader_val: DataLoader, early_stop_patience: int = 4, early_stop_min_delta: float = 0.0, run_config = None):
+def train_header(dataloader_train: pt.utils.data.DataLoader, dataloader_val: pt.utils.data.DataLoader, early_stop_patience: int = 4, early_stop_min_delta: float = 0.0, run_config: dict = None):
+    """Prints the metrics of:
+        - The dataloader partitions (train/validation)
+        - The early stopping details
+        - (OPTIONAL) run config json file, (this is used in our Optuna Trials).
+    
+    """
     # Header at top of file
     print(f"run_started: {datetime.now().isoformat(timespec='seconds')}")
     print(f"metrics: loss, acc, precision, f1_macro, recall_macro, val_loss (early stop monitor)")
@@ -28,8 +33,35 @@ def train_header(dataloader_train: DataLoader, dataloader_val: DataLoader, early
     print(f"Training for model (dataset properties of: # of files: {total_files}, Train Partition: {train_part*100:.2f}%, Val Partition: {val_part*100:.2f}%)")
 
 
-# Training Functions for CNN Tone AI Class
-def _train_part_epoch(model, loss_fn, optimizer, device, dataloader_train, metric_loader, prof=None,):
+# Training Functions for a Tone AI Model Class
+def _train_part_epoch(
+    model:pt.nn, 
+    loss_fn: pt.nn.CrossEntropyLoss, 
+    optimizer: pt.optim, 
+    device: pt.device, 
+    dataloader_train: pt.utils.data.DataLoader, 
+    metric_loader: ToneAIMetrics, 
+    prof: pt.profiler = None,):
+    """Training Epoch of our Model
+    
+    Note:
+        The metrics are computed and not cleared in this function. It is up to the parent function to properly 
+        handle any ToneAIMetrics object for any usage and resetting. The cacluations of metrics are also expected 
+        to be handled by the ToneAIMetrics object. This function does not explictly return anything, but both the 
+        model and ToneAIMetrics object will be mutated.
+    
+    Args:
+        - model (torch.nn): PyTorch based model to be trained.
+        - loss_fn (torch.nn.CrossEntropyLoss): PyTorch loss function. For the means of our model it will 
+            always be rossEntropy, as we are training a multiclass model.
+        - optimizer (torch.optim): PyTorch Optimizer, used in training.
+        - device (torch.device): PyTorch device variable, the device in which training computations will be 
+            done on.
+        - dataloader_train (torch.utils.data.DataLoader): PyTorch Dataloader for training data.
+        - metric_loader (ToneAIMetrics): Acts as the metrics tracker and manager for training this model.
+        - deprecated:: prof (torch.profiler): PyTorch Profiler for metric tracking.
+    
+    """
     model.train()
     for waveform,label in tqdm(dataloader_train, desc="Training Batches", leave=False):
         waveform=waveform.to(device, non_blocking=True)
@@ -49,7 +81,32 @@ def _train_part_epoch(model, loss_fn, optimizer, device, dataloader_train, metri
             prof.step()
 
 
-def _eval_part_epoch(model, loss_fn, device, eval_dataloader, metric_loader, split_name = "VAL",):
+def _eval_part_epoch(
+    model:pt.nn, 
+    loss_fn: pt.nn.CrossEntropyLoss, 
+    device: pt.device, 
+    eval_dataloader: pt.utils.data.DataLoader, 
+    metric_loader: ToneAIMetrics, 
+    split_name: Literal["VALIDATION", "TEST"],):
+    """Evaluation Epoch of our Model (can be used as either: Testing or Validation)
+    
+    Note:
+        The metrics are computed and not cleared in this function. It is up to the parent function to properly 
+        handle any ToneAIMetrics object for any usage and resetting. The cacluations of metrics are also expected 
+        to be handled by the ToneAIMetrics object. This function does not explictly return anything, except for  
+        the ToneAIMetrics object, it will be mutated. The model passed will not be changed, only evaluated.
+    
+    Args:
+        - model (torch.nn): PyTorch based model to be trained.
+        - loss_fn (torch.nn.CrossEntropyLoss): PyTorch loss function. As our model is multiclass classification, 
+            it will always be CrossEntropy.
+        - device (torch.device): PyTorch device variable, the device in which training computations will be 
+            done on.
+        - eval_dataloader (torch.utils.data.DataLoader): PyTorch Dataloader used for evaluating the model.
+        - metric_loader (ToneAIMetrics): Acts as the metrics tracker and manager for training this model.
+        - split_name (str): The label on the tqdm loader, either VALIDATION or TEST.
+    
+    """
     model.eval()
     with pt.no_grad():
         for waveform, label in tqdm(eval_dataloader, desc=f"{split_name} Batches", leave=False):
@@ -64,23 +121,63 @@ def _eval_part_epoch(model, loss_fn, device, eval_dataloader, metric_loader, spl
 
 
 def train(
-    model, 
-    dataloader_train: DataLoader, 
-    dataloader_val: DataLoader, 
-    loss_fn: nn.CrossEntropyLoss, 
+    model: pt.nn, 
+    device: pt.device, 
+    dataloader_train: pt.utils.data.DataLoader, 
+    dataloader_val: pt.utils.data.DataLoader, 
+    loss_fn: pt.nn.CrossEntropyLoss, 
     optimizer: pt.optim, 
-    device: pt_device, 
     epochs: int, 
     metric_loader: ToneAIMetrics, 
+    dataloader_test: pt.utils.data.DataLoader,
     prof = None, 
-    train_num: int = -1, 
+    trial_num: int = -1, 
     early_stop: bool = True,
     early_stop_patience: int = 4, 
     early_stop_min_delta: float = 0.0, 
     hard_early_stop: bool = True,
-    hard_early_stop_loss_lim: int = 2.1,
+    hard_early_stop_loss_lim: float = 2.1,
     hard_early_stop_epoch_lim: int = 4,
-):
+) -> dict:
+    """Tone AI PyTorch Training Function (Train + Evaluate)
+    
+    Note:
+        Patience and hard stopping are both enabled by default. For more, custom data handling, you may disable them.
+        The profiler and test dataloader set are currently disabled, keep note that passing an argument to it wont do 
+        anything, it is marked as a future feature but very well may be removed instead.  
+    
+    Args:
+        - model (torch.nn): PyTorch based model to be trained and evaluated.
+        - device (torch.device): PyTorch device variable, the device in which training and evaluating computations 
+            will be done on.
+        - dataloader_train (torch.utils.data.DataLoader): PyTorch Dataloader for training data.
+        - dataloader_val (torch.utils.data.DataLoader): PyTorch Dataloader used for evaluating the model after each
+            training epoch.
+            the model.
+        - loss_fn (torch.nn.CrossEntropyLoss): PyTorch loss function. As our model is multiclass classification, 
+            it will always be CrossEntropy.
+        - optimizer (torch.optim): PyTorch Optimizer, used in training.
+        - epochs (int): The number of epochs the model will be trained on
+        - metric_loader (ToneAIMetrics): Acts as the metrics tracker and manager for training this model.
+        - deprecated:: (OPTIONAL) dataloader_test  (torch.utils.data.DataLoader): PyTorch Dataloader used for evaluating 
+        - (OPTIONAL) deprecated:: prof (torch.profiler): PyTorch Profiler for metric tracking.
+        - (OPTIONAL OPTUNA ARG) trial_num (int): The trial number, used for better Optuna organizing/viewing.
+        - (OPTIONAL) early_stop (bool): Toggle for early stopping, default is on (True).
+        - (OPTIONAL) early_stop_patience (int): The early loss patience in which the hard stop will trigger.
+        - (OPTIONAL) early_stop_min_delta (float): The minimum amount of improvement needed in a monitored metric for 
+            the not to early stop to trigger.
+        - (OPTIONAL) hard_early_stop (bool): Toggle for hard stopping, default is on (True).
+        - (OPTIONAL) hard_early_stop_loss_lim (float): The maximum loss in which the hard stop will activate.
+        - (OPTIONAL) hard_early_stop_epoch_lim (int): The epoch in which the hard stop will activate.
+    
+    Yields:
+        Returns dictionary, the following are the keys and their values. The value is of either None or ToneAIMetrics
+        "train"      :: best_model_state_dict, "fin_epoch": best_epoch} The best training metrics (based on the best 
+                            validation metrics).
+        "validation" :: the best validation metrics.
+        "state"      :: the best model state, and the epoch that best validation metrics was on.
+    
+    """
     # Start epoch training/tuning timer
     training_start_time = time.time()    
     # Container for best evaluation metrics
@@ -99,8 +196,8 @@ def train(
     # Training Sequence
     for cur_epoch in tqdm(range(epochs), desc="Epoch Progress", leave=False):
         epoch_start_time = time.time()
-        if train_num != -1:
-            print(f"[Train {train_num}] Epoch {cur_epoch+1}:")
+        if trial_num != -1:
+            print(f"[Train {trial_num}] Epoch {cur_epoch+1}:")
         else:
             print(f"Epoch {cur_epoch+1}:")
 

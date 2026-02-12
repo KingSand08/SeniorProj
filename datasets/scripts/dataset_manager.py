@@ -5,6 +5,7 @@ exports it to the `./datasets/categories` directory.
 
 Attributes:
     - FILES_PATH: Directory to where the dataset files are located.
+
 """
 
 import os, re
@@ -24,7 +25,8 @@ def parse_file(file_abspath:str, pat:re.Pattern) -> re.Match:
 
 # CREMA-D
 def load_cremad_dataset():
-    """
+    """Map + Generate CREMA-D Dataset Excel File
+    
     Maps the CREMA-D dataset to a ToneAI acceptable dataset partition. 
     Writes the output to ./datasets/categories/cremad.xlsx
     
@@ -63,6 +65,7 @@ def load_cremad_dataset():
             Boredom = Disgust (High)
             Annoyance = Anger (High)
             Interest = Anticipation (High)
+    
     """
     emotion_mapper = {
         'HAP': 'Joy',
@@ -86,7 +89,8 @@ def load_cremad_dataset():
 #? def dataset_loader(dataset_name: str, emotion_mapper: dict, intensity_mapper: dict, file_parse_func: function,):
 # EmoGator
 def load_emogator_dataset():
-    """
+    """Map + Generate EmoGator Dataset Excel File
+
     Maps the EmoGator dataset to a ToneAI acceptable dataset partition. 
     Writes the output to ./datasets/categories/emogator.xlsx
     
@@ -131,6 +135,7 @@ def load_emogator_dataset():
             Joy (Joy, I3) = Triumph                             (emo id: 30)(toneai map: Joy)
         
         Inensity will not be manually mapped for this set...we are using the author's original intensity marker and mapping that instead.
+    
     """
     emotion_mapper = {
         # Neutral
@@ -168,7 +173,8 @@ def load_emogator_dataset():
 
 # JL Corpus
 def load_jlcorpus_dataset():
-    """
+    """Map + Generate JL Corpus Dataset Excel File
+
     Maps the JL Corpus dataset to a ToneAI acceptable dataset partition. 
     Writes the output to ./datasets/categories/jlcorpus.xlsx
     
@@ -192,6 +198,7 @@ def load_jlcorpus_dataset():
             9.  Concerned                 = Apprehension             = [Fear, I1]
             10. Assertive                 = Acceptance               = [Trust, I1]
             11. Anxiety                   = Fear                     = [Fear, I2]
+    
     """
     emotion_mapper = {
         # Neutral
@@ -234,7 +241,5 @@ def load_jlcorpus_dataset():
     dataset_loader("JL Corpus", emotion_mapper, intensity_mapper, path_resolver)
 
 def call_combine_datasets():
-    """
-    The function for calling all the datasets setup in this manager
-    """
+    """The function for calling all the datasets setup in this manager"""
     combine_datasets(['CREMA-D', 'EmoGator', 'JL Corpus'])
