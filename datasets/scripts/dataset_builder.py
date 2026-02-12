@@ -1,0 +1,209 @@
+import os, sys, pathlib
+from collections import OrderedDict
+from typing import Callable, Optional, Dict, Any
+
+def dataset_loader(dataset_name: str, emotion_mapper: dict, intensity_mapper: dict, file_parse_func: Callable[[str], Optional[Dict[str, Any]]], out_location: pathlib.PosixPath = None) -> pathlib.Path:
+    """
+    Loads all the files in a dataset and maps the dataset specific emotions, to the proper ToneAI emotion types.
+    Outputs the file in either the given output location `out_location`, or defaults to ./datasets/categories.
+    The output is specific just to the dataset, if a combination of datasets are needed, please refer to the 
+    `comine_datasets` in this module.
+    
+    Args:
+        - dataset_name (str): is the name of the dataset, should be the name that will be used for model training.
+        - emotion_mapper (dict): is the map for which the dataset emotion is mapped to the acceptable ToneAI dataset.
+        - intensity_mapper (dict): is the map for which the dataset intensity is mapped to the acceptable ToneAI 
+            dataset.
+        - file_parse_func (Callable[[str], Optional[Dict[str, Any]]]): is the function which will parse each file in
+            the dataset. Each dataset is responsible for its own unique file parsing to handle their unique file 
+            formatting.
+        - out_location (pathlib.PosixPath): is the desired location of the out file (dataset data excel sheet).
+    
+    Returns:
+        - pathlib.Path: the filepath for the output file.
+    """
+    if out_location is None:
+        script_dir = pathlib.Path(__file__).resolve().parent
+        base_dir   = script_dir.parent
+        data_dir   = base_dir / "files" / dataset_name
+        out_xlsx   = base_dir / "categories" / f"{dataset_name.lower().replace(" ", "")}.xlsx"
+    else:
+        out_xlsx = out_location / f"{dataset_name.lower().replace(" ", "")}.xlsx"
+        
+    if not data_dir.exists():
+        raise FileNotFoundError(f"[!] Data directory not found: {data_dir}")
+
+    # --- deps ---
+    try:
+        import pandas as pd  # requires openpyxl for xlsx
+    except Exception as e:
+        sys.stderr.write("[!] pandas/openpyxl required. Try: pip install pandas openpyxl\n")
+        raise
+
+    if not data_dir.exists():
+        raise FileNotFoundError(f"[!] Data directory not found: {data_dir}")
+
+    columns = [
+        'Id', 'Dataset', 'File',                                                                # File Documentation Settings
+        'Neutral','Joy','Trust','Fear','Surprise','Sadness','Disgust','Anger','Anticipation',   # Emotion Information
+        'INeutral','I1','I2','I3',                                                              # Intensity Information
+    ]
+
+    # 1. Collect and sort files
+    files = []
+    for root, _, fnames in os.walk(data_dir):
+        for fn in fnames:
+            lf = fn.lower()
+            if lf.endswith(('.wav')):
+                files.append(os.path.join(root, fn))
+    files.sort()
+
+    rows = []
+    rid = 0
+
+    # 2. Map each file to proper emotion and intensity class
+    for file_abspath in files: 
+        # Parse the file contents based on dataset file format
+        parsed_file_data = file_parse_func(file_abspath)
+               
+        # Verify mapping
+        ecache = emotion_mapper.get(parsed_file_data["found_emotion"])
+        if ecache is None:
+            continue
+        elif ecache not in ('Neutral','Joy','Trust','Fear','Surprise','Sadness','Disgust','Anger','Anticipation',):
+            raise FileNotFoundError(f"ERROR CAPTURING FILE AT EMOTION: {parsed_file_data["found_emotion"]}")
+        icache = intensity_mapper.get(parsed_file_data["found_intensity"])
+        if icache is None:
+            continue
+        elif icache not in ('INeutral','I1','I2','I3',):
+            raise FileNotFoundError(f"ERROR CAPTURING FILE AT INTENSITY: {parsed_file_data["found_intensity"]}")
+        
+        # Setup row
+        row = OrderedDict((c, 0) for c in columns)
+        row['Dataset'] = dataset_name
+        row['Id'] = rid
+        row['File'] = str(pathlib.Path(file_abspath).relative_to(data_dir))
+
+        # Add data to row
+        row[ecache] = 1
+        row[icache] = 1
+
+        # Advance to next file
+        rows.append(row)
+        rid += 1
+
+    # 3. Export to report excel sheet
+    df = pd.DataFrame(rows, columns=columns)
+    out_xlsx.parent.mkdir(parents=True, exist_ok=True)
+    df.to_excel(out_xlsx, index=False, engine='openpyxl')
+
+    # 4. Print report export status
+    print(f"[OK] Wrote {out_xlsx} with {len(df)} rows.")
+    return out_xlsx
+
+
+import pathlib
+from typing import List
+
+def combine_datasets(dataset_names: List[str], out_name: str = "data.xlsx", desired_out_path:pathlib.PosixPath = None ) -> pathlib.Path:
+    """
+    Combine already-exported category sheets from /categories into one /categories/{out_name}.
+
+    Args:
+        - dataset_names (List[str]): List of strings which refer to the database name.
+        - out_name (str): Is the desired name of the output file, default value is `data.xlsx`.
+        - desired_out_path (pathlib.PosixPath): Is the desired location of the out file (combined data excel sheet).
+    
+    Returns:
+        - pathlib.Path: the filepath for the output file.
+    """
+
+    try:
+        import pandas as pd
+    except Exception:
+        raise RuntimeError("[!] pandas/openpyxl required. Try: pip install pandas openpyxl")
+
+    if desired_out_path is None:
+        script_dir = pathlib.Path(__file__).resolve().parent
+        base_dir   = script_dir.parent
+        cat_dir    = base_dir / "categories"
+    else:
+        cat_dir = desired_out_path
+
+    # canonical schema
+    EMO_COLS = ['Neutral','Joy','Trust','Fear','Surprise','Sadness','Disgust','Anger','Anticipation']
+    INT_COLS = ['INeutral','I1','I2','I3']
+    FINAL_COLS = ['Id','Dataset','File', *EMO_COLS, *INT_COLS]
+
+    # map friendly dataset names -> output filenames written by your loaders
+    file_map = {
+        "CREMA-D": "crema-d.xlsx",
+        "EmoGator": "emogator.xlsx",
+        "JL Corpus": "jlcorpus.xlsx",
+    }
+
+    def read_xlsx(path: pathlib.Path):
+        if not path.exists():
+            raise FileNotFoundError(f"[!] Missing input: {path}")
+        return pd.read_excel(path)
+
+    def ensure_columns(df, default_dataset: str):
+        # Back-compat: if any old column names appear
+        if "Sad" in df.columns and "Sadness" not in df.columns:
+            df = df.rename(columns={"Sad": "Sadness"})
+
+        if "Dataset" not in df.columns:
+            df["Dataset"] = default_dataset
+        if "File" not in df.columns:
+            df["File"] = ""
+
+        # ensure all required emo/int columns exist
+        for c in EMO_COLS + INT_COLS:
+            if c not in df.columns:
+                df[c] = 0
+
+        if "Id" not in df.columns:
+            df["Id"] = range(len(df))
+
+        # drop extras, enforce order
+        for c in FINAL_COLS:
+            if c not in df.columns:
+                df[c] = 0 if c in (EMO_COLS + INT_COLS + ["Id"]) else ""
+        return df[FINAL_COLS]
+
+    def coerce_types(df):
+        for c in EMO_COLS + INT_COLS:
+            df[c] = df[c].fillna(0).astype(int)
+        df["Id"] = df["Id"].fillna(0).astype(int)
+        df["File"] = df["File"].astype(str)
+        df["Dataset"] = df["Dataset"].astype(str)
+        return df
+
+    frames = []
+    for ds in dataset_names:
+        if ds not in file_map:
+            raise ValueError(f"[!] Unknown dataset '{ds}'. Known: {list(file_map.keys())}")
+
+        path = cat_dir / file_map[ds]
+        df = read_xlsx(path)
+        df = ensure_columns(df, default_dataset=ds)
+        df = coerce_types(df)
+        frames.append(df)
+
+    combined = pd.concat(frames, ignore_index=True)
+
+    # drop duplicates by Dataset+File (safety)
+    combined = combined.drop_duplicates(subset=["Dataset","File"], keep="first").reset_index(drop=True)
+
+    # reassign Id 0..N-1
+    combined["Id"] = range(len(combined))
+
+    # final order/types
+    combined = coerce_types(combined[FINAL_COLS])
+
+    out_path = cat_dir / out_name
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    combined.to_excel(out_path, index=False, engine="openpyxl")
+
+    print(f"[OK] Wrote {out_path} with {len(combined)} rows.")
+    return out_path

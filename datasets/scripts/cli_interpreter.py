@@ -1,4 +1,41 @@
 #!/usr/bin/env python3
+"""
+cli_interpreter.py
+
+Small command-line entrypoint for ToneAI dataset ingestion utilities.
+
+This script routes a single command to functions implemented in `dataset_manager`
+(kept in the same directory). It is intended to be run from the terminal to
+load individual datasets and/or build a combined dataset.
+
+Note:
+  `dataset_manager.py` is imported by temporarily adding this script's directory
+  to `sys.path`, allowing the script to run without requiring the project to be
+  installed as a package.
+  
+Commands:
+    - load_cremad     Load/prepare the CREMA-D dataset.
+    - load_emogator   Load/prepare the EmoGator dataset.
+    - load_jlcorpus   Load/prepare the JL Corpus dataset.
+    - combine         Combine all prepared datasets into a single output.
+
+Aliases:
+    - load_crema, load_crema-d      -> load_cremad
+    - load_jl-corpus                -> load_jlcorpus
+    - combine_datasets, combine-all -> combine
+
+Usage:
+    - python3 cli_interpreter.py load_cremad
+    - python3 cli_interpreter.py load_emogator
+    - python3 cli_interpreter.py load_jlcorpus
+    - python3 cli_interpreter.py combine
+
+Yields:
+    - 0 : Success
+    - 1 : Command ran but failed due to an exception
+    - 2 : Invalid usage or unknown command
+"""
+
 import sys
 import pathlib
 
