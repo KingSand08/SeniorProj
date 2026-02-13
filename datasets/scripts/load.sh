@@ -20,6 +20,14 @@ echo "⌛️ Loading RAVDESS 🗣️..."
 python3 "$DIR/cli_interpreter.py" load_ravdess
 echo "✅ Loaded RAVDESS 🗣️..."
 
+echo "⌛️ Loading SAVEE ✌️..."
+python3 "$DIR/cli_interpreter.py" load_savee
+echo "✅ Loaded SAVEE ✌️..."
+
+echo "⌛️ Loading TESS 🌳..."
+python3 "$DIR/cli_interpreter.py" load_tess
+echo "✅ Loaded TESS 🌳..."
+
 echo "⌛️ Combining Data Files 🪡..."
 python3 "$DIR/cli_interpreter.py" combine
 echo "✅ Data Files Combined 👔..."

@@ -35,6 +35,13 @@ def dataset_loader(dataset_name: str, emotion_mapper: dict, intensity_mapper: di
         - generates dataset based excel file.
     
     """
+    if emotion_mapper is None and intensity_mapper is None:
+        raise ValueError(f"[!] Both the Emotion and the Intensity maps are blank! Please have at least ONE not `None`.")
+    elif emotion_mapper is None:
+        print("[?] Skipping emotion mapping (`emotion_mapper = None`), if this was intentional ignore this message, otherwise please fix your function call.")
+    elif intensity_mapper is None:
+        print("[?] Skipping intensity mapping (`intensity_mapper = None`), if this was intentional ignore this message, otherwise please fix your function call.")
+    
     if out_location is None:
         script_dir = pathlib.Path(__file__).resolve().parent
         base_dir   = script_dir.parent
@@ -78,16 +85,22 @@ def dataset_loader(dataset_name: str, emotion_mapper: dict, intensity_mapper: di
         parsed_file_data = file_parse_func(file_abspath)
                
         # Verify mapping
-        ecache = emotion_mapper.get(parsed_file_data["found_emotion"])
-        if ecache is None:
-            continue
-        elif ecache not in EMOTION_LABELS:
-            raise FileNotFoundError(f"ERROR CAPTURING FILE AT EMOTION: {parsed_file_data["found_emotion"]}")
-        icache = intensity_mapper.get(parsed_file_data["found_intensity"])
-        if icache is None:
-            continue
-        elif icache not in INTENSITY_LABELS:
-            raise FileNotFoundError(f"ERROR CAPTURING FILE AT INTENSITY: {parsed_file_data["found_intensity"]}")
+        if emotion_mapper is not None:
+            ecache = emotion_mapper.get(parsed_file_data["found_emotion"])
+            if ecache is None:
+                continue
+            elif ecache not in EMOTION_LABELS:
+                raise FileNotFoundError(f"ERROR CAPTURING FILE AT EMOTION: {parsed_file_data["found_emotion"]}")
+        else:
+            ecache = None
+        if intensity_mapper is not None:
+            icache = intensity_mapper.get(parsed_file_data["found_intensity"])
+            if icache is None:
+                continue
+            elif icache not in INTENSITY_LABELS:
+                raise FileNotFoundError(f"ERROR CAPTURING FILE AT INTENSITY: {parsed_file_data["found_intensity"]}")
+        else:
+            icache = None
         
         # Setup row
         row = OrderedDict((c, 0) for c in columns)
@@ -96,8 +109,10 @@ def dataset_loader(dataset_name: str, emotion_mapper: dict, intensity_mapper: di
         row['File'] = str(pathlib.Path(file_abspath).relative_to(data_dir))
 
         # Add data to row
-        row[ecache] = 1
-        row[icache] = 1
+        if ecache is not None:
+            row[ecache] = 1
+        if icache is not None:
+            row[icache] = 1
 
         # Advance to next file
         rows.append(row)

@@ -240,7 +240,7 @@ def load_jlcorpus_dataset():
         return {"found_emotion": m.group('emo'), "found_intensity": m.group('emo')}
     dataset_loader("JL Corpus", emotion_mapper, intensity_mapper, path_resolver)
 
-# CREMA-D
+# RAVDESS
 def load_ravdess_dataset():
     """Map + Generate RAVDESS Dataset Excel File
     
@@ -300,16 +300,131 @@ def load_ravdess_dataset():
 
     intensity_mapper = {'01': 'I2', '02': 'I3'}
     
-    CREMAD_PAT = re.compile(r'^(?P<modality>\d{2})-(?P<voice_channel>\d{2})-(?P<emo>\d{2})-(?P<inten>\d{2})-(?P<statement>\d{2})-(?P<repetition>\d{2})-(?P<actor_id>\d{2})\.(?:wav)$', re.I)
+    RAVDESS_PAT = re.compile(r'^(?P<modality>\d{2})-(?P<voice_channel>\d{2})-(?P<emo>\d{2})-(?P<inten>\d{2})-(?P<statement>\d{2})-(?P<repetition>\d{2})-(?P<actor_id>\d{2})\.(?:wav)$', re.I)
     
     def path_resolver(file_abspath) -> dict:
-        m = parse_file(file_abspath, CREMAD_PAT)
+        m = parse_file(file_abspath, RAVDESS_PAT)
         if m.group('emo') == '01':
             return {"found_emotion": "Neutral", "found_intensity": "INeutral"}
         return {"found_emotion": m.group('emo').upper(), "found_intensity": m.group('inten').upper()}
     
     dataset_loader("RAVDESS", emotion_mapper, intensity_mapper, path_resolver)
 
+# SAVEE
+def load_savee_dataset():
+    """Map + Generate SAVEE Dataset Excel File
+    
+    Maps the SAVEE dataset to a ToneAI acceptable dataset partition. 
+    Writes the output to ./datasets/categories/savee.xlsx
+        
+    Note:
+        Dataset Notes:
+            SAVEE Emotional speech audio filename setup:
+                • Actor ID: Four native English male speakers (identified as DC, JE, JK, KL).
+                • Emotion: anger (a), disgust (d), fear (f), happiness (h), sadness (sa), surprise (su), and neutral (n)
+                • Sentence #: 1-15
+            subsequent identifier is separated by an dash (-).
+            Based on SAVEE Emotional speech audio Dataset documentation (https://www.kaggle.com/datasets/ejlok1/surrey-audiovisual-expressed-emotion-savee)
+        
+        Usable Emotions → These Emotions (#! is not usable):
+            Neutral = (n)
+            Joy = (h)
+            Sadness = (sa)
+            Anger = (a)
+            Fear = (f)
+            Disgust = (d)
+            Surprise = (su)
+        Usable Intensity → These Intensities (#! is not usable):
+            not disclosed so not usable...
+    """
+    emotion_mapper = {
+        # Neutral
+        'n': 'Neutral',
+        # Joy
+        'h': 'Joy',
+        # Trust
+        #! None
+        # Fear
+        'f': 'Fear',
+        # Surprise
+        'su': 'Surprise',
+        # Sad
+        'sa': 'Sadness',
+        # Disgust
+        'd': 'Disgust',
+        # Anger
+        'a': 'Anger',
+        # Anticipation
+        #! None
+        # Skip
+        #! None
+    }
+    
+    SAVEE_PAT = re.compile(r'^(?P<id>[A-Z]{2})_(?P<emo>[a-z]{1,2})(?P<sentence_num>\d{2})\.(?:wav)$', re.I)
+    
+    def path_resolver(file_abspath) -> dict:
+        m = parse_file(file_abspath, SAVEE_PAT)
+        return {"found_emotion": m.group('emo'), "found_intensity": None}
+    
+    dataset_loader("SAVEE", emotion_mapper, None, path_resolver)
+
+# TESS
+def load_tess_dataset():
+    """Map + Generate TESS Dataset Excel File
+    
+    Maps the TESS dataset to a ToneAI acceptable dataset partition. 
+    Writes the output to ./datasets/categories/tess.xlsx
+        
+    Note:
+        Dataset Notes:
+            TESS Emotional speech audio filename setup:
+                • Actor ID
+                • Emotion: anger (angry), disgust, fear, happiness (happy), pleasant surprise (ps), sadness (sad), and neutral
+            subsequent identifier is separated by an dash (-).
+            Based on RAVDESS Emotional speech audio Dataset documentation (https://www.kaggle.com/datasets/uwrfkaggler/ravdess-emotional-speech-audio)
+        
+        Usable Emotions → These Emotions (#! is not usable):
+            Neutral = (neutral)
+            Joy = (happy)
+            Sadness = (sad)
+            Anger = (angry)
+            Fear = (fear)
+            Disgust = (disgust)
+            Surprise = (pleasant surprise (ps))
+        Usable Intensity → These Intensities (#! is not usable):
+            not disclosed so not usable...
+    """
+    emotion_mapper = {
+        # Neutral
+        'neutral': 'Neutral',
+        # Joy
+        'happy': 'Joy',
+        # Trust
+        #! None 
+        # Fear
+        'fear': 'Fear',
+        # Surprise
+        'ps': 'Surprise',
+        # Sad
+        'sad': 'Sadness',
+        # Disgust
+        'disgust': 'Disgust',
+        # Anger
+        'angry': 'Anger',
+        # Anticipation
+        #! None
+        # Skip
+        #! None
+    }
+    
+    TESS_PAT = re.compile(r'^(?P<speaker>OA|OAF|YAF)_(?P<word>[A-Za-z]+)_(?P<emo>angry|disgust|fear|happy|neutral|sad|ps)\.(?:wav)$', re.I)
+    
+    def path_resolver(file_abspath) -> dict:
+        m = parse_file(file_abspath, TESS_PAT)
+        return {"found_emotion": m.group('emo'), "found_intensity": None}
+    
+    dataset_loader("TESS", emotion_mapper, None, path_resolver)
+
 def call_combine_datasets():
     """The function for calling all the datasets setup in this manager"""
-    combine_datasets(['CREMA-D', 'EmoGator', 'JL Corpus', 'RAVDESS'])
+    combine_datasets(['CREMA-D', 'EmoGator', 'JL Corpus', 'RAVDESS', 'SAVEE', 'TESS'])
