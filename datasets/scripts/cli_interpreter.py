@@ -47,11 +47,12 @@ from dataset_manager import (
     load_emogator_dataset,
     load_jlcorpus_dataset,
     call_combine_datasets,
+    load_ravdess_dataset,
 )
 
 def main(argv: list[str]) -> int:
     if len(argv) != 1:
-        print("Usage: python3 cli_interpreter.py {load_cremad|load_emogator|load_jlcorpus|combine}")
+        print("Usage: python3 cli_interpreter.py {load_cremad|load_emogator|load_jlcorpus|load_ravdess|combine}")
         return 2
 
     cmd = argv[0].strip().lower()
@@ -63,11 +64,13 @@ def main(argv: list[str]) -> int:
             load_emogator_dataset()
         elif cmd in ("load_jlcorpus", "load_jl-corpus"):
             load_jlcorpus_dataset()
+        elif cmd in ("load_ravdess"):
+            load_ravdess_dataset()
         elif cmd in ("combine", "combine_datasets", "combine-all"):
             call_combine_datasets()
         else:
             print(f"[!] Unknown dataset command: {cmd}")
-            print("╰─> Valid: load_cremad (🌿) | load_emogator (🐊) | load_jlcorpus (🤖) | combine (🪡)")
+            print("╰─> Valid: load_cremad (🌿) | load_emogator (🐊) | load_jlcorpus (🤖) | load_ravdess (🗣️) | combine (🪡)")
             return 2
     except Exception as e:
         print(f"[!] Dataset load failed: {e}")

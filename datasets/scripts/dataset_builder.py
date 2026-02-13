@@ -149,13 +149,6 @@ def combine_datasets(dataset_names: List[str], out_name: str = "data.xlsx", desi
     INT_COLS = ['INeutral','I1','I2','I3']
     FINAL_COLS = ['Id','Dataset','File', *EMO_COLS, *INT_COLS]
 
-    # map friendly dataset names -> output filenames written by your loaders
-    file_map = {
-        "CREMA-D": "crema-d.xlsx",
-        "EmoGator": "emogator.xlsx",
-        "JL Corpus": "jlcorpus.xlsx",
-    }
-
     def read_xlsx(path: pathlib.Path):
         if not path.exists():
             raise FileNotFoundError(f"[!] Missing input: {path}")
@@ -186,10 +179,7 @@ def combine_datasets(dataset_names: List[str], out_name: str = "data.xlsx", desi
 
     frames = []
     for ds in dataset_names:
-        if ds not in file_map:
-            raise ValueError(f"[!] Unknown dataset '{ds}'. Known: {list(file_map.keys())}")
-
-        path = cat_dir / file_map[ds]
+        path = cat_dir / f'{ds.lower().replace(" ", "")}.xlsx'
         df = read_xlsx(path)
         df = ensure_columns(df, default_dataset=ds)
         df = coerce_types(df)

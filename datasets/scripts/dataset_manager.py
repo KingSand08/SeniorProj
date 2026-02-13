@@ -240,6 +240,76 @@ def load_jlcorpus_dataset():
         return {"found_emotion": m.group('emo'), "found_intensity": m.group('emo')}
     dataset_loader("JL Corpus", emotion_mapper, intensity_mapper, path_resolver)
 
+# CREMA-D
+def load_ravdess_dataset():
+    """Map + Generate RAVDESS Dataset Excel File
+    
+    Maps the RAVDESS dataset to a ToneAI acceptable dataset partition. 
+    Writes the output to ./datasets/categories/ravdess.xlsx
+    
+    Emotion (01 = neutral, 02 = calm, 03 = happy, 04 = sad, 05 = angry, 06 = fearful, 07 = disgust, 08 = surprised).
+    
+    Note:
+        Dataset Notes:
+            RAVDESS Emotional speech audio filename setup:
+                • Modality (01 = full-AV, 02 = video-only, 03 = audio-only).
+                • Vocal channel (01 = speech, 02 = song).
+                • Emotion (01 = neutral, 02 = calm, 03 = happy, 04 = sad, 05 = angry, 06 = fearful, 07 = disgust, 08 = surprised).
+                • Emotional intensity (01 = normal, 02 = strong). NOTE: There is no strong intensity for the 'neutral' emotion.
+                • Statement (01 = "Kids are talking by the door", 02 = "Dogs are sitting by the door").
+                • Repetition (01 = 1st repetition, 02 = 2nd repetition).
+            subsequent identifier is separated by an dash (-).
+            Based on RAVDESS Emotional speech audio Dataset documentation (https://www.kaggle.com/datasets/uwrfkaggler/ravdess-emotional-speech-audio)
+        
+        Usable Emotions → These Emotions (#! is not usable):
+            Neutral = (01 = neutral)
+            Trust = (02 = calm)
+            Joy = (03 = happy)
+            Sadness = (04 = sad)
+            Anger = (05 = angry)
+            Fear = (06 = fearful)
+            Disgust = (07 = disgust)
+            Surprise = (08 = surprised)
+        Usable Intensity → These Intensities (#! is not usable):
+            I2 = (01 = normal)
+            I3 = (02 = strong)
+            INeutral = (01 & 02 = if emotion is (01 = neutral))
+    """
+    emotion_mapper = {
+        # Neutral
+        '01': 'Neutral',
+        # Joy
+        '03': 'Joy',
+        # Trust
+        '02': 'Trust',
+        # Fear
+        '06': 'Fear',
+        # Surprise
+        '08': 'Surprise',
+        # Sad
+        '04': 'Sadness',
+        # Disgust
+        '07': 'Disgust',
+        # Anger
+        '05': 'Anger',
+        # Anticipation
+        #! None
+        # Skip
+        #! None
+    }
+
+    intensity_mapper = {'01': 'I2', '02': 'I3'}
+    
+    CREMAD_PAT = re.compile(r'^(?P<modality>\d{2})-(?P<voice_channel>\d{2})-(?P<emo>\d{2})-(?P<inten>\d{2})-(?P<statement>\d{2})-(?P<repetition>\d{2})-(?P<actor_id>\d{2})\.(?:wav)$', re.I)
+    
+    def path_resolver(file_abspath) -> dict:
+        m = parse_file(file_abspath, CREMAD_PAT)
+        if m.group('emo') == '01':
+            return {"found_emotion": "Neutral", "found_intensity": "INeutral"}
+        return {"found_emotion": m.group('emo').upper(), "found_intensity": m.group('inten').upper()}
+    
+    dataset_loader("RAVDESS", emotion_mapper, intensity_mapper, path_resolver)
+
 def call_combine_datasets():
     """The function for calling all the datasets setup in this manager"""
-    combine_datasets(['CREMA-D', 'EmoGator', 'JL Corpus'])
+    combine_datasets(['CREMA-D', 'EmoGator', 'JL Corpus', 'RAVDESS'])

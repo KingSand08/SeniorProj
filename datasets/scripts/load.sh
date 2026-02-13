@@ -16,6 +16,10 @@ echo "⌛️ Loading JL Corpus 🤖..."
 python3 "$DIR/cli_interpreter.py" load_jlcorpus
 echo "✅ Loaded JL Corpus 🤖..."
 
+echo "⌛️ Loading RAVDESS 🗣️..."
+python3 "$DIR/cli_interpreter.py" load_ravdess
+echo "✅ Loaded RAVDESS 🗣️..."
+
 echo "⌛️ Combining Data Files 🪡..."
 python3 "$DIR/cli_interpreter.py" combine
 echo "✅ Data Files Combined 👔..."
