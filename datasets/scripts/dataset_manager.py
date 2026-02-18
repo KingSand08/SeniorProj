@@ -426,7 +426,6 @@ def load_tess_dataset():
     
     dataset_loader("TESS", emotion_mapper, None, path_resolver)
 
-
 # MELD
 def load_meld_dataset():
     """Map + Generate MELD Dataset Excel File
@@ -549,6 +548,78 @@ def load_meld_dataset():
 
     dataset_loader("MELD", emotion_mapper, None, file_parse_func=None, custom_loader=custom_loader)
 
+# VIVAE
+def load_vivae_dataset():
+    """Map + Generate VIVAE Dataset Excel File
+    
+    Maps the VIVAE dataset to a ToneAI acceptable dataset partition. 
+    Writes the output to ./datasets/categories/vivae.xlsx
+        
+    Note:
+        Dataset Notes:
+            VIVAE Emotional speech audio filename setup:
+                • Speaker ID
+                • Emotion: From these (achievement, anger, fear, pain, pleasure, and surprise)
+                • Intensity: From these (low, moderate, strong, peak)
+                • Item ID
+            subsequent identifier is separated by an dash (_).
+            Based on VIVAE Dataset documentation (https://zenodo.org/records/4066235)
+        
+        Usable Emotions → These Emotions (#! is not usable):
+            Serenity (Joy, I1) = pleasure                       (toneai map: Serenity)
+            Joy (Joy, I2) = achievement                         (toneai map: Joy)
+            Anger (Anger, I2) = anger                           (toneai map: Anger)
+            Fear (Fear, I2) = fear                              (toneai map: Fear)
+            Terror (Fear, I3) = pain                            (toneai map: Fear)
+            Surprise (Surprise, I2) = surprise                  (toneai map: Surprise)
+        Usable Intensity → These Intensities (#! is not usable):
+            INeutral = moderate
+            I1 = low
+            I2 = strong
+            I3 = peak
+    """
+    emotion_mapper = {
+        # Neutral
+        #! None
+        # Joy
+        'pleasure': 'Joy', 'achievement': 'Joy',
+        # Trust
+        #! None 
+        # Fear
+        'fear': 'Fear', 'pain': 'Fear',
+        # Surprise
+        'surprise': 'Surprise',
+        # Sad
+        #! None
+        # Disgust
+        #! None
+        # Anger
+        'anger': 'Anger',
+        # Anticipation
+        #! None
+        # Skip
+        #! None
+    }
+    intensity_mapper = {
+        # INeutral
+        'moderate': 'INeutral',
+        # I1
+        'low': 'I1',
+        # I2
+        'strong': 'I2',
+        # I3
+        'peak': 'I3',
+    }
+
+    
+    VIVAE_PAT = re.compile(r'^(?P<speakerid>[0-z]+)_(?P<emo>achievement|anger|fear|pain|pleasure|surprise)_(?P<inten>moderate|low|strong|peak+)_(?P<itemid>[0-9]+)\.(?:wav)$', re.I)
+    
+    def path_resolver(file_abspath) -> dict:
+        m = parse_file(file_abspath, VIVAE_PAT)
+        return {"found_emotion": m.group('emo'), "found_intensity": m.group('inten')}
+    
+    dataset_loader("VIVAE", emotion_mapper, intensity_mapper, path_resolver)
+
 def call_combine_datasets():
     """The function for calling all the datasets setup in this manager"""
-    combine_datasets(['CREMA-D', 'EmoGator', 'JL Corpus', 'RAVDESS', 'SAVEE', 'TESS', 'MELD'])
+    combine_datasets(['CREMA-D', 'EmoGator', 'JL Corpus', 'RAVDESS', 'SAVEE', 'TESS', 'MELD', 'VIVAE'])

@@ -32,6 +32,10 @@ echo "⌛️ Loading MELD 🥘..."
 python3 "$DIR/cli_interpreter.py" load_meld
 echo "✅ Loaded MELD 🥘..."
 
+echo "⌛️ Loading VIVAE ☕️..."
+python3 "$DIR/cli_interpreter.py" load_vivae
+echo "✅ Loaded VIVAE ☕️..."
+
 echo "⌛️ Combining Data Files 🪡..."
 python3 "$DIR/cli_interpreter.py" combine
 echo "✅ Data Files Combined 🪡..."

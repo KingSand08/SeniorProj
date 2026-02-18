@@ -60,11 +60,12 @@ from dataset_manager import (
     load_savee_dataset,
     load_tess_dataset,  
     load_meld_dataset,   
+    load_vivae_dataset,   
 )
 
 def main(argv: list[str]) -> int:
     if len(argv) != 1:
-        print("Usage: python3 cli_interpreter.py {load_cremad|load_emogator|load_jlcorpus|load_ravdess|load_savee|load_tess|load_meld|combine}")
+        print("Usage: python3 cli_interpreter.py {load_cremad|load_emogator|load_jlcorpus|load_ravdess|load_savee|load_tess|load_meld|load_vivae|combine}")
         return 2
 
     cmd = argv[0].strip().lower()
@@ -84,11 +85,13 @@ def main(argv: list[str]) -> int:
             load_tess_dataset()
         elif cmd in ("load_meld"):
             load_meld_dataset()
+        elif cmd in ("load_vivae"):
+            load_vivae_dataset()
         elif cmd in ("combine", "combine_datasets", "combine-all"):
             call_combine_datasets()
         else:
             print(f"[!] Unknown dataset command: {cmd}")
-            print("╰─> Valid: load_cremad (🌿) | load_emogator (🐊) | load_jlcorpus (🤖) | load_ravdess (🗣️) | load_savee (✌️) | load_tess (🌳) | load_meld (🥘) | combine (🪡)")
+            print("╰─> Valid: load_cremad (🌿) | load_emogator (🐊) | load_jlcorpus (🤖) | load_ravdess (🗣️) | load_savee (✌️) | load_tess (🌳) | load_meld (🥘) | load_vivae(☕️) | combine (🪡)")
             return 2
     except Exception as e:
         print(f"[!] Dataset load failed: {e}")
