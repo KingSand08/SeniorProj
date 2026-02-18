@@ -9,7 +9,7 @@ project_root = pathlib.Path(__file__).resolve().parents[2]
 if str(project_root) not in sys.path:
     sys.path.insert(0, str(project_root))
 
-from labs.config import EMOTION_LABELS, INTENSITY_LABELS
+from toneai_config import EMOTION_LABELS, INTENSITY_LABELS
 
 def dataset_loader(dataset_name: str, emotion_mapper: dict, intensity_mapper: dict, file_parse_func: Callable[[str], Optional[Dict[str, Any]]], out_location: pathlib.PosixPath = None, custom_loader = None ) -> pathlib.Path:
     """Dataset Loader/Generator
