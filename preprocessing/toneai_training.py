@@ -7,7 +7,7 @@ from tqdm.notebook import tqdm
 from toneai_config import ToneAIMetrics
 
 
-def train_header(dataloader_train: pt.utils.data.DataLoader, dataloader_val: pt.utils.data.DataLoader, early_stop_patience: int = 4, early_stop_min_delta: float = 0.0, run_config: dict = None):
+def train_header(dataloader_train: pt.utils.data.DataLoader, dataloader_val: pt.utils.data.DataLoader, dataloader_test: pt.utils.data.DataLoader, early_stop_patience: int = 4, early_stop_min_delta: float = 0.0, run_config: dict = None):
     """Prints the metrics of:
         - The dataloader partitions (train/validation)
         - The early stopping details
@@ -30,7 +30,8 @@ def train_header(dataloader_train: pt.utils.data.DataLoader, dataloader_val: pt.
     total_files   = _n_files(dataloader_train) + _n_files(dataloader_val)
     train_part = (_n_files(dataloader_train) / total_files) if total_files else 0.0
     val_part   = (_n_files(dataloader_val)   / total_files) if total_files else 0.0
-    print(f"Training for model (dataset properties of: # of files: {total_files}, Train Partition: {train_part*100:.2f}%, Val Partition: {val_part*100:.2f}%)")
+    test_part   = (_n_files(dataloader_test)   / total_files) if total_files else 0.0
+    print(f"Training for model (dataset properties of: # of files: {total_files}, Train Partition: {train_part*100:.2f}%, Val Partition: {val_part*100:.2f}% ,Test Partition: {test_part*100:.2f})")
 
 
 # Training Functions for a Tone AI Model Class
@@ -125,11 +126,11 @@ def train(
     device: pt.device, 
     dataloader_train: pt.utils.data.DataLoader, 
     dataloader_val: pt.utils.data.DataLoader, 
+    dataloader_test: pt.utils.data.DataLoader,
     loss_fn: pt.nn.CrossEntropyLoss, 
     optimizer: pt.optim, 
     epochs: int, 
     metric_loader: ToneAIMetrics, 
-    dataloader_test: pt.utils.data.DataLoader,
     prof = None, 
     trial_num: int = -1, 
     early_stop: bool = True,
@@ -197,7 +198,7 @@ def train(
     for cur_epoch in tqdm(range(epochs), desc="Epoch Progress", leave=False):
         epoch_start_time = time.time()
         if trial_num != -1:
-            print(f"[Train {trial_num}] Epoch {cur_epoch+1}:")
+            print(f"[Trial {trial_num}] Epoch {cur_epoch+1}:")
         else:
             print(f"Epoch {cur_epoch+1}:")
 
@@ -210,9 +211,9 @@ def train(
         
         # Evaluation Epoch Handling
         start_time = time.time()
-        _eval_part_epoch(model, loss_fn, device, dataloader_val, metric_loader)
-        val_m = metric_loader.get_metrics(True)
-        metric_loader.print_self(train_set = False, duration=timedelta(seconds = time.time() - start_time))
+        _eval_part_epoch(model, loss_fn, device, dataloader_val, metric_loader, split_name='VALIDATION')
+        val_m = metric_loader.get_metrics()
+        metric_loader.print_self(val_set_name = "VALIDATION", duration=timedelta(seconds = time.time() - start_time))
         metric_loader.reset()
         
         # Best epoch and early stop handling
@@ -241,7 +242,13 @@ def train(
 
     model.load_state_dict(best_model_state_dict)
     ToneAIMetrics.print(best_val_metrics, f"Restored to Best Epoch: Epoch {best_epoch}:\nBEST VALIDATION STATE:")
-            
+    
+    start_time = time.time()
+    _eval_part_epoch(model, loss_fn, device, dataloader_test, metric_loader, split_name='TEST')
+    test_metrics = metric_loader.get_metrics(True)
+    metric_loader.print_self(val_set_name = "TEST", duration=timedelta(seconds = time.time() - start_time))
+    metric_loader.reset()
+    
     print(f"[{timedelta(seconds=time.time() - training_start_time)}] Finished Training")
     
-    return {"train": best_train_metrics, "validation": best_val_metrics, "state": best_model_state_dict, "fin_epoch": best_epoch}
+    return {"train": best_train_metrics, "validation": best_val_metrics, "test": test_metrics, "state": best_model_state_dict, "fin_epoch": best_epoch}

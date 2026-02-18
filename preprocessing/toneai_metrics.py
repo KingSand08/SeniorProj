@@ -122,7 +122,7 @@ class ToneAIMetrics():
         self._set_metric_strings(res) 
         return res
     
-    def print_self(self, train_set:bool = True, duration:timedelta = None):
+    def print_self(self, val_set_name:str = 'TRAIN', duration:timedelta = None):
         """Prints the most recently computed metric summary.
 
         Notes:
@@ -140,7 +140,7 @@ class ToneAIMetrics():
             print("Nothing to print.")
             return
                 
-        print(f"[{str(duration).split('.')[0] if duration else 'UNAVAILABLE'}] {('TRAINING' if train_set else 'VALIDATION'):<10} SET {''.join(self._metric_string)}")
+        print(f"[{str(duration).split('.')[0] if duration else 'UNAVAILABLE'}] {(val_set_name):<10} SET {''.join(self._metric_string)}")
         
             
     def reset(self):

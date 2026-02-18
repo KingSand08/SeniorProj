@@ -495,7 +495,7 @@ def load_meld_dataset():
         for s in split_order:
             p = data_dir / s
             if p.is_dir():
-                split_dirs.append((("validation" if s == "dev" else s), p))
+                split_dirs.append(((s), p))
 
         if not split_dirs:
             raise FileNotFoundError(f"[MELD] No split folders found under: {data_dir}")

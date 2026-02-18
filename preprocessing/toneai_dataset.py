@@ -179,7 +179,6 @@ class ToneAudioDataset(Dataset, ABC):
             self.audio_df.iloc[idx, 1],
             self.audio_df.iloc[idx, 2],
         )
-        print(auido_file_path)
         label = pt.tensor(self.audio_labels.iloc[idx].values, dtype=pt.float32)
     
         computed_data = self._compute_(auido_file_path)    
