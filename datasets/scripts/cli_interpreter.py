@@ -11,20 +11,29 @@ Note:
   installed as a package.
   
 Commands:
-    - load_cremad     Load/prepare the CREMA-D dataset.
-    - load_emogator   Load/prepare the EmoGator dataset.
-    - load_jlcorpus   Load/prepare the JL Corpus dataset.
-    - combine         Combine all prepared datasets into a single output.
+    - load_cremad       Load/prepare the CREMA-D dataset.
+    - load_emogator     Load/prepare the EmoGator dataset.
+    - load_jlcorpus     Load/prepare the JL Corpus dataset.
+    - load_tess         Load/prepare the TESS dataset.
+    - load_meld         Load/prepare the MELD dataset.
+    - combine           Combine all prepared datasets into a single output.
 
 Aliases:
     - load_crema, load_crema-d      -> load_cremad
     - load_jl-corpus                -> load_jlcorpus
+    - load_ravdess                  -> load_ravdess
+    - load_savee                    -> load_savee
+    - load_tess                     -> load_tess
+    - load_meld                     -> load_meld
     - combine_datasets, combine-all -> combine
 
 Usage:
     - python3 cli_interpreter.py load_cremad
     - python3 cli_interpreter.py load_emogator
     - python3 cli_interpreter.py load_jlcorpus
+    - python3 cli_interpreter.py load_savee
+    - python3 cli_interpreter.py load_tess
+    - python3 cli_interpreter.py load_meld
     - python3 cli_interpreter.py combine
 
 Returns:
@@ -49,12 +58,13 @@ from dataset_manager import (
     call_combine_datasets,
     load_ravdess_dataset,
     load_savee_dataset,
-    load_tess_dataset,   
+    load_tess_dataset,  
+    load_meld_dataset,   
 )
 
 def main(argv: list[str]) -> int:
     if len(argv) != 1:
-        print("Usage: python3 cli_interpreter.py {load_cremad|load_emogator|load_jlcorpus|load_ravdess|load_savee|load_tess|combine}")
+        print("Usage: python3 cli_interpreter.py {load_cremad|load_emogator|load_jlcorpus|load_ravdess|load_savee|load_tess|load_meld|combine}")
         return 2
 
     cmd = argv[0].strip().lower()
@@ -72,11 +82,13 @@ def main(argv: list[str]) -> int:
             load_savee_dataset()
         elif cmd in ("load_tess"):
             load_tess_dataset()
+        elif cmd in ("load_meld"):
+            load_meld_dataset()
         elif cmd in ("combine", "combine_datasets", "combine-all"):
             call_combine_datasets()
         else:
             print(f"[!] Unknown dataset command: {cmd}")
-            print("╰─> Valid: load_cremad (🌿) | load_emogator (🐊) | load_jlcorpus (🤖) | load_ravdess (🗣️) | load_savee (✌️) | load_tess (🌳) | combine (🪡)")
+            print("╰─> Valid: load_cremad (🌿) | load_emogator (🐊) | load_jlcorpus (🤖) | load_ravdess (🗣️) | load_savee (✌️) | load_tess (🌳) | load_meld (🥘) | combine (🪡)")
             return 2
     except Exception as e:
         print(f"[!] Dataset load failed: {e}")

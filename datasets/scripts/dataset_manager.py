@@ -12,6 +12,7 @@ import os, re
 # from dataset_loader import dataset_loader
 # from combine_datasets import combine_datasets
 from dataset_builder import dataset_loader, combine_datasets
+import pathlib
 
 FILES_PATH = os.path.abspath(os.path.join(os.getcwd(), os.pardir, "files"))
 
@@ -425,6 +426,129 @@ def load_tess_dataset():
     
     dataset_loader("TESS", emotion_mapper, None, path_resolver)
 
+
+# MELD
+def load_meld_dataset():
+    """Map + Generate MELD Dataset Excel File
+    
+    Maps the MELD dataset to a ToneAI acceptable dataset partition. 
+    Writes the output to ./datasets/categories/meld.xlsx
+        
+    Note:
+        Dataset Notes:
+            MELD Emotional speech audio filename setup:
+                • Based on CSV files
+            Based on MELD: Emotion Recognition Dataset documentation:
+                • https://www.kaggle.com/datasets/uwrfkaggler/ravdess-emotional-speech-audio
+                • https://github.com/declare-lab/MELD
+        
+        Usable Emotions → These Emotions (#! is not usable):
+            Neutral = neutral
+            Joy = joy
+            Sadness = sadness
+            Anger = anger
+            Fear = fear
+            Disgust = disgust
+            Surprise = surprise
+        Usable Intensity → These Intensities (#! is not usable):
+            not disclosed so not usable...
+    """
+    emotion_mapper = {
+        # Neutral
+        'neutral': 'Neutral',
+        # Joy
+        'joy': 'Joy',
+        # Trust
+        #! None 
+        # Fear
+        'fear': 'Fear',
+        # Surprise
+        'surprise': 'Surprise',
+        # Sad
+        'sadness': 'Sadness',
+        # Disgust
+        'disgust': 'Disgust',
+        # Anger
+        'anger': 'Anger',
+        # Anticipation
+        #! None
+        # Skip
+        #! None
+    }
+    
+    def _pick_col(cols, wanted):
+        norm = {c.strip().lower(): c for c in cols}
+        for w in wanted:
+            k = w.strip().lower()
+            if k in norm:
+                return norm[k]
+        return None
+
+    def custom_loader(data_dir: pathlib.Path, dataset_name: str):
+        import pandas as pd
+
+        rows = []
+        rid = 0
+
+        # support both test/, dev/, and train/ subfolders
+        split_order = ["train", "dev", "test"]
+        split_dirs = []
+        for s in split_order:
+            p = data_dir / s
+            if p.is_dir():
+                split_dirs.append((("validation" if s == "dev" else s), p))
+
+        if not split_dirs:
+            raise FileNotFoundError(f"[MELD] No split folders found under: {data_dir}")
+
+        for split_name, split_path in split_dirs:
+            csv_files = sorted([p for p in split_path.iterdir() if p.is_file() and p.suffix.lower() == ".csv"])
+            for csv_path in csv_files:
+                df = pd.read_csv(csv_path)
+                df.columns = [c.strip() for c in df.columns]
+
+                emo_col = _pick_col(df.columns, ["Emotion"])
+                did_col = _pick_col(df.columns, ["Dialogue_ID", "Dialogue ID", "Old_Dialogue_ID"])
+                uid_col = _pick_col(df.columns, ["Utterance_ID", "Utterance ID", "Old_Utterance_ID"])
+                file_col = _pick_col(df.columns, ["File", "Filename", "Audio", "AudioFile", "audio_path", "path"])
+
+                if emo_col is None:
+                    print(f"[MELD] Skipping {csv_path} (no Emotion column found).")
+                    continue
+
+                for _, r in df.iterrows():
+                    raw_emo = str(r[emo_col]).strip().lower()
+                    tone_emo = emotion_mapper.get(raw_emo)
+                    if tone_emo is None:
+                        continue
+
+                    # Determine file relpath
+                    rel_file = None
+                    if file_col is not None and str(r[file_col]).strip():
+                        rel_file = str(r[file_col]).strip().replace("\\", "/")
+                        if "/" not in rel_file:
+                            rel_file = f"{split_name}/{rel_file}"
+                    else:
+                        if did_col is None or uid_col is None:
+                            continue
+                        did = int(r[did_col])
+                        uid = int(r[uid_col])
+                        # default to .wav; change if your MELD audio is .mp3
+                        rel_file = f"{split_name}/dia{did}_utt{uid}.wav"
+
+                    row = {
+                        "Id": rid,
+                        "Dataset": dataset_name,
+                        "File": rel_file,
+                        tone_emo: 1,
+                    }
+                    rows.append(row)
+                    rid += 1
+
+        return rows
+
+    dataset_loader("MELD", emotion_mapper, None, file_parse_func=None, custom_loader=custom_loader)
+
 def call_combine_datasets():
     """The function for calling all the datasets setup in this manager"""
-    combine_datasets(['CREMA-D', 'EmoGator', 'JL Corpus', 'RAVDESS', 'SAVEE', 'TESS'])
+    combine_datasets(['CREMA-D', 'EmoGator', 'JL Corpus', 'RAVDESS', 'SAVEE', 'TESS', 'MELD'])

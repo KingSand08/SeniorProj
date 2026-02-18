@@ -28,8 +28,12 @@ echo "⌛️ Loading TESS 🌳..."
 python3 "$DIR/cli_interpreter.py" load_tess
 echo "✅ Loaded TESS 🌳..."
 
+echo "⌛️ Loading MELD 🥘..."
+python3 "$DIR/cli_interpreter.py" load_meld
+echo "✅ Loaded MELD 🥘..."
+
 echo "⌛️ Combining Data Files 🪡..."
 python3 "$DIR/cli_interpreter.py" combine
-echo "✅ Data Files Combined 👔..."
+echo "✅ Data Files Combined 🪡..."
 
 echo "🏁 Finished Loading Data 🏁"
