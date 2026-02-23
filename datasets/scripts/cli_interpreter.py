@@ -51,6 +51,8 @@ SCRIPT_DIR = pathlib.Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
+from dataset_normalization import dataset_normalization
+
 from dataset_manager import (
     load_cremad_dataset,
     load_emogator_dataset,
@@ -65,7 +67,7 @@ from dataset_manager import (
 
 def main(argv: list[str]) -> int:
     if len(argv) != 1:
-        print("Usage: python3 cli_interpreter.py {load_cremad|load_emogator|load_jlcorpus|load_ravdess|load_savee|load_tess|load_meld|load_vivae|combine}")
+        print("Usage: python3 cli_interpreter.py {load_cremad|load_emogator|load_jlcorpus|load_ravdess|load_savee|load_tess|load_meld|load_vivae|combine|normalize_soft/normalize_medium/normalize_hard}")
         return 2
 
     cmd = argv[0].strip().lower()
@@ -89,14 +91,19 @@ def main(argv: list[str]) -> int:
             load_vivae_dataset()
         elif cmd in ("combine", "combine_datasets", "combine-all"):
             call_combine_datasets()
+        elif cmd in ("normalize_hard normalize_h"):
+            dataset_normalization(3)
+        elif cmd in ("normalize_medium normalize_m"):
+            dataset_normalization(2)
+        elif cmd in ("normalize_soft normalize_s"):
+            dataset_normalization(1)
         else:
             print(f"[!] Unknown dataset command: {cmd}")
-            print("╰─> Valid: load_cremad (🌿) | load_emogator (🐊) | load_jlcorpus (🤖) | load_ravdess (🗣️) | load_savee (✌️) | load_tess (🌳) | load_meld (🥘) | load_vivae(☕️) | combine (🪡)")
+            print("╰─> Valid: load_cremad (🌿) | load_emogator (🐊) | load_jlcorpus (🤖) | load_ravdess (🗣️) | load_savee (✌️) | load_tess (🌳) | load_meld (🥘) | load_vivae(☕️) | combine (🪡) | normalize_soft/normalize_medium/normalize_hard (🟥🟦🟨🟩)")
             return 2
     except Exception as e:
         print(f"[!] Dataset load failed: {e}")
         return 1
-
     return 0
 
 if __name__ == "__main__":

@@ -40,4 +40,10 @@ echo "⌛️ Combining Data Files 🪡..."
 python3 "$DIR/cli_interpreter.py" combine
 echo "✅ Data Files Combined 🪡..."
 
+echo "⌛️ Normalizing the Datsets for training 🟥🟦🟨🟩..."
+# python3 "$DIR/cli_interpreter.py" normalize_s
+# python3 "$DIR/cli_interpreter.py" normalize_m
+python3 "$DIR/cli_interpreter.py" normalize_h
+echo "✅ Finished Normalizing the Datsets for training 🟥🟦🟨🟩..."
+
 echo "🏁 Finished Loading Data 🏁"
