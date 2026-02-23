@@ -1,8 +1,21 @@
 """This module is for containing all of the project constants"""
 import os
 
+# IMPORT TONEAI    
+from preprocessing.toneai_dataset import ToneAudioWaveDataset
+from preprocessing.toneai_models import CNNNetwork
+from preprocessing.toneai_metrics import ToneAIMetrics, print_confusion_matrix
+from preprocessing.toneai_training import train, train_header
+
+
 EMOTION_LABELS = ["Neutral", "Joy", "Trust", "Fear", "Surprise", "Sadness", "Disgust", "Anger", "Anticipation"]
 INTENSITY_LABELS = ["INeutral", "I1", "I2", "I3"]
+
+DATASET_PARTITION = {
+    "voice": ["CREMA-D", "JL Corpus", "MELD", "RAVDESS", "SAVEE", "TESS"],
+    "noise": ["EmoGator", "VIVAE"]
+}
+
 AUDIO_FILE_PATH = os.path.abspath(os.path.join(os.getcwd(), os.pardir, "datasets", "files")) 
 DATA_PATH = os.path.abspath(os.path.join(os.getcwd(), os.pardir, "datasets", "categories", "data.xlsx"))
 CACHE_DIR = "./cache/waveform_cache/emotion"

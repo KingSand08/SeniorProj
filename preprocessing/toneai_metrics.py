@@ -122,7 +122,7 @@ class ToneAIMetrics():
         self._set_metric_strings(res) 
         return res
     
-    def print_self(self, train_set:bool = True, duration:timedelta = None):
+    def print_self(self, val_set_name:str = 'TRAIN', duration:timedelta = None):
         """Prints the most recently computed metric summary.
 
         Notes:
@@ -140,7 +140,7 @@ class ToneAIMetrics():
             print("Nothing to print.")
             return
                 
-        print(f"[{str(duration).split('.')[0] if duration else 'UNAVAILABLE'}] {('TRAINING' if train_set else 'VALIDATION'):<10} SET {''.join(self._metric_string)}")
+        print(f"[{str(duration).split('.')[0] if duration else 'UNAVAILABLE'}] {(val_set_name):<10} SET {''.join(self._metric_string)}")
         
             
     def reset(self):
@@ -222,10 +222,15 @@ def print_confusion_matrix(cm, class_names):
         None
 
     """
-    cmn = cm.astype('float') / cm.sum(axis=1)[:, np.newaxis]
-    fig, ax = plt.subplots(figsize=(10,10))
-    sns.heatmap(cmn, annot=True, fmt='.2f', xticklabels=class_names, yticklabels=class_names)
-    plt.ylabel('Actual')
-    plt.xlabel('Predicted')
+    row_sums = cm.sum(axis=1, keepdims=True)
+    cmn = np.divide(cm.astype(float), row_sums, out=np.zeros_like(cm, dtype=float), where=row_sums != 0)
+
+    fig, ax = plt.subplots(figsize=(10, 10))
+    sns.heatmap(cmn, annot=True, fmt=".2f", xticklabels=class_names, yticklabels=class_names)
+    plt.ylabel("Actual")
+    plt.xlabel("Predicted")
     plt.show(block=False)
-    
+
+    print("\nRaw CM row sums (true-class counts):")
+    for i, name in enumerate(class_names):
+        print(f"{name:<15}: {int(row_sums[i, 0])}")

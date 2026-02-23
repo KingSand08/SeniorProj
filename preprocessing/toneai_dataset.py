@@ -84,8 +84,8 @@ class ToneAudioDataset(Dataset, ABC):
         - transformation (torchaudio transform): Transform applied to waveform.
         - target_sample_rate (int): Target sample rate for resampling.
         - num_samples (int): Target number of samples for cut/pad.
-        - cached_data (list[torch.Tensor]): In-memory cached data tensors.
-        - cached_labels (list[torch.Tensor]): In-memory cached label tensors.
+        - cached_data (dict[str, torch.Tensor]): In-memory cached data tensors keyed by Excel ID.
+        - cached_labels (dict[str, torch.Tensor]): In-memory cached label tensors keyed by Excel ID.
         - use_cache (bool): Whether RAM caching is enabled.
         - save_to_disk (bool): Whether disk caching is enabled.
         - cache_dir (str | None): Disk cache directory.
@@ -95,19 +95,22 @@ class ToneAudioDataset(Dataset, ABC):
     def __init__(self, dataset_file: str, audio_dirs_path: str, transformation: ta.transforms.MelSpectrogram, target_sample_rate: int, num_samples: int, device: pt.device = 'cpu', dataset_type: str = 'emotion', use_cache: bool = False, save_to_disk: bool = False, cache_dir: str = None):
         self.audio_df = pd.read_excel(dataset_file, skiprows=[0])
         if dataset_type == 'emotion':
-            self.audio_labels = self.audio_df.iloc[:, 3:12]  #   Emotion classes (9): Neutral, Joy, Trust, Fear, Surprise, Sadness, Disgust, Anger, Anticipation
+            self.audio_labels = self.audio_df.iloc[:, 3:12]  # Emotion classes (9): Neutral, Joy, Trust, Fear, Surprise, Sadness, Disgust, Anger, Anticipation
         elif dataset_type == 'intensity':
             self.audio_labels = self.audio_df.iloc[:, 12:]   # Intensity classes (3): I1, I2, I3
         else:
             raise ValueError(f"Invalid dataset_type: {dataset_type}, should either be 'emotion' or 'intensity'.")
         self.audio_dir = audio_dirs_path
-        self.device=device
-        self.transformation=transformation
+        self.device = device
+        self.transformation = transformation
         # self.transformation=transformation.to(device)
-        self.target_sample_rate=target_sample_rate
-        self.num_samples=num_samples
-        self.cached_data = []
-        self.cached_labels = []
+        self.target_sample_rate = target_sample_rate
+        self.num_samples = num_samples
+
+        # CHANGED: use dict caches keyed by Excel ID (not dataset idx)
+        self.cached_data = {}
+        self.cached_labels = {}
+
         self.use_cache = use_cache
         self.save_to_disk = save_to_disk
         self.cache_dir = cache_dir
@@ -123,7 +126,7 @@ class ToneAudioDataset(Dataset, ABC):
 
         """
         return len(self.audio_df)
-            
+
     def __getitem__(self, idx):
         """Loads (or retrieves from cache) the sample at the given index.
 
@@ -137,7 +140,7 @@ class ToneAudioDataset(Dataset, ABC):
                 3) Compute from source, then optionally save to disk and/or RAM
 
             Disk cache format:
-                Each index is stored as ``<cache_dir>/<idx:06d>.pt`` containing:
+                Each sample is stored as ``<cache_dir>/<excel_id>.pt`` containing:
                 ``{"data": <tensor>, "label": <tensor>}``.
         
         Args:
@@ -149,52 +152,69 @@ class ToneAudioDataset(Dataset, ABC):
                 - ``label`` is a float tensor of labels from the spreadsheet row
 
         """
+        # CHANGED: cache key is Excel ID (column 0), not idx
+        raw_excel_id = self.audio_df.iloc[idx, 0]
+        if pd.isna(raw_excel_id):
+            raise ValueError(f"Excel ID is missing/NaN at dataset idx={idx}; cannot cache by ID.")
+
+        # Normalize common Excel numeric IDs like 123.0 -> 123 for stable filenames/keys
+        if isinstance(raw_excel_id, float) and raw_excel_id.is_integer():
+            raw_excel_id = int(raw_excel_id)
+
+        cache_id = str(raw_excel_id).strip()
+        if cache_id == "":
+            raise ValueError(f"Excel ID is empty at dataset idx={idx}; cannot cache by ID.")
+
+        # Make disk filename safe while preserving the ID-based keying intent
+        safe_cache_id = cache_id.replace(os.sep, "_")
+        if os.altsep:
+            safe_cache_id = safe_cache_id.replace(os.altsep, "_")
+
         # 0) Precompute disk path once (safe: can be None)
-        cache_path = os.path.join(self.cache_dir, f"{idx:06d}.pt") if self.cache_dir else None
-    
+        cache_path = os.path.join(self.cache_dir, f"{safe_cache_id}.pt") if self.cache_dir else None
+
         # 1) RAM cache FIRST (if enabled and already present)
-        if self.use_cache and idx < len(self.cached_data):
-            # If we've already cached up to idx, return it immediately
-            return self.cached_data[idx], self.cached_labels[idx]
-    
+        if self.use_cache and cache_id in self.cached_data:
+            return self.cached_data[cache_id], self.cached_labels[cache_id]
+
         # 2) DISK cache SECOND (if enabled and file exists)
         if self.save_to_disk and cache_path is not None and os.path.exists(cache_path):
             with self.semaphore:
                 cached = pt.load(cache_path, map_location="cpu")
             data = cached["data"]
             label = cached["label"]
-    
-            # If RAM cache is enabled, store it for next time
+
+            # If RAM cache is enabled, store it for next time (by Excel ID)
             if self.use_cache:
-                self.cached_data.append(data)
-                self.cached_labels.append(label)
-    
+                self.cached_data[cache_id] = data
+                self.cached_labels[cache_id] = label
+
             return data, label
-    
+
         # 3) COMPUTE from source (not in RAM, not on disk)
         #    - optionally save to disk
         #    - optionally cache in RAM
         auido_file_path = os.path.join(
             self.audio_dir,
-            self.audio_df.iloc[idx, 2],
             self.audio_df.iloc[idx, 1],
+            self.audio_df.iloc[idx, 2],
         )
         label = pt.tensor(self.audio_labels.iloc[idx].values, dtype=pt.float32)
-    
-        computed_data = self._compute_(auido_file_path)    
-        
+
+        computed_data = self._compute_(auido_file_path)
+
         # 3.1) SAVE TO DISK if enabled AFTER COMPUTE
         if self.save_to_disk and cache_path is not None and not os.path.exists(cache_path):
             with self.semaphore:
                 # Double-check inside the semaphore to avoid two writers racing
                 if not os.path.exists(cache_path):
                     pt.save({"data": computed_data, "label": label}, cache_path)
-    
+
         # 3.2) SAVE TO CACHE if enabled AFTER COMPUTE
         if self.use_cache:
-            self.cached_data.append(computed_data)
-            self.cached_labels.append(label)
-    
+            self.cached_data[cache_id] = computed_data
+            self.cached_labels[cache_id] = label
+
         return computed_data, label
 
     def set_use_cache(self, use_cache):
@@ -205,8 +225,9 @@ class ToneAudioDataset(Dataset, ABC):
 
         """
         if not use_cache:
-            self.cached_data = []
-            self.cached_labels = []
+            # CHANGED: dict caches keyed by Excel ID
+            self.cached_data = {}
+            self.cached_labels = {}
         self.use_cache = use_cache
 
     def set_save_to_disk(self, save_to_disk):
@@ -230,10 +251,10 @@ class ToneAudioDataset(Dataset, ABC):
 
         """
         # used to handle sample rate
-        resampler=ta.transforms.Resample(sample_rate,self.target_sample_rate)
+        resampler = ta.transforms.Resample(sample_rate, self.target_sample_rate)
         return resampler(waveform)
 
-    def _mix_down(self,waveform):
+    def _mix_down(self, waveform):
         """Converts multi-channel audio to mono by averaging channels.
 
         Args:
@@ -244,7 +265,7 @@ class ToneAudioDataset(Dataset, ABC):
 
         """
         # used to handle channels
-        waveform=pt.mean(waveform,dim=0,keepdim=True)
+        waveform = pt.mean(waveform, dim=0, keepdim=True)
         return waveform
 
     def _cut(self, waveform):
@@ -258,8 +279,8 @@ class ToneAudioDataset(Dataset, ABC):
 
         """
         # cuts the waveform if it has more than certain samples
-        if waveform.shape[1]>self.num_samples:
-            waveform=waveform[:,:self.num_samples]
+        if waveform.shape[1] > self.num_samples:
+            waveform = waveform[:, :self.num_samples]
         return waveform
 
     def _right_pad(self, waveform):
@@ -272,13 +293,13 @@ class ToneAudioDataset(Dataset, ABC):
             torch.Tensor: Padded waveform with exactly ``num_samples`` samples.
 
         """
-        signal_length=waveform.shape[1]
-        if signal_length<self.num_samples:
-            num_padding=self.num_samples-signal_length
-            last_dim_padding=(0,num_padding) # first arg for left second for right padding. Make a list of tuples for multi dim
-            waveform=pt.nn.functional.pad(waveform,last_dim_padding)
+        signal_length = waveform.shape[1]
+        if signal_length < self.num_samples:
+            num_padding = self.num_samples - signal_length
+            last_dim_padding = (0, num_padding)  # first arg for left second for right padding. Make a list of tuples for multi dim
+            waveform = pt.nn.functional.pad(waveform, last_dim_padding)
         return waveform
-    
+
     @abstractmethod
     def _compute_(self, auido_file_path: str) -> pt.Tensor:
         """Computes a feature tensor from an audio file path.
@@ -296,6 +317,7 @@ class ToneAudioDataset(Dataset, ABC):
 
         """
         raise NotImplementedError
+
 
 class ToneAudioWaveDataset(ToneAudioDataset):
     """Concrete ToneAudioDataset that returns transformed waveform features.
@@ -322,7 +344,7 @@ class ToneAudioWaveDataset(ToneAudioDataset):
     """
     def __init__(self, dataset_file: str, audio_dirs_path: str, transformation: ta.transforms.MelSpectrogram, target_sample_rate: int, num_samples: int, device: pt.device = 'cpu', dataset_type: str = 'emotion', use_cache: bool = False, save_to_disk: bool = False, cache_dir: str = None):
         super().__init__(dataset_file, audio_dirs_path, transformation, target_sample_rate, num_samples, device, dataset_type, use_cache, save_to_disk, cache_dir)
-    
+
     def _compute_(self, auido_file_path: str) -> pt.Tensor:
         """Loads an audio file and returns transformed features.
 
