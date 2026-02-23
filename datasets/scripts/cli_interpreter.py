@@ -17,6 +17,9 @@ Commands:
     - load_tess         Load/prepare the TESS dataset.
     - load_meld         Load/prepare the MELD dataset.
     - combine           Combine all prepared datasets into a single output.
+    - normalize_soft    Normalize in terms of the lowest occurring emotion only.
+    - normalize_medium  Normalize in terms of the lowest emotion in each partition individually.
+    - normalize_hard    Normalize in terms of the lowest emotion of both partitions, split evenly.
 
 Aliases:
     - load_crema, load_crema-d      -> load_cremad
@@ -26,6 +29,9 @@ Aliases:
     - load_tess                     -> load_tess
     - load_meld                     -> load_meld
     - combine_datasets, combine-all -> combine
+    - normalize_soft                -> normalize_s
+    - normalize_medium,             -> normalize_m
+    - normalize_hard                -> normalize_h
 
 Usage:
     - python3 cli_interpreter.py load_cremad
@@ -35,6 +41,7 @@ Usage:
     - python3 cli_interpreter.py load_tess
     - python3 cli_interpreter.py load_meld
     - python3 cli_interpreter.py combine
+    - python3 cli_interpreter.py normalize_s OR normalize_m OR normalize_h
 
 Returns:
     - 0 : Success
@@ -42,7 +49,6 @@ Returns:
     - 2 : Invalid usage or unknown command
 
 """
-
 import sys
 import pathlib
 
