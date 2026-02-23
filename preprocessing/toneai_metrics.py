@@ -222,10 +222,15 @@ def print_confusion_matrix(cm, class_names):
         None
 
     """
-    cmn = cm.astype('float') / cm.sum(axis=1)[:, np.newaxis]
-    fig, ax = plt.subplots(figsize=(10,10))
-    sns.heatmap(cmn, annot=True, fmt='.2f', xticklabels=class_names, yticklabels=class_names)
-    plt.ylabel('Actual')
-    plt.xlabel('Predicted')
+    row_sums = cm.sum(axis=1, keepdims=True)
+    cmn = np.divide(cm.astype(float), row_sums, out=np.zeros_like(cm, dtype=float), where=row_sums != 0)
+
+    fig, ax = plt.subplots(figsize=(10, 10))
+    sns.heatmap(cmn, annot=True, fmt=".2f", xticklabels=class_names, yticklabels=class_names)
+    plt.ylabel("Actual")
+    plt.xlabel("Predicted")
     plt.show(block=False)
-    
+
+    print("\nRaw CM row sums (true-class counts):")
+    for i, name in enumerate(class_names):
+        print(f"{name:<15}: {int(row_sums[i, 0])}")
