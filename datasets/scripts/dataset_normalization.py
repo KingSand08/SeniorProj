@@ -58,7 +58,6 @@ def dataset_normalization(normalize_mode: Literal[1, 2, 3], ):
     # and the Excel files are in: datasets/categories/
     categories_dir = Path(__file__).resolve().parent.parent / "categories"
     input_path = categories_dir / "data.xlsx"
-    output_path = categories_dir / "data_normalized.xlsx"
 
     if not input_path.exists():
         raise FileNotFoundError(f"Input Excel file not found: {input_path}")
@@ -138,6 +137,7 @@ def dataset_normalization(normalize_mode: Literal[1, 2, 3], ):
     # Mode 1: Emotion-only (global least emotion)
     # ---------------------------
     if normalize_mode == 1:
+        output_path = categories_dir / "data_n_1.xlsx"
         target_count = least_emotion_overall_count
         normalized_df = (
             df.groupby("_emotion", group_keys=False)
@@ -151,6 +151,7 @@ def dataset_normalization(normalize_mode: Literal[1, 2, 3], ):
     # Mode 2: Per-partition emotion normalization (noise_min + voice_min)
     # ---------------------------
     elif normalize_mode == 2:
+        output_path = categories_dir / "data_n_2.xlsx"
         # Count emotions within each partition
         partition_emotion_counts = (
             df.groupby(["_partition", "_emotion"])
@@ -213,6 +214,7 @@ def dataset_normalization(normalize_mode: Literal[1, 2, 3], ):
     # Mode 3: Strict shared minimum across all (partition, emotion) combos
     # ---------------------------
     else:
+        output_path = categories_dir / "data_n_3.xlsx"
         combo_counts = (
             df.groupby(["_partition", "_emotion"])
             .size()
