@@ -5,6 +5,7 @@ import torchaudio as ta
 from torch.utils.data import Dataset
 import pandas as pd
 from abc import ABC, abstractmethod
+from pathlib import PosixPath
 
 """Audio dataset classes for ToneAI (PyTorch + Torchaudio).
 
@@ -92,7 +93,7 @@ class ToneAudioDataset(Dataset, ABC):
         - semaphore (threading.Semaphore): Limits concurrent disk I/O operations.
 
     """
-    def __init__(self, dataset_file: str, audio_dirs_path: str, transformation: ta.transforms.MelSpectrogram, target_sample_rate: int, num_samples: int, device: pt.device = 'cpu', dataset_type: str = 'emotion', use_cache: bool = False, save_to_disk: bool = False, cache_dir: str = None):
+    def __init__(self, dataset_file: PosixPath, audio_dirs_path: PosixPath, transformation: ta.transforms.MelSpectrogram, target_sample_rate: int, num_samples: int, device: pt.device = 'cpu', dataset_type: str = 'emotion', use_cache: bool = False, save_to_disk: bool = False, cache_dir: PosixPath = None):
         self.audio_df = pd.read_excel(dataset_file, skiprows=[0])
         if dataset_type == 'emotion':
             self.audio_labels = self.audio_df.iloc[:, 3:12]  # Emotion classes (9): Neutral, Joy, Trust, Fear, Surprise, Sadness, Disgust, Anger, Anticipation

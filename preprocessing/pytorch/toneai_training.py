@@ -4,7 +4,7 @@ from datetime import timedelta, datetime
 from typing import Literal
 import torch as pt
 from tqdm.notebook import tqdm
-from toneai_config import ToneAIMetrics
+from toneai_metrics import ToneAIMetrics
 
 
 def train_header(dataloader_train: pt.utils.data.DataLoader, dataloader_val: pt.utils.data.DataLoader, dataloader_test: pt.utils.data.DataLoader, early_stop_patience: int = 4, early_stop_min_delta: float = 0.0, run_config: dict = None):
