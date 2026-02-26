@@ -68,40 +68,88 @@ from dataset_manager import (
     load_savee_dataset,
     load_tess_dataset,  
     load_meld_dataset,   
-    load_vivae_dataset,   
+    load_vivae_dataset,
 )
 
-def main(argv: list[str]) -> int:
-    if len(argv) != 1:
-        print("Usage: python3 cli_interpreter.py {load_cremad|load_emogator|load_jlcorpus|load_ravdess|load_savee|load_tess|load_meld|load_vivae|combine|normalize_soft/normalize_medium/normalize_hard}")
-        return 2
+DATASET_DIR = SCRIPT_DIR.resolve().parent / "categories"
 
+def verify_existance(fname:str, alt_dir:str = None):
+    if alt_dir:
+        file_dir = DATASET_DIR/ alt_dir / f'{fname}.xlsx'
+    else:
+        file_dir = DATASET_DIR / f'{fname}.xlsx'
+    if file_dir.exists():
+        print(f"[✓] Already in {file_dir}")
+        return True
+    else:
+        return False
+
+def main(argv: list[str]) -> int:
     cmd = argv[0].strip().lower()
 
     try:
         if cmd in ("load_cremad", "load_crema", "load_crema-d"):
+            if verify_existance("crema-d"):
+                return
             load_cremad_dataset()
         elif cmd == "load_emogator":
+            if verify_existance("emogator"):
+                return
             load_emogator_dataset()
         elif cmd in ("load_jlcorpus", "load_jl-corpus"):
+            if verify_existance("jlcorpus"):
+                return
             load_jlcorpus_dataset()
         elif cmd in ("load_ravdess"):
+            if verify_existance("ravdess"):
+                return
             load_ravdess_dataset()
         elif cmd in ("load_savee"):
+            if verify_existance("savee"):
+                return
             load_savee_dataset()
         elif cmd in ("load_tess"):
+            if verify_existance("tess"):
+                return
             load_tess_dataset()
         elif cmd in ("load_meld"):
+            if verify_existance("meld"):
+                return
             load_meld_dataset()
         elif cmd in ("load_vivae"):
+            if verify_existance("vivae"):
+                return
             load_vivae_dataset()
         elif cmd in ("combine", "combine_datasets", "combine-all"):
-            call_combine_datasets()
+            if len(argv) > 1:
+                if sys.argv[2] == 'join':
+                    out_file_name = sys.argv[3]
+                    out_file_path = sys.argv[4]
+                    if verify_existance(out_file_name, out_file_path):
+                        return
+                    disunion = sys.argv[4:]
+                    if len(disunion) > 0:
+                        call_combine_datasets(disunion, out_file_name, out_dir=out_file_path)
+                elif sys.argv[2] == 'name':
+                    out_file_name = sys.argv[3]
+                    call_combine_datasets(out_name=out_file_name, out_dir=out_file_path)
+                else:
+                    raise ValueError("[!] Pease use `combine` | `combine join 'name.xlsx' [disjoint union set] | combine name 'name.xlsx'")
+            else:
+                if verify_existance("data"):
+                    return
+                call_combine_datasets()
         elif cmd in ("normalize_hard normalize_h"):
+            if verify_existance("data_n_3"):
+                return
             dataset_normalization(3)
         elif cmd in ("normalize_medium normalize_m"):
+            if verify_existance("data_n_2"):
+                return
             dataset_normalization(2)
         elif cmd in ("normalize_soft normalize_s"):
+            if verify_existance("data_n_1"):
+                return
             dataset_normalization(1)
         else:
             print(f"[!] Unknown dataset command: {cmd}")
