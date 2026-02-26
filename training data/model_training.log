@@ -1,0 +1,36 @@
+======================================================================
+Emotion Detection Model (Random Forest)
+======================================================================
+
+[*] Loading categories...
+[OK] 0 samples loaded
+
+[*] Loading categories...
+[OK] 0 samples loaded
+
+[OK] Total: 2 samples
+
+[*] Splitting data...
+Traceback (most recent call last):
+  File "/Users/alanto/SeniorProject/ToneAI/training data/emotion_model.py", line 231, in <module>
+    main()
+    ~~~~^^
+  File "/Users/alanto/SeniorProject/ToneAI/training data/emotion_model.py", line 189, in main
+    X_train, X_test, y_train, y_test = train_test_split(
+                                       ~~~~~~~~~~~~~~~~^
+        X, y, test_size=TEST_SPLIT, random_state=RANDOM_STATE, stratify=y
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/alanto/SeniorProject/.venv/lib/python3.14/site-packages/sklearn/utils/_param_validation.py", line 218, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/alanto/SeniorProject/.venv/lib/python3.14/site-packages/sklearn/model_selection/_split.py", line 2916, in train_test_split
+    arrays = indexable(*arrays)
+  File "/Users/alanto/SeniorProject/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py", line 530, in indexable
+    check_consistent_length(*result)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/alanto/SeniorProject/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py", line 473, in check_consistent_length
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: Found input variables with inconsistent numbers of samples: [2, 0]
