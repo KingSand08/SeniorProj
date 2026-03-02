@@ -229,7 +229,7 @@ def print_confusion_matrix(cm, class_names):
     sns.heatmap(cmn, annot=True, fmt=".2f", xticklabels=class_names, yticklabels=class_names)
     plt.ylabel("Actual")
     plt.xlabel("Predicted")
-    plt.show(block=False)
+    plt.show()
 
     print("\nRaw CM row sums (true-class counts):")
     for i, name in enumerate(class_names):
