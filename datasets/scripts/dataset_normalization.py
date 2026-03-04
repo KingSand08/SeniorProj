@@ -12,11 +12,18 @@ if str(project_root) not in sys.path:
 from toneai_config import EMOTION_LABELS, DATASET_PARTITION
 
 
-def dataset_normalization(normalize_mode: Literal[1, 2, 3], ):
+def dataset_normalization(
+    normalize_mode: Literal[1, 2, 3],
+    input_path: str | Path | None = None,
+    output_path: str | Path | None = None,
+    emotion_cols: list[str] | None = None,
+    random_state: int = 42,
+    verbose: bool = True,
+):    
     """Tone AI Emotion Normalization
     
     Normalize `datasets/categories/data.xlsx` into `datasets/categories/data_normalized.xlsx`. The following are
-    the ways in which this dataset can be normalized, based on the values 1, 2, 3 which can be passed to the only
+    the ways in which this dataset can be normalized, based on the values 1, 2, 3 which can be passed to the 
     argument, normalize_mode:
         1 -> Emotion-only normalization (based on lowest occurring emotion across whole dataset)
              - Finds the global least-occurring emotion (across all rows)
@@ -45,8 +52,14 @@ def dataset_normalization(normalize_mode: Literal[1, 2, 3], ):
              - Adds final `Partition` column to output
     
     Args:
-        - normalize_mode (int): is the mode which the normalization runs on.
-    
+        - normalize_mode (int): is the mode which the normalization runs on (mode 1: emotion norm only, 
+            mode 2: partition add, mode 3: partition combiened).
+        - input_path (str | Path): The path the original skewed dataset is loated at.
+        - output_path (str | Path): The output path the file will be written to.
+        - emotion_cols (list[str]): The emotions that will be normalized
+        - random_state (int): The random state used to randomize larger class audio picks.
+        - verbose (bool): Print function details.
+
     Results:
         - dict: the summary of information provided by this normalization (varies on the mode used).
     
@@ -57,8 +70,7 @@ def dataset_normalization(normalize_mode: Literal[1, 2, 3], ):
     # dataset_normalization.py is expected to live in: datasets/scripts/
     # and the Excel files are in: datasets/categories/
     categories_dir = Path(__file__).resolve().parent.parent / "categories"
-    input_path = categories_dir / "data.xlsx"
-    output_path = categories_dir / "data_normalized.xlsx"
+    input_path = Path(input_path) if input_path else (categories_dir / "data.xlsx")
 
     if not input_path.exists():
         raise FileNotFoundError(f"Input Excel file not found: {input_path}")
@@ -75,7 +87,7 @@ def dataset_normalization(normalize_mode: Literal[1, 2, 3], ):
         )
 
     # Emotion labels from config (expected one-hot columns)
-    emotion_cols = list(EMOTION_LABELS)
+    emotion_cols = list(emotion_cols) if emotion_cols else list(EMOTION_LABELS)
     missing_emotion_cols = [c for c in emotion_cols if c not in df.columns]
     if missing_emotion_cols:
         raise ValueError(
@@ -119,7 +131,6 @@ def dataset_normalization(normalize_mode: Literal[1, 2, 3], ):
 
     df["_emotion"] = emotion_matrix.idxmax(axis=1)
 
-    random_state = 42
     mode_used = normalize_mode
     mode_description = ""
     target_count = None
@@ -129,15 +140,20 @@ def dataset_normalization(normalize_mode: Literal[1, 2, 3], ):
     least_emotion_overall_count = int(emotion_counts_original.iloc[0])
 
     partition_counts_original = df["_partition"].value_counts()
-    if "voice" not in partition_counts_original.index or "noise" not in partition_counts_original.index:
-        raise ValueError(
-            "Expected both 'voice' and 'noise' partitions to be present after mapping from DATASET_PARTITION."
-        )
-
+    if normalize_mode in (2, 3):
+        if "voice" not in partition_counts_original.index or "noise" not in partition_counts_original.index:
+            raise ValueError(
+                "Expected both 'voice' and 'noise' partitions to be present after mapping from DATASET_PARTITION."
+            )
+    
+    output_path = Path(output_path) if output_path else (categories_dir / f"data_n_{normalize_mode}.xlsx")
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    
     # ---------------------------
     # Mode 1: Emotion-only (global least emotion)
     # ---------------------------
     if normalize_mode == 1:
+        output_path = categories_dir / "data_n_1.xlsx"
         target_count = least_emotion_overall_count
         normalized_df = (
             df.groupby("_emotion", group_keys=False)
@@ -151,6 +167,7 @@ def dataset_normalization(normalize_mode: Literal[1, 2, 3], ):
     # Mode 2: Per-partition emotion normalization (noise_min + voice_min)
     # ---------------------------
     elif normalize_mode == 2:
+        output_path = categories_dir / "data_n_2.xlsx"
         # Count emotions within each partition
         partition_emotion_counts = (
             df.groupby(["_partition", "_emotion"])
@@ -213,6 +230,7 @@ def dataset_normalization(normalize_mode: Literal[1, 2, 3], ):
     # Mode 3: Strict shared minimum across all (partition, emotion) combos
     # ---------------------------
     else:
+        output_path = categories_dir / "data_n_3.xlsx"
         combo_counts = (
             df.groupby(["_partition", "_emotion"])
             .size()
@@ -279,11 +297,12 @@ def dataset_normalization(normalize_mode: Literal[1, 2, 3], ):
         "rows_written": int(len(output_df)),
         "output_file": str(output_path),
    }
-
-    print(f"normalize_mode = {mode_used}")
-    print(f"Mode: {mode_description}")
-    print(f"Least occurring emotion in original sheet: {least_emotion_overall} ({least_emotion_overall_count})")
-    print(f"Target count used for sampling: {target_count}")
-    print(f"Normalized file saved to: {output_path}")
+    
+    if verbose:
+        print(f"normalize_mode = {mode_used}")
+        print(f"Mode: {mode_description}")
+        print(f"Least occurring emotion in original sheet: {least_emotion_overall} ({least_emotion_overall_count})")
+        print(f"Target count used for sampling: {target_count}")
+        print(f"Normalized file saved to: {output_path}")
 
     return summary
