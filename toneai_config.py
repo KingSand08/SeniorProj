@@ -4,6 +4,9 @@ from pathlib import Path
 EMOTION_LABELS = ["Neutral", "Joy", "Trust", "Fear", "Surprise", "Sadness", "Disgust", "Anger", "Anticipation"]
 INTENSITY_LABELS = ["INeutral", "I1", "I2", "I3"]
 
+MIN_EMOTIONS = 4
+CODES = {e: e[:3].lower() for e in EMOTION_LABELS}
+
 DATASET_PARTITION = {
     "voice": ["CREMA-D", "JL Corpus", "MELD", "RAVDESS", "SAVEE", "TESS"],
     "noise": ["EmoGator", "VIVAE"]

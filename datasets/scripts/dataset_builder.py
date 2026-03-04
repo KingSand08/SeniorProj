@@ -160,13 +160,10 @@ def combine_datasets(dataset_names: List[str], out_name: str = "data.xlsx", desi
         import pandas as pd
     except Exception:
         raise RuntimeError("[!] pandas/openpyxl required. Try: pip install pandas openpyxl")
-
-    if desired_out_path is None:
-        script_dir = pathlib.Path(__file__).resolve().parent
-        base_dir   = script_dir.parent
-        cat_dir    = base_dir / "categories"
-    else:
-        cat_dir = desired_out_path
+    
+    script_dir = pathlib.Path(__file__).resolve().parent
+    base_dir   = script_dir.parent
+    cat_dir    = base_dir / "categories"
 
     # canonical schema
     EMO_COLS = ['Neutral','Joy','Trust','Fear','Surprise','Sadness','Disgust','Anger','Anticipation']
@@ -220,7 +217,10 @@ def combine_datasets(dataset_names: List[str], out_name: str = "data.xlsx", desi
     # final order/types
     combined = coerce_types(combined[FINAL_COLS])
 
-    out_path = cat_dir / out_name
+    if desired_out_path:
+        out_path = cat_dir / desired_out_path / out_name
+    else:
+        out_path = cat_dir / out_name
     out_path.parent.mkdir(parents=True, exist_ok=True)
     combined.to_excel(out_path, index=False, engine="openpyxl")
 
