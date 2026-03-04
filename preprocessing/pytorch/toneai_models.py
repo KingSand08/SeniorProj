@@ -1,4 +1,3 @@
-import torch as pt
 from torch import nn
 
 
@@ -42,11 +41,11 @@ class CNNNetwork(nn.Module):
         logits=self.linear2(x)
         return logits
 
-#! Still need to test and refine (just moved over from DNN model testing)
 class RNNModel(nn.Module):
     def __init__(self, label_num: int, hidden_dim: int = 128, dropout_p: float = 0.0):
         super().__init__()
 
+<<<<<<<< HEAD:preprocessing/pytorch/toneai_models.py
         # Projects per-time-step feature vector (F) to hidden_dim.
         # LazyLinear lets us avoid hardcoding freq_bins (e.g., 64, 128, etc.)
         self.input_proj = nn.LazyLinear(hidden_dim)
@@ -89,3 +88,25 @@ class RNNModel(nn.Module):
         x = self.dropout(x)
         logits = self.linear(x)
         return logits
+========
+        # keep this aligned with your CNN default flatten size:
+        # CNN linear1 expects 128*5*9 = 5760 features
+        input_dim = 128 * 5 * 9
+
+        self.net = nn.Sequential(
+            nn.Linear(input_dim, input_dim),
+            nn.LeakyReLU(0.01),
+            nn.Linear(input_dim, 5504),
+            nn.LeakyReLU(0.01),
+            nn.Linear(5504, hidden_dim),
+            nn.LeakyReLU(0.01),
+            nn.Dropout(dropout_p),
+            nn.Linear(hidden_dim, label_num),
+        )
+
+    def forward(self, x):
+        # Flatten melspec to (N, F)
+        if x.dim() > 2:
+            x = x.view(x.size(0), -1)
+        return self.net(x)
+>>>>>>>> lab/cnn:toneai/pytorch/models.py

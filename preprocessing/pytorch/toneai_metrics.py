@@ -178,11 +178,11 @@ class ToneAIMetrics():
         
         """
         if 'accuracy' in val_dict: val_list.append(f" | Acc: {val_dict['accuracy']*100:.2f}")
-        if 'precision' in val_dict: val_list.append(f" | Precision: {val_dict['precision']*100:.2f}")
-        if 'recall' in val_dict: val_list.append(f" | Recall Score: {val_dict['recall']*100:.2f}")
-        if 'f1_score' in val_dict: val_list.append(f" | F1-Score: {val_dict['f1_score']*100:.2f}")
-        if 'avg_loss' in val_dict: val_list.append(f" | Loss: {val_dict['avg_loss']*100:.2f}")
-        if 'auroc' in val_dict: val_list.append(f" | AUROC: {val_dict['auroc']*100:.2f}")
+        if 'precision' in val_dict: val_list.append(f" | Precision: {val_dict['precision']:.4f}")
+        if 'recall' in val_dict: val_list.append(f" | Recall Score: {val_dict['recall']:.4f}")
+        if 'f1_score' in val_dict: val_list.append(f" | F1-Score: {val_dict['f1_score']:.4f}")
+        if 'avg_loss' in val_dict: val_list.append(f" | Loss: {val_dict['avg_loss']:.6f}")
+        if 'auroc' in val_dict: val_list.append(f" | AUROC: {val_dict['auroc']:.4f}")
     
     
     @staticmethod
@@ -204,7 +204,7 @@ class ToneAIMetrics():
         ToneAIMetrics._set_metric_list(print_list, val_dict)
         print(f"{prefix}{''.join(print_list)}")
         
-def print_confusion_matrix(cm, class_names):
+def print_confusion_matrix(cm, class_names, print_raw:bool = False):
     """Plots a normalized confusion matrix as a Seaborn heatmap.
 
     This function normalizes the confusion matrix by row (true class) so that each
@@ -226,11 +226,23 @@ def print_confusion_matrix(cm, class_names):
     cmn = np.divide(cm.astype(float), row_sums, out=np.zeros_like(cm, dtype=float), where=row_sums != 0)
 
     fig, ax = plt.subplots(figsize=(10, 10))
-    sns.heatmap(cmn, annot=True, fmt=".2f", xticklabels=class_names, yticklabels=class_names)
+    sns.heatmap(cmn, annot=True, fmt=".3f", xticklabels=class_names, yticklabels=class_names)
     plt.ylabel("Actual")
     plt.xlabel("Predicted")
-    plt.show(block=False)
+    plt.show()
 
-    print("\nRaw CM row sums (true-class counts):")
+    if print_raw:
+        print("\nRaw CM row sums (true-class counts):")
+        for i, name in enumerate(class_names):
+            print(f"{name:<15}: {int(row_sums[i, 0])}")
+
+def print_split_class_counts(ds_emotion, subset, class_names, split_name="SPLIT"):
+    """Prints the classes within a given ToneAIDataset."""
+    # subset is torch.utils.data.Subset
+    idx = np.array(subset.indices)
+    y = ds_emotion.audio_labels.to_numpy().argmax(axis=1)
+    counts = np.bincount(y[idx], minlength=len(class_names))
+
+    print(f"[{split_name}] class counts:")
     for i, name in enumerate(class_names):
-        print(f"{name:<15}: {int(row_sums[i, 0])}")
+        print(f"{i:2d} {name:<15} -> {int(counts[i])}")
