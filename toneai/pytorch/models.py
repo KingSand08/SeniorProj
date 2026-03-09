@@ -45,6 +45,7 @@ class RNNModel(nn.Module):
     def __init__(self, label_num: int, hidden_dim: int = 128, dropout_p: float = 0.0):
         super().__init__()
 
+
         self.net = nn.Sequential(
             nn.LazyLinear(8064),
             nn.LeakyReLU(0.01),
