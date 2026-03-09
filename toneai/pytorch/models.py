@@ -45,14 +45,10 @@ class RNNModel(nn.Module):
     def __init__(self, label_num: int, hidden_dim: int = 128, dropout_p: float = 0.0):
         super().__init__()
 
-        # keep this aligned with your CNN default flatten size:
-        # CNN linear1 expects 128*5*9 = 5760 features
-        input_dim = 128 * 5 * 9
-
         self.net = nn.Sequential(
-            nn.Linear(input_dim, input_dim),
+            nn.LazyLinear(8064),
             nn.LeakyReLU(0.01),
-            nn.Linear(input_dim, 5504),
+            nn.Linear(8064, 5504),
             nn.LeakyReLU(0.01),
             nn.Linear(5504, hidden_dim),
             nn.LeakyReLU(0.01),
