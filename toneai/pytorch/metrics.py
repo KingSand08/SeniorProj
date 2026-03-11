@@ -1,6 +1,6 @@
 from datetime import timedelta
 from torch import device as pt_device
-from torchmetrics import ( MeanMetric, Accuracy, Precision, Recall, F1Score, AUROC )
+from torchmetrics import ( Accuracy, Precision, Recall, F1Score, AUROC )
 from torchmetrics.classification import MulticlassConfusionMatrix as TMConfusionMatrix
 
 import numpy as np
@@ -19,7 +19,7 @@ class ToneAIMetrics():
     Notes:
         Valid metric keys created by default are:
 
-        - ``"avg_loss"``: Mean of provided scalar losses (updated every call).
+        - ``"crossentropy_loss"``: The provided CrossEntropyLoss from pytorch.nn module.
         - ``"accuracy"``: Multiclass accuracy.
         - ``"precision"``: Multiclass precision (default averaging behavior of torchmetrics).
         - ``"recall"``: Multiclass recall (macro).
@@ -55,8 +55,8 @@ class ToneAIMetrics():
         self._num_classes = num_classes
         self._val_only_metrics: set = val_only_metrics
         self._metric_string: list = []
+        self._crossentropy_loss: float | None = None
         self._metrics = {
-            "avg_loss": MeanMetric().to(device),
             "accuracy": Accuracy(task="multiclass", num_classes=self._num_classes).to(device),
             "precision": Precision(task="multiclass", num_classes=self._num_classes).to(device),
             "recall": Recall(task="multiclass", num_classes=self._num_classes, average="macro").to(device),
@@ -64,6 +64,7 @@ class ToneAIMetrics():
             "cm": TMConfusionMatrix(num_classes=self._num_classes).to(device).to(device),
             "auroc": AUROC(task="multiclass", num_classes=self._num_classes).to(device),
         }
+        self.device = device
 
         if metrics_disabled:
             for k, enabled in metrics_disabled.items():
@@ -77,22 +78,21 @@ class ToneAIMetrics():
         """Updates tracked metrics with a new batch of predictions/targets.
 
         Notes:
-            ``avg_loss`` is always updated when present.
+            ``_crossentropy_loss`` is always updated when present.
             Validation-only metrics are only updated when ``set_val=True``.
         
         Args:
             - logits (torch.Tensor): Model outputs of shape ``(N, C)``.
             - y_true (torch.Tensor): Ground-truth class indices of shape ``(N,)``.
             - loss (torch.Tensor): Scalar loss for the batch. For stability, this
-                method records ``loss.detach()`` for ``avg_loss``.
+                method records ``loss.detach()`` for ``_crossentropy_loss``.
             - set_val (bool, optional): If ``True``, also update metrics listed in
                 ``val_only_metrics`` (e.g., confusion matrix, AUROC). If ``False``,
                 only update non-validation-only metrics. Defaults to ``False``.
             
         """
+        self._crossentropy_loss = loss.detach().item()
         for k in self._metrics:
-            if k == "avg_loss":
-                self._metrics["avg_loss"].update(loss.detach())
             if (set_val and k in self._val_only_metrics) or (k not in self._val_only_metrics):
                 self._metrics[k].update(logits, y_true)
             
@@ -119,6 +119,7 @@ class ToneAIMetrics():
                     res[k] = float(self._metrics[k].compute().item())
             elif k not in self._val_only_metrics:
                 res[k] = float(self._metrics[k].compute().item())
+        res["crossentropy_loss"] = self._crossentropy_loss
         self._set_metric_strings(res) 
         return res
     
@@ -152,6 +153,7 @@ class ToneAIMetrics():
         """
         for metric in self._metrics.values():
             metric.reset()
+        self._crossentropy_loss = None
         
     def _set_metric_strings(self, metric_results):
         """Builds cached printable metric strings from computed metric values.
@@ -181,7 +183,7 @@ class ToneAIMetrics():
         if 'precision' in val_dict: val_list.append(f" | Precision: {val_dict['precision']:.4f}")
         if 'recall' in val_dict: val_list.append(f" | Recall Score: {val_dict['recall']:.4f}")
         if 'f1_score' in val_dict: val_list.append(f" | F1-Score: {val_dict['f1_score']:.4f}")
-        if 'avg_loss' in val_dict: val_list.append(f" | Loss: {val_dict['avg_loss']:.6f}")
+        if 'crossentropy_loss' in val_dict: val_list.append(f" | Loss: {val_dict['crossentropy_loss']:.6f}")
         if 'auroc' in val_dict: val_list.append(f" | AUROC: {val_dict['auroc']:.4f}")
     
     
