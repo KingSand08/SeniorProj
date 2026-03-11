@@ -217,12 +217,12 @@ def train(
         metric_loader.reset()
         
         # Best epoch and early stop handling
-        if (early_stop and (bad_epochs >= early_stop_patience)) or (hard_early_stop and (cur_epoch > hard_early_stop_epoch_lim and val_m['avg_loss'] > hard_early_stop_loss_lim)) or math.isnan(val_m['avg_loss']) :
+        if (early_stop and (bad_epochs >= early_stop_patience)) or (hard_early_stop and (cur_epoch > hard_early_stop_epoch_lim and val_m['crossentropy_loss'] > hard_early_stop_loss_lim)) or math.isnan(val_m['crossentropy_loss']) :
             print(f"EARLY STOP ACTIVATED: no val_loss improvement for {early_stop_patience} epochs.")
             break
-        elif last_val_state is not None and (val_m['avg_loss'] - last_val_state['avg_loss']) > early_stop_min_delta:
+        elif last_val_state is not None and (val_m['crossentropy_loss'] - last_val_state['crossentropy_loss']) > early_stop_min_delta:
             bad_epochs += 1
-        elif best_val_metrics is None or (best_val_metrics['avg_loss'] - val_m['avg_loss']) > early_stop_min_delta:
+        elif best_val_metrics is None or (best_val_metrics['crossentropy_loss'] - val_m['crossentropy_loss']) > early_stop_min_delta:
             best_val_metrics = val_m
             best_train_metrics = train_m
             best_epoch = cur_epoch + 1
@@ -237,7 +237,7 @@ def train(
 
         epoch_end_time = time.time()
         epoch_duration = timedelta(seconds=epoch_end_time - epoch_start_time)
-        print(f"[{epoch_duration}][Best Epoch: {best_epoch} (val_loss: {best_val_metrics['avg_loss']:.4f}) (val_f1: {best_val_metrics['f1_score']:.4f})] Epoch {cur_epoch+1} Finished")
+        print(f"[{epoch_duration}][Best Epoch: {best_epoch} (val_loss: {best_val_metrics['crossentropy_loss']:.4f}) (val_f1: {best_val_metrics['f1_score']:.4f})] Epoch {cur_epoch+1} Finished")
         print("-------------------------------------------")
 
     model.load_state_dict(best_model_state_dict)
