@@ -115,12 +115,12 @@ class OptunaStats:
         # Max F1 score (values[1]); tie-breaker = lower avg_loss (values[0])
         best_f1_trial = max(complete_trials, key=lambda t: (t.values[1], -t.values[0]))
 
-        avg_loss, f1_score = best_f1_trial.values
+        loss, f1_score = best_f1_trial.values
         precision = f"8.{self._precision}f"
 
         print(
             f"{f'[Trial {best_f1_trial.number:2}] MAX F1 SCORE':28} "
-            f"{'Avg Loss:':4} {avg_loss:{precision}},     "
+            f"{'Loss:':4} {loss:{precision}},     "
             f"{'F1-Score:':4} {f1_score:{precision}}"
         )
         
@@ -142,11 +142,11 @@ class OptunaStats:
         ""
         print(self._section_div(header=f"Test Name: {print_name}:", ch=' '))
         for t in study.best_trials:
-            avg_loss, f1_score = t.values
+            loss, f1_score = t.values
             precision = f"8.{self._precision}f"
             print(
                 f"{f'[Trial {t.number:2}] BEST NUMBERS':28} "
-                f"{'Avg Loss:':4} {avg_loss:{precision}},     "
+                f"{'Loss:':4} {loss:{precision}},     "
                 f"{'F1-Score:':4} {f1_score:{precision}}"
             )
         if not is_last:
@@ -322,7 +322,7 @@ class ToneAIOptunaTest:
         print("===================================================================================================")
 
         # Optuna objectives: (min val_loss, max val_f1)
-        return summary['test']['avg_loss'], summary['test']['f1_score']
+        return summary['test']['crossentropy_loss'], summary['test']['f1_score']
 
     def _create_emotion_study(self):
         """Default emotion creation study. Necessary when changing the db_path and/or emotion study_name."""
