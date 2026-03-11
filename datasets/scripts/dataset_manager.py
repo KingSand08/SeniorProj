@@ -13,6 +13,7 @@ import os, re
 # from combine_datasets import combine_datasets
 from dataset_builder import dataset_loader, combine_datasets
 import pathlib
+from pathlib import Path
 
 FILES_PATH = os.path.abspath(os.path.join(os.getcwd(), os.pardir, "files"))
 
@@ -620,6 +621,18 @@ def load_vivae_dataset():
     
     dataset_loader("VIVAE", emotion_mapper, intensity_mapper, path_resolver)
 
-def call_combine_datasets():
+def call_combine_datasets(disunion: set = None, out_name:str = None, out_dir:str = None):
     """The function for calling all the datasets setup in this manager"""
-    combine_datasets(['CREMA-D', 'EmoGator', 'JL Corpus', 'RAVDESS', 'SAVEE', 'TESS', 'MELD', 'VIVAE'])
+    complete_list = ['CREMA-D', 'EmoGator', 'JL Corpus', 'RAVDESS', 'SAVEE', 'TESS', 'MELD', 'VIVAE']
+    
+    if disunion:
+        union = [dataset for dataset in complete_list if dataset not in disunion]    
+    else:
+        union = complete_list
+    
+    if out_name:
+        out_name = f'{out_name}.xlsx'
+        combine_datasets(union, out_name, out_dir)
+    else:
+        combine_datasets(union)
+    print(f'combined:\n   {union}')
