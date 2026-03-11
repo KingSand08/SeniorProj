@@ -191,7 +191,15 @@ class ToneAIOptunaTest:
     
     """
     
-    def __init__(self, optuna_db_used_path: str, emotion_study_name: str, preprocessing_data: ToneAIDataManger, model_type: type[CNNNetwork] | type[RNNModel], epochs: int = None, stop_patience: int = None):
+    def __init__(
+        self,
+        optuna_db_used_path: str,
+        emotion_study_name: str,
+        preprocessing_data: ToneAIDataManger,
+        model_type: type[nn.Module],
+        epochs: int = None,
+        stop_patience: int = None,
+    ):
         optuna.logging.get_logger("optuna").addHandler(logging.StreamHandler(sys.stdout))
         self.db_path = optuna_db_used_path
         self.e_study_name = emotion_study_name
