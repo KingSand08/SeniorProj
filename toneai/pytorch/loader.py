@@ -12,7 +12,7 @@ import numpy as np
 
 from toneai.pytorch.dataset import ToneAudioWaveDataset
 from toneai.pytorch.metrics import ToneAIMetrics, print_split_class_counts
-from toneai_config import AUDIO_FILE_PATH, CACHE_DIR, SAMPLE_RATE, NUM_SAMPLES, EMOTION_LABELS, INTENSITY_LABELS 
+from toneai_config import AUDIO_FILE_PATH, CACHE_DIR, SAMPLE_RATE, NUM_SAMPLES, EMOTION_LABELS, INTENSITY_LABELS, BATCH_SIZE
 
 
 
@@ -86,20 +86,20 @@ def load_data(dataset_used, emo_labels = None, inten_labels = None):
         cache_dir=CACHE_DIR,   # Disk caching enabled if this is uncommented
     )
 
-    emotion_train_loader = DataLoader(
+    emotion_dataset_dataloader = DataLoader(
         ds_emotion,
         shuffle=False,
         pin_memory = (device == "cuda")
     )
 
     start_time = time.time()
-    for data in tqdm(emotion_train_loader, desc=f"[Uncached][Emotion Model] Loading Data... ", leave=False):
+    for data in tqdm(emotion_dataset_dataloader, desc=f"[Uncached][Emotion Model] Loading Data... ", leave=False):
         pass
     end_time = time.time()
     duration = timedelta(seconds=end_time - start_time)
-    print(f"[{str(duration).split('.')[0]}][{len(emotion_train_loader.dataset.cached_data)}/{len(ds_emotion)}][Emotion Model] Finished, cache preprocessing. Now ready to test the cache...")
+    print(f"[{str(duration).split('.')[0]}][{len(emotion_dataset_dataloader.dataset.cached_data)}/{len(ds_emotion)}][Emotion Model] Finished, cache preprocessing. Now ready to test the cache...")
 
-    emotion_train_loader.dataset.set_save_to_disk(save_to_disk=False) # USE RAM CACHE METHOD
+    emotion_dataset_dataloader.dataset.set_save_to_disk(save_to_disk=False) # USE RAM CACHE METHOD
 
     # audio_labels is a pandas DataFrame of one-hot rows
     targets = ds_emotion.audio_labels.to_numpy().argmax(axis=1)
@@ -134,18 +134,21 @@ def load_data(dataset_used, emo_labels = None, inten_labels = None):
     # DataLoaders
     emotion_train_dataloader = DataLoader(
         ds_emotion_train,
+        batch_size=BATCH_SIZE,
         pin_memory=(device == "cuda"),
         shuffle=True,
     )
 
     emotion_val_dataloader = DataLoader(
         ds_emotion_val,
+        batch_size=BATCH_SIZE,
         pin_memory=(device == "cuda"),
         shuffle=False,
     )
 
     emotion_test_dataloader = DataLoader(
         ds_emotion_test,
+        batch_size=BATCH_SIZE,
         pin_memory=(device == "cuda"),
         shuffle=False,
     )
@@ -179,8 +182,8 @@ def load_data(dataset_used, emo_labels = None, inten_labels = None):
     end_time = time.time()
     duration = timedelta(seconds=end_time - start_time)
     print(f"[{str(duration).split('.')[0]}][Cached][{n_test}|{(n_test/n)*100:.2f}%][Emotion Model][TEST SET] Finished loading all sets! Dataset ready for model training!")
-
-    return ToneAIDataManger(dataset_used, ds_emotion, ds_emotion_train, ds_emotion_val, ds_emotion_test, emotion_train_loader, emotion_val_dataloader, emotion_test_dataloader, emotion_metrics, loss_fn, device)
+        
+    return ToneAIDataManger(dataset_used, ds_emotion, ds_emotion_train, ds_emotion_val, ds_emotion_test, emotion_train_dataloader, emotion_val_dataloader, emotion_test_dataloader, emotion_metrics, loss_fn, device)
 
 def print_dataset_stats(pdata: ToneAIDataManger):
     print_split_class_counts(pdata.ds_emotion, pdata.ds_emotion_train, EMOTION_LABELS, "TRAIN")
