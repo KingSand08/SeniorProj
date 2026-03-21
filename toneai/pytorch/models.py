@@ -37,7 +37,7 @@ class CNNNetwork(nn.Module):
         )
         self.flatten=nn.Flatten()
         self.classifier = nn.Sequential(
-            nn.Linear(in_features=256*4*6, out_features=hidden_dim * 4),
+            nn.Linear(in_features=256*15, out_features=hidden_dim * 4),
             nn.ReLU(),
             nn.Dropout(dropout_p),
             nn.Linear(in_features=hidden_dim * 4, out_features=hidden_dim * 2),
