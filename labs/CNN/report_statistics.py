@@ -11,7 +11,8 @@ cnn_stats = OptunaStats(OPTUNA_DB_DIR , [
     LabResult("optuna_emotion_n1", "optuna_emotion_cnn", "Emotion Normalization"),
     LabResult("optuna_emotion_n2", "optuna_emotion_cnn", "Emotion Partition Normalization"),
     LabResult("optuna_emotion_n3", "optuna_emotion_cnn", "Emotion Insured Equal Partition Normalization"),
+    LabResult("optuna_emotion", "optuna_emotion_n1_ant", "True Emotion Test Results")
 ])
 
-cnn_stats.print_all(title="All CNN Test Scores")
+# cnn_stats.print_all(title="All CNN Test Scores")
 cnn_stats.print_all(title="CNN Max Scores", max=True)
