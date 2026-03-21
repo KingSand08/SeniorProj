@@ -41,7 +41,7 @@ class CNNNetwork(nn.Module):
         logits=self.linear2(x)
         return logits
 
-class RNNModel(nn.Module):
+class FNNModel(nn.Module):
     def __init__(self, label_num: int, hidden_dim: int = 128, dropout_p: float = 0.0):
         super().__init__()
 
@@ -62,3 +62,37 @@ class RNNModel(nn.Module):
         if x.dim() > 2:
             x = x.view(x.size(0), -1)
         return self.net(x)
+
+class RNNModel(nn.Module):
+    def __init__(self, label_num: int, hidden_dim: int = 128, dropout_p: float = 0.0, num_layers: int = 2):
+        super().__init__()
+        self.rnn = nn.RNN(
+            input_size=64,
+            hidden_size=hidden_dim,
+            num_layers=num_layers,
+            batch_first=True,
+            dropout=dropout_p if num_layers > 1 else 0,
+            nonlinearity='relu'
+        )
+        self.classifier = nn.Sequential(
+            nn.Linear(hidden_dim, hidden_dim * 4),
+            nn.ReLU(),
+            nn.BatchNorm1d(hidden_dim * 4),
+            nn.Dropout(dropout_p),
+            nn.Linear(hidden_dim * 4, hidden_dim * 2),
+            nn.ReLU(),
+            nn.BatchNorm1d(hidden_dim * 2),
+            nn.Dropout(dropout_p),
+            nn.Linear(hidden_dim * 2, hidden_dim),
+            nn.ReLU(),
+            nn.BatchNorm1d(hidden_dim),
+            nn.Dropout(dropout_p),
+            nn.Linear(hidden_dim, label_num)
+        )
+
+    def forward(self, x):
+        # x: (batch, 1, n_mels, time) → (batch, time, n_mels)
+        x = x.squeeze(1).permute(0, 2, 1)
+        out, _ = self.rnn(x)
+        out = out[:, -1, :]  # take last timestep
+        return self.classifier(out)
