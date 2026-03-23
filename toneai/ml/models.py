@@ -1,6 +1,69 @@
 from torch import nn
 
 
+class YamNetHeadModel(nn.Module):
+    """YAMNet (ONNXRuntime) embeddings + small PyTorch classifier head.
+
+    This model is compatible with the existing Optuna harness, which expects a
+    constructor signature of (label_num, hidden_dim, dropout_p).
+
+    Input:
+        - waveform tensors from `ToneAudioWaveDataset(transformation=None)`:
+          (N, 1, num_samples) or (N, num_samples)
+    """
+
+    def __init__(self, label_num: int, hidden_dim: int = 128, dropout_p: float = 0.0):
+        super().__init__()
+
+        # Local imports to avoid making ONNX dependencies mandatory for all models.
+        import numpy as np
+        import torch as pt
+
+        from toneai_config import SAMPLE_RATE
+        from toneai.yamnet.loader import get_default_yamnet_onnx_path
+        from toneai.yamnet.onnx import YamNetONNX, YamNetONNXConfig
+
+        self._np = np
+        self._pt = pt
+        self.sample_rate = int(SAMPLE_RATE)
+
+        self.yamnet = YamNetONNX(YamNetONNXConfig(model_path=get_default_yamnet_onnx_path()))
+
+        # Most YAMNet exports use 1024-d embeddings; if different, the first
+        # forward pass will raise due to shape mismatch.
+        self.embedding_dim = 1024
+
+        self.head = nn.Sequential(
+            nn.Linear(self.embedding_dim, hidden_dim),
+            nn.ReLU(),
+            nn.Dropout(dropout_p),
+            nn.Linear(hidden_dim, label_num),
+        )
+
+    def forward(self, x):
+        pt = self._pt
+        np = self._np
+
+        if x.dim() == 3 and x.size(1) == 1:
+            x = x.squeeze(1)
+        if x.dim() != 2:
+            raise ValueError(f"YamNetHeadModel expected (N,S) or (N,1,S) waveform input; got shape={tuple(x.shape)}")
+
+        # ONNXRuntime runs on CPU; convert each sample to numpy.
+        embeddings = []
+        for i in range(x.size(0)):
+            wav = x[i]
+            if wav.is_cuda or wav.device.type != 'cpu':
+                wav = wav.detach().to('cpu')
+            wav_np = wav.numpy().astype(np.float32).reshape(-1)
+            emb = self.yamnet.get_embedding(waveform=wav_np, sample_rate=self.sample_rate)
+            embeddings.append(emb)
+
+        emb_np = np.stack(embeddings, axis=0).astype(np.float32)
+        emb_t = pt.from_numpy(emb_np).to(x.device)
+        return self.head(emb_t)
+
+
 class CNNNetwork(nn.Module):
     # CNN Tone AI Class for Emotions and Intensity
     def __init__(self, label_num: int, hidden_dim: int = 128, dropout_p: float = 0.0):
