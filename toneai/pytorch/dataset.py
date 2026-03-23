@@ -6,6 +6,7 @@ from torch.utils.data import Dataset
 import pandas as pd
 from abc import ABC, abstractmethod
 from pathlib import PosixPath
+from typing import Optional
 
 """Audio dataset classes for ToneAI (PyTorch + Torchaudio).
 
@@ -93,7 +94,7 @@ class ToneAudioDataset(Dataset, ABC):
         - semaphore (threading.Semaphore): Limits concurrent disk I/O operations.
 
     """
-    def __init__(self, dataset_file: PosixPath, audio_dirs_path: PosixPath, transformation: ta.transforms.MelSpectrogram, target_sample_rate: int, num_samples: int, device: pt.device = 'cpu', dataset_type: str = 'emotion', use_cache: bool = False, save_to_disk: bool = False, cache_dir: PosixPath = None):
+    def __init__(self, dataset_file: PosixPath, audio_dirs_path: PosixPath, transformation: Optional[ta.transforms.MelSpectrogram], target_sample_rate: int, num_samples: int, device: pt.device = 'cpu', dataset_type: str = 'emotion', use_cache: bool = False, save_to_disk: bool = False, cache_dir: PosixPath = None):
         self.audio_df = pd.read_excel(dataset_file, skiprows=[0])
         if dataset_type == 'emotion':
             self.audio_labels = self.audio_df.iloc[:, 3:12]  # Emotion classes (9): Neutral, Joy, Trust, Fear, Surprise, Sadness, Disgust, Anger, Anticipation
@@ -343,7 +344,7 @@ class ToneAudioWaveDataset(ToneAudioDataset):
         - cache_dir (str, optional): Directory for disk caching. Defaults to None.
 
     """
-    def __init__(self, dataset_file: str, audio_dirs_path: str, transformation: ta.transforms.MelSpectrogram, target_sample_rate: int, num_samples: int, device: pt.device = 'cpu', dataset_type: str = 'emotion', use_cache: bool = False, save_to_disk: bool = False, cache_dir: str = None):
+    def __init__(self, dataset_file: str, audio_dirs_path: str, transformation: Optional[ta.transforms.MelSpectrogram], target_sample_rate: int, num_samples: int, device: pt.device = 'cpu', dataset_type: str = 'emotion', use_cache: bool = False, save_to_disk: bool = False, cache_dir: str = None):
         super().__init__(dataset_file, audio_dirs_path, transformation, target_sample_rate, num_samples, device, dataset_type, use_cache, save_to_disk, cache_dir)
 
     def _compute_(self, auido_file_path: str) -> pt.Tensor:
@@ -361,5 +362,6 @@ class ToneAudioWaveDataset(ToneAudioDataset):
         waveform = self._mix_down(waveform)
         waveform = self._cut(waveform)
         waveform = self._right_pad(waveform)
-        waveform = self.transformation(waveform)
+        if self.transformation is not None:
+            waveform = self.transformation(waveform)
         return waveform
