@@ -2,14 +2,41 @@ from torch import nn
 
 
 class YamNetHeadModel(nn.Module):
-    """YAMNet (ONNXRuntime) embeddings + small PyTorch classifier head.
+    """YAMNet embeddings (ONNXRuntime) + small PyTorch classifier head.
 
-    This model is compatible with the existing Optuna harness, which expects a
-    constructor signature of (label_num, hidden_dim, dropout_p).
+    This module uses ONNXRuntime to extract a fixed-size embedding from a raw
+    audio waveform using a YAMNet ONNX export, then feeds that embedding into a
+    lightweight PyTorch MLP head for classification.
 
-    Input:
-        - waveform tensors from `ToneAudioWaveDataset(transformation=None)`:
-          (N, 1, num_samples) or (N, num_samples)
+    The class is designed to be drop-in compatible with the existing Optuna
+    harness, which expects a constructor signature of ``(label_num, hidden_dim,
+    dropout_p)``.
+
+    Notes:
+        - ONNXRuntime inference is not differentiable, so only the PyTorch head
+          trains.
+        - The current implementation runs ONNX inference per sample (loops over
+          batch dimension). This is simple and reliable but slower than batched
+          inference.
+        - The embedding dimension is assumed to be 1024, which is typical for
+          YAMNet exports.
+
+    Args:
+        label_num: Number of output classes.
+        hidden_dim: Hidden dimension of the MLP head.
+        dropout_p: Dropout probability applied inside the head.
+
+    Attributes:
+        sample_rate: Sample rate passed to YAMNet (from ``toneai_config.SAMPLE_RATE``).
+        yamnet: ONNXRuntime-backed YAMNet wrapper (:class:`toneai.yamnet.onnx.YamNetONNX`).
+        embedding_dim: Expected embedding dimensionality (defaults to 1024).
+        head: PyTorch classifier head (MLP).
+
+    Raises:
+        ImportError: If ``onnxruntime`` is not installed and this model is
+            instantiated.
+        FileNotFoundError: If the ONNX model file is missing at the expected
+            location (see :func:`toneai.yamnet.loader.get_default_yamnet_onnx_path`).
     """
 
     def __init__(self, label_num: int, hidden_dim: int = 128, dropout_p: float = 0.0):
@@ -41,6 +68,21 @@ class YamNetHeadModel(nn.Module):
         )
 
     def forward(self, x):
+        """Run a forward pass.
+
+        Args:
+            x: A batch of waveforms as a float tensor.
+                Supported shapes:
+                - ``(N, S)``
+                - ``(N, 1, S)`` (will be squeezed to ``(N, S)``)
+                where ``S`` is the number of audio samples.
+
+        Returns:
+            A tensor of logits with shape ``(N, label_num)``.
+
+        Raises:
+            ValueError: If ``x`` does not have shape ``(N,S)`` or ``(N,1,S)``.
+        """
         pt = self._pt
         np = self._np
 
