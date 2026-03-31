@@ -17,6 +17,15 @@ else:
 
 @dataclass(frozen=True)
 class YamNetONNXConfig:
+    """Configuration for :class:`YamNetONNX`.
+
+    Attributes:
+        model_path: Filesystem path to the YAMNet ONNX model file.
+        providers: Optional explicit ONNXRuntime execution providers (e.g.,
+            ``["CPUExecutionProvider"]``). If not provided, defaults to
+            ``onnxruntime.get_available_providers()``.
+    """
+
     model_path: Path
     providers: Optional[list[str]] = None
 
@@ -24,9 +33,28 @@ class YamNetONNXConfig:
 class YamNetONNX:
     """ONNXRuntime wrapper for a YAMNet ONNX model.
 
-    This wrapper is intentionally minimal: it runs inference and returns the
-    embedding output (commonly 1024-d). The exact input/output names depend on
-    the exported model.
+    This wrapper intentionally stays small and dependency-light. It constructs
+    an ONNXRuntime inference session and exposes two convenience methods:
+
+    - :meth:`run` for returning all raw ONNX outputs.
+    - :meth:`get_embedding` for returning a single vector embedding per audio
+      clip, using a simple mean-pooling strategy over time.
+
+    Notes:
+        - YAMNet is originally a TensorFlow model. In this project we use an
+          ONNX export so inference can be called from a PyTorch pipeline.
+        - Output names and shapes depend on the specific exported ONNX graph.
+          This wrapper uses heuristics that work for common exports.
+
+    Attributes:
+        model_path: Resolved path to the ONNX model.
+        session: The underlying :class:`onnxruntime.InferenceSession`.
+        input_names: List of ONNX graph input tensor names.
+        output_names: List of ONNX graph output tensor names.
+
+    Raises:
+        ImportError: If ``onnxruntime`` is not installed.
+        FileNotFoundError: If ``config.model_path`` does not exist.
     """
 
     def __init__(self, config: YamNetONNXConfig):
@@ -56,14 +84,21 @@ class YamNetONNX:
         self.output_names = [o.name for o in self.session.get_outputs()]
 
     def run(self, waveform: np.ndarray, sample_rate: int) -> dict[str, np.ndarray]:
-        """Run inference.
+        """Run YAMNet ONNX inference and return all outputs.
 
         Args:
-            waveform: 1D float32 numpy array in [-1, 1].
-            sample_rate: int sample rate (typically 16000).
+            waveform: 1D numpy array representing the mono audio waveform.
+                Expected dtype is float32 and values are typically normalized
+                to ``[-1, 1]``.
+            sample_rate: Sampling rate for the waveform (typically 16000).
+                Some exports accept this as a second ONNX input; others ignore
+                it.
 
         Returns:
-            Dict of output_name -> numpy array
+            A dict mapping ONNX output tensor name to its numpy array.
+
+        Raises:
+            ValueError: If ``waveform`` is not 1D.
         """
 
         if waveform.ndim != 1:
@@ -84,7 +119,25 @@ class YamNetONNX:
         return dict(zip(self.output_names, outputs))
 
     def get_embedding(self, waveform: np.ndarray, sample_rate: int) -> np.ndarray:
-        """Return a single embedding vector by averaging per-frame embeddings."""
+        """Compute a single embedding vector for the given audio clip.
+
+        This is a convenience wrapper around :meth:`run`.
+
+        The method chooses the last ONNX output tensor as the embedding (a
+        heuristic that matches many YAMNet exports) and then:
+
+        - If the embedding output is 2D (``[frames, dim]``), returns the mean
+          across frames (shape ``[dim]``).
+        - If the output is already 1D, returns it directly.
+        - Otherwise, flattens the output.
+
+        Args:
+            waveform: 1D numpy array of audio samples.
+            sample_rate: Sampling rate of the waveform.
+
+        Returns:
+            A 1D numpy array embedding.
+        """
 
         outputs = self.run(waveform=waveform, sample_rate=sample_rate)
 

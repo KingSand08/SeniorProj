@@ -4,13 +4,14 @@ from pathlib import Path
 
 
 def get_default_yamnet_onnx_path() -> Path:
-    """Default location where we expect the YAMNet ONNX file.
+    """Return the default filesystem path for the YAMNet ONNX model.
 
-    We do not auto-download the model to keep the repo self-contained and avoid
-    network requirements.
+    This project does not automatically download model weights. Instead, the
+    ONNX file is expected to be placed at a well-known location inside the
+    repository so training notebooks/scripts can resolve it consistently.
 
     Returns:
-        Path: Path to `yamnet.onnx` under this package's assets folder.
+        Path: The path ``toneai/yamnet/assets/yamnet.onnx``.
     """
 
     return Path(__file__).resolve().parent / "assets" / "yamnet.onnx"
