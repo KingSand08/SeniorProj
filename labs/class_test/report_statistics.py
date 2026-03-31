@@ -6,7 +6,7 @@ sys.path.insert(0, str(ROOT_DIR))
 
 from toneai.pytorch.testing import OptunaStats, LabResult
 
-OPTUNA_DB_DIR = Path(__file__).resolve().parent / "stats" / "n1"
+OPTUNA_DB_DIR = Path(__file__).resolve().parent / "stats"
 class_test_stats = OptunaStats(OPTUNA_DB_DIR , [
     LabResult(db_name="optuna_emotion_n1_neu-joy-tru-fea-sur-sad-dis-ang", 
               study_name="optuna_emotion_cnn_neu-joy-tru-fea-sur-sad-dis-ang", 

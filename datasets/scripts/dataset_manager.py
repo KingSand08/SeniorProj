@@ -383,7 +383,7 @@ def load_tess_dataset():
                 • Actor ID
                 • Emotion: anger (angry), disgust, fear, happiness (happy), pleasant surprise (ps), sadness (sad), and neutral
             subsequent identifier is separated by an dash (-).
-            Based on RAVDESS Emotional speech audio Dataset documentation (https://www.kaggle.com/datasets/uwrfkaggler/ravdess-emotional-speech-audio)
+            Based on TESS Emotional speech audio Dataset documentation (https://www.kaggle.com/datasets/ejlok1/toronto-emotional-speech-set-tess/data)
         
         Usable Emotions → These Emotions (#! is not usable):
             Neutral = (neutral)
@@ -439,7 +439,7 @@ def load_meld_dataset():
             MELD Emotional speech audio filename setup:
                 • Based on CSV files
             Based on MELD: Emotion Recognition Dataset documentation:
-                • https://www.kaggle.com/datasets/uwrfkaggler/ravdess-emotional-speech-audio
+                • https://affective-meld.github.io/
                 • https://github.com/declare-lab/MELD
         
         Usable Emotions → These Emotions (#! is not usable):
