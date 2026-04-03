@@ -10,9 +10,9 @@ from torch.utils.data import DataLoader, Subset
 from sklearn.model_selection import train_test_split
 import numpy as np
 
-from toneai.pytorch.dataset import ToneAudioWaveDataset
-from toneai.pytorch.metrics import ToneAIMetrics, print_split_class_counts
-from toneai_config import AUDIO_FILE_PATH, CACHE_DIR, SAMPLE_RATE, NUM_SAMPLES, EMOTION_LABELS, INTENSITY_LABELS 
+from toneai.ml.dataset import ToneAudioWaveDataset
+from toneai.ml.metrics import ToneAIMetrics, print_split_class_counts
+from toneai_config import AUDIO_FILE_PATH, CACHE_DIR, SAMPLE_RATE, NUM_SAMPLES, EMOTION_LABELS, INTENSITY_LABELS
 
 
 
