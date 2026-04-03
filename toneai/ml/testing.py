@@ -7,10 +7,10 @@ import numpy as np
 import optuna
 from torch import optim, nn, manual_seed, cuda
 from toneai_config import EMOTION_LABELS
-from toneai.pytorch.loader import ToneAIDataManger
-from toneai.pytorch.models import CNNNetwork, RNNModel
-from toneai.pytorch.metrics import print_confusion_matrix
-from toneai.pytorch.training import train, train_header
+from toneai.ml.loader import ToneAIDataManger
+from toneai.ml.models import CNNNetwork, RNNModel
+from toneai.ml.metrics import print_confusion_matrix
+from toneai.ml.training import train, train_header
 
 
 
