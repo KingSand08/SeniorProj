@@ -28,7 +28,7 @@ class YamNetHeadModel(nn.Module):
 
     Attributes:
         sample_rate: Sample rate passed to YAMNet (from ``toneai_config.SAMPLE_RATE``).
-        yamnet: ONNXRuntime-backed YAMNet wrapper (:class:`toneai.yamnet.YamNetONNX`).
+        yamnet: ONNXRuntime-backed YAMNet wrapper (:class:`toneai.ml.yamnet.YamNetONNX`).
         embedding_dim: Expected embedding dimensionality (defaults to 1024).
         head: PyTorch classifier head (MLP).
 
@@ -36,7 +36,7 @@ class YamNetHeadModel(nn.Module):
         ImportError: If ``onnxruntime`` is not installed and this model is
             instantiated.
         FileNotFoundError: If the ONNX model file is missing at the expected
-            location (see :func:`toneai.yamnet.get_default_yamnet_onnx_path`).
+            location (see :func:`toneai.ml.yamnet.get_default_yamnet_onnx_path`).
     """
 
     def __init__(self, label_num: int, hidden_dim: int = 128, dropout_p: float = 0.0):
@@ -47,7 +47,7 @@ class YamNetHeadModel(nn.Module):
         import torch as pt
 
         from toneai_config import SAMPLE_RATE
-        from toneai.yamnet import YamNetONNX, YamNetONNXConfig, get_default_yamnet_onnx_path
+        from toneai.ml.yamnet import YamNetONNX, YamNetONNXConfig, get_default_yamnet_onnx_path
 
         self._np = np
         self._pt = pt
