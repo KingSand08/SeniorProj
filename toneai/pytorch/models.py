@@ -87,8 +87,16 @@ class YamNetHeadModel(nn.Module):
 
         if x.dim() == 3 and x.size(1) == 1:
             x = x.squeeze(1)
+        elif x.dim() == 4 and x.size(1) == 1:
+            # Some existing lab pipelines provide mel-spectrogram tensors
+            # shaped (N, 1, F, T). Flatten to a 1D vector per sample so the
+            # ONNX embedding extractor can still run.
+            x = x.reshape(x.size(0), -1)
         if x.dim() != 2:
-            raise ValueError(f"YamNetHeadModel expected (N,S) or (N,1,S) waveform input; got shape={tuple(x.shape)}")
+            raise ValueError(
+                "YamNetHeadModel expected (N,S), (N,1,S), or (N,1,F,T) input; "
+                f"got shape={tuple(x.shape)}"
+            )
 
         # ONNXRuntime runs on CPU; convert each sample to numpy.
         embeddings = []
