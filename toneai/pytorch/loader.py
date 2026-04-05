@@ -12,7 +12,7 @@ import numpy as np
 
 from toneai.pytorch.dataset import ToneAudioWaveDataset
 from toneai.pytorch.metrics import ToneAIMetrics, print_split_class_counts
-from toneai_config import AUDIO_FILE_PATH, CACHE_DIR, SAMPLE_RATE, NUM_SAMPLES, EMOTION_LABELS, INTENSITY_LABELS, BATCH_SIZE
+from toneai_config import AUDIO_FILE_PATH, CACHE_DIR, SAMPLE_RATE, NUM_SAMPLES, EMOTION_LABELS, INTENSITY_LABELS
 
 
 
@@ -49,7 +49,7 @@ class ToneAIDataManger():
 
 
 
-def load_data(dataset_used, emo_labels = None, inten_labels = None):
+def load_data(dataset_used, emo_labels = None, inten_labels = None, batch_size: int = 1):
     """Loads the preprossing with options for different emotion model labels and intensity model labels."""
     if pt.cuda.is_available():
         device='cuda'
@@ -134,21 +134,21 @@ def load_data(dataset_used, emo_labels = None, inten_labels = None):
     # DataLoaders
     emotion_train_dataloader = DataLoader(
         ds_emotion_train,
-        batch_size=BATCH_SIZE,
+        batch_size=batch_size,
         pin_memory=(device == "cuda"),
         shuffle=True,
     )
 
     emotion_val_dataloader = DataLoader(
         ds_emotion_val,
-        batch_size=BATCH_SIZE,
+        batch_size=batch_size,
         pin_memory=(device == "cuda"),
         shuffle=False,
     )
 
     emotion_test_dataloader = DataLoader(
         ds_emotion_test,
-        batch_size=BATCH_SIZE,
+        batch_size=batch_size,
         pin_memory=(device == "cuda"),
         shuffle=False,
     )

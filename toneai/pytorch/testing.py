@@ -117,16 +117,29 @@ class OptunaStats:
 
         loss, f1_score = best_f1_trial.values
         precision = f"8.{self._precision}f"
-
+        
         print(
-            f"{f'[Trial {best_f1_trial.number:2}] MAX F1 SCORE':28} "
-            f"{'Loss:':4} {loss:{precision}},     "
-            f"{'F1-Score:':4} {f1_score:{precision}}"
+            f"{f'[Trial {best_f1_trial.number:2}] MAX F1 SCORE':28}"
+            f"\n{'Loss:':4} {loss:{precision}},        "
+            f"{'F1-Score:':4} {f1_score:{precision}},"
         )
+        test_accuracy = best_f1_trial.user_attrs.get("test_accuracy")
+        test_precision = best_f1_trial.user_attrs.get("test_precision")
+        test_recall = best_f1_trial.user_attrs.get("test_recall")
+        test_auroc = best_f1_trial.user_attrs.get("test_auroc")
         
         cm_list = best_f1_trial.user_attrs.get("test_cm")
         labels = best_f1_trial.user_attrs.get("cm_labels", EMOTION_LABELS)
-
+        
+        if test_accuracy is not None:
+            print(f"{'Accuracy:':4} {test_accuracy:{precision}},        ")
+        if test_precision is not None:
+            print(f"{'Percision:':4} {test_precision:{precision}},        ")
+        if test_recall is not None:
+            print(f"{'Recall:':4} {test_recall:{precision}},        ")
+        if test_auroc is not None:
+            print(f"{'AUROC:':4} {test_auroc:{precision}},")
+        
         if cm_list is not None:
             print("+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-")
             cm_list = np.asarray(cm_list)
@@ -197,6 +210,7 @@ class ToneAIOptunaTest:
         emotion_study_name: str,
         preprocessing_data: ToneAIDataManger,
         model_type: type[nn.Module],
+        batch_size: int,
         epochs: int = None,
         stop_patience: int = None,
     ):
@@ -206,6 +220,7 @@ class ToneAIOptunaTest:
         self.edata = preprocessing_data
         self._create_emotion_study()
         self._model_type = model_type
+        self._batch_size = batch_size
         if epochs:
             self._trial__epochs = epochs
         else:
@@ -269,7 +284,9 @@ class ToneAIOptunaTest:
             cuda.manual_seed_all(42)
         
         # Suggest values of the hyperparameters using a trial object.
-        lr = trial.suggest_float("lr", 1e-6, 1e-4, log=True)
+        BASE_LR_MIN = 1e-6
+        BASE_LR_MAX = 1e-4
+        lr = trial.suggest_float("lr", BASE_LR_MIN * self._batch_size, BASE_LR_MAX * self._batch_size, log=True)
         weight_decay = trial.suggest_float("weight_decay", 1e-8, 1e-3, log=True)
         dropout_p = trial.suggest_float("dropout_p", 0.0, 0.5)
         hidden_dim = trial.suggest_categorical("hidden_dim", [64, 128, 256])
@@ -323,12 +340,15 @@ class ToneAIOptunaTest:
         # make JSON-serializable
         if hasattr(cm, "detach"):
             cm = cm.detach().cpu().numpy()
-
-        trial.set_user_attr("test_cm", cm.astype(int).tolist())
         print("+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-")
-
         print("===================================================================================================")
-
+        
+        trial.set_user_attr("test_cm", cm.astype(int).tolist())
+        trial.set_user_attr("test_accuracy", summary['test']['accuracy'])
+        trial.set_user_attr("test_precision", summary['test']['precision'])
+        trial.set_user_attr("test_recall", summary['test']['recall'])
+        trial.set_user_attr("test_auroc", summary['test']['auroc'])
+        
         # Optuna objectives: (min val_loss, max val_f1)
         return summary['test']['crossentropy_loss'], summary['test']['f1_score']
 
