@@ -16,7 +16,6 @@ from toneai_config import AUDIO_FILE_PATH, CACHE_DIR, SAMPLE_RATE, NUM_SAMPLES, 
 
 
 
-
 class ToneAIDataManger():
     """Class for holding the preprocessing information.
     Args:
