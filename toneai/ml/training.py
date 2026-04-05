@@ -4,7 +4,7 @@ from datetime import timedelta, datetime
 from typing import Literal
 import torch as pt
 from tqdm.notebook import tqdm
-from toneai.pytorch.metrics import ToneAIMetrics
+from toneai.ml.metrics import ToneAIMetrics
 
 
 def train_header(dataloader_train: pt.utils.data.DataLoader, dataloader_val: pt.utils.data.DataLoader, dataloader_test: pt.utils.data.DataLoader, early_stop_patience: int = 4, early_stop_min_delta: float = 0.0, run_config: dict = None):
@@ -31,10 +31,16 @@ def train_header(dataloader_train: pt.utils.data.DataLoader, dataloader_val: pt.
     train_part = (_n_files(dataloader_train) / total_files) if total_files else 0.0
     val_part   = (_n_files(dataloader_val)   / total_files) if total_files else 0.0
     test_part   = (_n_files(dataloader_test)   / total_files) if total_files else 0.0
-    print(f"Training for model (dataset properties of: # of files: {total_files}, Train Partition: {train_part*100:.2f}%, Val Partition: {val_part*100:.2f}% ,Test Partition: {test_part*100:.2f})")
+    print(f"Training for model (dataset properties of: # of files: {total_files}, Train Partition: {train_part*100:.0f}%, Val Partition: {val_part*100:.0f}% ,Test Partition: {test_part*100:.0f}%)")
 
+def _get_warmup_scheduler(optimizer, warmup_epochs: int):
+    """Linear LR warmup scheduler. Scales lr from 0 to full over warmup_epochs."""
+    def lr_lambda(epoch):
+        if warmup_epochs == 0:
+            return 1.0
+        return float(epoch + 1) / warmup_epochs if epoch < warmup_epochs else 1.0
+    return pt.optim.lr_scheduler.LambdaLR(optimizer, lr_lambda)# Training Functions for a Tone AI Model Class
 
-# Training Functions for a Tone AI Model Class
 def _train_part_epoch(
     model:pt.nn, 
     loss_fn: pt.nn.CrossEntropyLoss, 
@@ -130,7 +136,8 @@ def train(
     loss_fn: pt.nn.CrossEntropyLoss, 
     optimizer: pt.optim, 
     epochs: int, 
-    metric_loader: ToneAIMetrics, 
+    metric_loader: ToneAIMetrics,
+    batch_size: int,
     prof = None, 
     trial_num: int = -1, 
     early_stop: bool = True,
@@ -194,6 +201,12 @@ def train(
     # Patience metrics
     bad_epochs = 0
 
+    # Build a linear warmup scheduler -- lr ramps from 0 to full value
+    # over warmup_epochs, then holds steady for the rest of training
+    # Defined in [https://arxiv.org/pdf/1706.02677]
+    if batch_size >= 256:
+        scheduler = _get_warmup_scheduler(optimizer, warmup_epochs = 5)
+    
     # Training Sequence
     for cur_epoch in tqdm(range(epochs), desc="Epoch Progress", leave=False):
         epoch_start_time = time.time()
@@ -232,8 +245,12 @@ def train(
         if bad_epochs > 0:
             print(f"EARLY STOP COUNTER ({bad_epochs}/{early_stop_patience})")
         
-
+        # Advance the warmup schedule -- during warmup this scales lr up
+        # linearly each epoch; after warmup it becomes a no-op (multiplier = 1.0)
         last_val_state = val_m
+        
+        if batch_size >= 256:
+            scheduler.step()
 
         epoch_end_time = time.time()
         epoch_duration = timedelta(seconds=epoch_end_time - epoch_start_time)

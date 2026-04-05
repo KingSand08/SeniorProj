@@ -286,7 +286,11 @@ class ToneAIOptunaTest:
         # Suggest values of the hyperparameters using a trial object.
         BASE_LR_MIN = 1e-6
         BASE_LR_MAX = 1e-4
-        lr = trial.suggest_float("lr", BASE_LR_MIN * self._batch_size, BASE_LR_MAX * self._batch_size, log=True)
+        
+        BATCH_SCALED_BASE_LR_MIN = BASE_LR_MIN * self._batch_size
+        BATCH_SCALED_BASE_LR_MAX = BASE_LR_MAX * self._batch_size
+        
+        lr = trial.suggest_float("lr", BATCH_SCALED_BASE_LR_MIN, BATCH_SCALED_BASE_LR_MAX, log=True)
         weight_decay = trial.suggest_float("weight_decay", 1e-8, 1e-3, log=True)
         dropout_p = trial.suggest_float("dropout_p", 0.0, 0.5)
         hidden_dim = trial.suggest_categorical("hidden_dim", [64, 128, 256])
@@ -329,6 +333,7 @@ class ToneAIOptunaTest:
             optimizer,
             self._trial__epochs,
             metric_loader = self.edata.metrics,
+            batch_size = self._batch_size,
             early_stop_patience = self._stop_patience,
             trial_num = trial.number,
         )
