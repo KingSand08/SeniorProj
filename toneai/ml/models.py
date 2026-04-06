@@ -207,15 +207,15 @@ class RNNModel(nn.Module):
         self.classifier = nn.Sequential(
             nn.Linear(hidden_dim, hidden_dim * 4),
             nn.ReLU(),
-            nn.BatchNorm1d(hidden_dim * 4),
+            nn.LayerNorm(hidden_dim * 4),
             nn.Dropout(dropout_p),
             nn.Linear(hidden_dim * 4, hidden_dim * 2),
             nn.ReLU(),
-            nn.BatchNorm1d(hidden_dim * 2),
+            nn.LayerNorm(hidden_dim * 2),
             nn.Dropout(dropout_p),
             nn.Linear(hidden_dim * 2, hidden_dim),
             nn.ReLU(),
-            nn.BatchNorm1d(hidden_dim),
+            nn.LayerNorm(hidden_dim),
             nn.Dropout(dropout_p),
             nn.Linear(hidden_dim, label_num)
         )

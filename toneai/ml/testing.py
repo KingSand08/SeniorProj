@@ -24,10 +24,12 @@ class LabResult:
     
     """
     
-    def __init__(self, db_name: str, study_name: str, print_name: str):
+    def __init__(self, db_name: str, study_name: str, print_name: str, db_path: Path = None):
         self.db_name = db_name
         self.study_name = study_name
         self.print_name = print_name
+        if db_path:
+            self.db_path = db_path
     
     def __str__(self):
         return f"LabResult: (db_name='{self.db_name}', study_name='{self.study_name}', print_name='{self.print_name}')"
@@ -50,10 +52,18 @@ class OptunaStats:
     
     """
         
-    def __init__(self, lab_dir: Path, studies: List[LabResult], precision:int = 4):
-        self._lab_dir = lab_dir
+    def __init__(self, studies: List[LabResult], lab_dir: Path = None, precision:int = 4):
         self._studies = studies
+        self._lab_dir = lab_dir
         self._precision = precision
+    
+    def set_lab_dir(self, new_lab_dir: Path):
+        """Set Lab Directory for OptunaStats object
+        Args:
+            - new_lab_dir (Path): path to stats dir of default SQLite db file(s) for this OptunaStats object.
+        
+        """
+        self._lab_dir = new_lab_dir
     
     def set_studies(self, new_studies: List[LabResult]):
         """Set Studies for OptunaStats object
@@ -93,15 +103,21 @@ class OptunaStats:
 
         return f"{text}{_fill(right)}"
         
-    def _prep_study(self, db_name, study_name):
+    def _prep_study(self, study: LabResult):
         """Spinup for loading the study to reduce redundency."""
-        db_path = self._lab_dir / f"{db_name}.db"
+        if study.db_path != None:
+            db_path = study.db_path / f"{study.db_name}.db"
+        elif self._lab_dir != None:
+            db_path = self._lab_dir / f"{study.db_name}.db"
+        else:
+            raise ValueError(f"Both self._lab_dir and study.db_path for {study}, are blank! please be sure to have at least one point to a optuna db file.")
+            
         return optuna.load_study(
-            study_name=study_name,
+            study_name=study.study_name,
             storage=f"sqlite:///{db_path.resolve().as_posix()}",
         )
     
-    def _print_optuna_maxscore(self, study, print_name, is_last:bool=False):
+    def _print_optuna_maxscore(self, study, print_name, cm_enabled: bool, is_last:bool=False):
         """Prints the max score of each study in self._studies and the CM if it is present (not present in older optuna dbs)."""
         # Only completed trials with objective values
         complete_trials = [t for t in study.trials if t.state == optuna.trial.TrialState.COMPLETE and t.values is not None]
@@ -128,8 +144,9 @@ class OptunaStats:
         test_recall = best_f1_trial.user_attrs.get("test_recall")
         test_auroc = best_f1_trial.user_attrs.get("test_auroc")
         
-        cm_list = best_f1_trial.user_attrs.get("test_cm")
-        labels = best_f1_trial.user_attrs.get("cm_labels", EMOTION_LABELS)
+        if cm_enabled:
+            cm_list = best_f1_trial.user_attrs.get("test_cm")
+            labels = best_f1_trial.user_attrs.get("cm_labels", EMOTION_LABELS)
         
         if test_accuracy is not None:
             print(f"{'Accuracy:':4} {test_accuracy:{precision}},        ")
@@ -140,13 +157,14 @@ class OptunaStats:
         if test_auroc is not None:
             print(f"{'AUROC:':4} {test_auroc:{precision}},")
         
-        if cm_list is not None:
-            print("+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-")
-            cm_list = np.asarray(cm_list)
-            print_confusion_matrix(cm_list, labels)
-            print("+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-")
-        else:
-            print("[!] No stored confusion matrix for this trial (missing user_attr: test_cm)")
+        if cm_enabled:
+            if cm_list is not None:
+                print("+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-")
+                cm_list = np.asarray(cm_list)
+                print_confusion_matrix(cm_list, labels)
+                print("+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-")
+            else:
+                print("[!] No stored confusion matrix for this trial (missing user_attr: test_cm)")
         
         if not is_last:
             print(self._section_div(ch='-'))
@@ -165,7 +183,31 @@ class OptunaStats:
         if not is_last:
             print(self._section_div(ch='-'))
     
-    def print_all(self, max=False, title:str=None):
+    def _print_optuna_trials(self, study, print_name, is_last: bool = False):
+        """Prints a summary of all completed trials for a given study."""
+        def sum_str(lim: float, f1_scores):
+            return f"Number of Trials with F1 > 0.3: {sum(1 for f in f1_scores if f > 0.3):1d}"
+        def sumper_str(lim: float, f1_scores):
+            return f"Number of Trials with F1 > 0.3: {sum(1 for f in f1_scores if f > 0.3):1d}"
+        
+        complete_trials = [t for t in study.trials if t.state == optuna.trial.TrialState.COMPLETE and t.values is not None]
+        print(self._section_div(header=f"Test Name: {print_name}:", ch=' '))
+
+        total = len(complete_trials)
+        f1_scores = [t.values[1] for t in complete_trials]
+        if total <= 0:
+            print("No trials.")
+        else:
+            print(f"Number of Trials:               {total:3d}")
+            print(f"Number of Trials with F1 > 0.3: {sum(1 for f in f1_scores if f > 0.3):3d} | {(sum(1 for f in f1_scores if f > 0.3) / total) * 100:3.0f}%" if total > 0 else "Number of Trials with F1 > 0.3:   0 |   0%")
+            print(f"Number of Trials with F1 > 0.4: {sum(1 for f in f1_scores if f > 0.4):3d} | {(sum(1 for f in f1_scores if f > 0.4) / total) * 100:3.0f}%" if total > 0 else "Number of Trials with F1 > 0.3:   0 |   0%")
+            print(f"Number of Trials with F1 > 0.6: {sum(1 for f in f1_scores if f > 0.6):3d} | {(sum(1 for f in f1_scores if f > 0.6) / total) * 100:3.0f}%" if total > 0 else "Number of Trials with F1 > 0.3:   0 |   0%")
+            print(f"Number of Trials with F1 > 0.8: {sum(1 for f in f1_scores if f > 0.8):3d} | {(sum(1 for f in f1_scores if f > 0.8) / total) * 100:3.0f}%" if total > 0 else "Number of Trials with F1 > 0.3:   0 |   0%")
+            print(f"Number of Trials with F1 > 0.9: {sum(1 for f in f1_scores if f > 0.9):3d} | {(sum(1 for f in f1_scores if f > 0.9) / total) * 100:3.0f}%" if total > 0 else "Number of Trials with F1 > 0.3:   0 |   0%")
+        if not is_last:
+            print(self._section_div(ch='-'))
+    
+    def print_all(self, mode: 'max' | 'sum' = '', cm_enabled = True, title: str = None):
         """Print the results of all object present studies
         
         Args:
@@ -180,9 +222,11 @@ class OptunaStats:
             raise ValueError(f"The _studies = {self._studies}, please ensure that it has a value before printing!")
         for i, study in enumerate(self._studies):
             is_last = (i == len(self._studies) - 1)
-            optuna_study = self._prep_study(study.db_name, study.study_name)
-            if max:
-                self._print_optuna_maxscore(optuna_study, study.print_name, is_last=is_last)
+            optuna_study = self._prep_study(study)
+            if mode == 'max':
+                self._print_optuna_maxscore(optuna_study, study.print_name, cm_enabled = cm_enabled, is_last=is_last)
+            elif mode == 'sum':
+                self._print_optuna_trials(optuna_study, study.print_name, is_last=is_last)
             else:
                 self._print_optuna_score(optuna_study, study.print_name, is_last=is_last)
         print(self._section_div())
@@ -210,17 +254,17 @@ class ToneAIOptunaTest:
         emotion_study_name: str,
         preprocessing_data: ToneAIDataManger,
         model_type: type[nn.Module],
-        batch_size: int,
         epochs: int = None,
         stop_patience: int = None,
     ):
-        optuna.logging.get_logger("optuna").addHandler(logging.StreamHandler(sys.stdout))
+        self.logger = optuna.logging.get_logger("optuna")
+        if not self.logger.handlers:
+            self.logger.addHandler(logging.StreamHandler(sys.stdout))
         self.db_path = optuna_db_used_path
         self.e_study_name = emotion_study_name
-        self.edata = preprocessing_data
+        self.tdata = preprocessing_data
         self._create_emotion_study()
         self._model_type = model_type
-        self._batch_size = batch_size
         if epochs:
             self._trial__epochs = epochs
         else:
@@ -256,11 +300,11 @@ class ToneAIOptunaTest:
     
     def set_preprocessing_data(self, new_preprocessing_data: ToneAIDataManger):
         """Set the ToneAIDataManger preprocessing data incase it has to be updated."""
-        self.edata = new_preprocessing_data
+        self.tdata = new_preprocessing_data
     
     def get_preprocessing_data(self):
         """Get the ToneAIDataManger currently being used for its preprocessing data."""
-        return self.edata
+        return self.tdata
     
     def get_study(self):
         """Get the optuna study if it exists."""
@@ -280,15 +324,15 @@ class ToneAIOptunaTest:
             raise ValueError("[!] The number of _stop_patience is below the limit of the selectable range [1, inf).")
         
         manual_seed(42)
-        if self.edata.device == "cuda":
+        if self.tdata.device == "cuda":
             cuda.manual_seed_all(42)
         
         # Suggest values of the hyperparameters using a trial object.
         BASE_LR_MIN = 1e-6
         BASE_LR_MAX = 1e-4
         
-        BATCH_SCALED_BASE_LR_MIN = BASE_LR_MIN * self._batch_size
-        BATCH_SCALED_BASE_LR_MAX = BASE_LR_MAX * self._batch_size
+        BATCH_SCALED_BASE_LR_MIN = BASE_LR_MIN * self.tdata.batch_size
+        BATCH_SCALED_BASE_LR_MAX = BASE_LR_MAX * self.tdata.batch_size
         
         lr = trial.suggest_float("lr", BATCH_SCALED_BASE_LR_MIN, BATCH_SCALED_BASE_LR_MAX, log=True)
         weight_decay = trial.suggest_float("weight_decay", 1e-8, 1e-3, log=True)
@@ -296,10 +340,11 @@ class ToneAIOptunaTest:
         hidden_dim = trial.suggest_categorical("hidden_dim", [64, 128, 256])
         label_smoothing = trial.suggest_float("label_smoothing", 0.0, 0.1)
 
-        model = self._model_type(label_num=len(EMOTION_LABELS), hidden_dim=hidden_dim, dropout_p=dropout_p).to(self.edata.device)
+        model = self._model_type(label_num=len(EMOTION_LABELS), hidden_dim=hidden_dim, dropout_p=dropout_p).to(self.tdata.device)
         loss_fn_trial = nn.CrossEntropyLoss(label_smoothing=label_smoothing)
         
-        opt_name = trial.suggest_categorical("optimizer", ["Adam", "AdamW", "SGD"])
+        # opt_name = trial.suggest_categorical("optimizer", ["Adam", "AdamW", "SGD"]) # REMOVE SGD FOR NOW
+        opt_name = trial.suggest_categorical("optimizer", ["Adam", "AdamW"])
         if opt_name == "SGD":
             momentum = trial.suggest_float("momentum", 0.0, 0.95)
             optimizer = optim.SGD(model.parameters(), lr=lr, momentum=momentum, weight_decay=weight_decay)
@@ -322,18 +367,18 @@ class ToneAIOptunaTest:
         print("===================================================================================================")
         print(f" >> Trial {trial.number}:")
         print("===================================================================================================")
-        train_header(self.edata.train_dataloader, self.edata.val_dataloader, self.edata.test_dataloader, self._stop_patience, run_config=run_config)
+        train_header(self.tdata.train_dataloader, self.tdata.val_dataloader, self.tdata.test_dataloader, self._stop_patience, run_config=run_config)
         summary = train(
             model,
-            self.edata.device,
-            self.edata.train_dataloader,
-            self.edata.val_dataloader,
-            self.edata.test_dataloader,
+            self.tdata.device,
+            self.tdata.train_dataloader,
+            self.tdata.val_dataloader,
+            self.tdata.test_dataloader,
             loss_fn_trial,
             optimizer,
             self._trial__epochs,
-            metric_loader = self.edata.metrics,
-            batch_size = self._batch_size,
+            metric_loader = self.tdata.metrics,
+            batch_size = self.tdata.batch_size,
             early_stop_patience = self._stop_patience,
             trial_num = trial.number,
         )

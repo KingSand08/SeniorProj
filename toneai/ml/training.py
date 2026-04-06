@@ -144,8 +144,8 @@ def train(
     early_stop_patience: int = 4, 
     early_stop_min_delta: float = 0.0, 
     hard_early_stop: bool = True,
-    hard_early_stop_loss_lim: float = 2.1,
-    hard_early_stop_epoch_lim: int = 4,
+    hard_early_stop_loss_lim: float = 50,
+    hard_early_stop_epoch_lim: int = 15,
 ) -> dict:
     """Tone AI PyTorch Training Function (Train + Evaluate)
     
