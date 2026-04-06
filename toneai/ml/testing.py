@@ -256,6 +256,7 @@ class ToneAIOptunaTest:
         model_type: type[nn.Module],
         epochs: int = None,
         stop_patience: int = None,
+        grad_clip_norm: float = None,
     ):
         self.logger = optuna.logging.get_logger("optuna")
         if not self.logger.handlers:
@@ -273,6 +274,8 @@ class ToneAIOptunaTest:
             self._stop_patience = stop_patience
         else:
             self._stop_patience = None
+        if grad_clip_norm:
+            self._grad_clip_norm = grad_clip_norm
     
     def set_epoch_n(self, epochs: int):
         """Set the new number of epochs that will be used per trial."""
@@ -281,6 +284,10 @@ class ToneAIOptunaTest:
     def set_patience_n(self, stop_patience: int):
         """Set the new patience value that will be used for each trial."""
         self._stop_patience = stop_patience
+        
+    def set_grad_clip_norm(self, grad_clip_norm: float):
+        """Set the new patience value that will be used for each trial."""
+        self._grad_clip_norm = grad_clip_norm
         
     def set_estudy_name(self, new_name: str):
         """Set the new name of the active optuna study."""
@@ -381,6 +388,7 @@ class ToneAIOptunaTest:
             batch_size = self.tdata.batch_size,
             early_stop_patience = self._stop_patience,
             trial_num = trial.number,
+            grad_clip_norm = self._grad_clip_norm
         )
 
         print("+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-")

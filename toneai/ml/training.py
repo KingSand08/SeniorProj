@@ -2,6 +2,7 @@ import math
 import time
 from datetime import timedelta, datetime
 from typing import Literal
+import optuna
 import torch as pt
 from tqdm.notebook import tqdm
 from toneai.ml.metrics import ToneAIMetrics
@@ -48,6 +49,7 @@ def _train_part_epoch(
     device: pt.device, 
     dataloader_train: pt.utils.data.DataLoader, 
     metric_loader: ToneAIMetrics, 
+    grad_clip_norm: float | None,
     prof: pt.profiler = None,):
     """Training Epoch of our Model
     
@@ -82,6 +84,11 @@ def _train_part_epoch(
         
         # backpropogate the loss and update the gradients
         loss.backward()
+        
+        # Clip grad if it is enabled (for explosive loss caused by high lr)
+        if grad_clip_norm is not None:
+            pt.nn.utils.clip_grad_norm_(model.parameters(), max_norm=grad_clip_norm)
+            
         optimizer.step()
 
         if prof is not None:
@@ -146,6 +153,7 @@ def train(
     hard_early_stop: bool = True,
     hard_early_stop_loss_lim: float = 50,
     hard_early_stop_epoch_lim: int = 15,
+    grad_clip_norm: float = None,
 ) -> dict:
     """Tone AI PyTorch Training Function (Train + Evaluate)
     
@@ -217,10 +225,19 @@ def train(
 
         # Train Epoch Handling
         start_time = time.time()
-        _train_part_epoch(model, loss_fn, optimizer, device, dataloader_train, metric_loader, prof)
+        _train_part_epoch(model, loss_fn, optimizer, device, dataloader_train, metric_loader, grad_clip_norm, prof)
         train_m = metric_loader.get_metrics()
         metric_loader.print_self(duration=timedelta(seconds = time.time() - start_time))
         metric_loader.reset()
+        
+        # Verify training has not derailed
+        if math.isnan(train_m['crossentropy_loss']):
+            if trial_num >= 0:
+                print("[!] NaN detected in training loss. Pruning trial.")
+                raise optuna.exceptions.TrialPruned()
+            else:
+                print("[!] NaN detected in training loss. Stopping training.")
+                return {"error": "Loss NaN Error"}
         
         # Evaluation Epoch Handling
         start_time = time.time()
@@ -245,11 +262,11 @@ def train(
         if bad_epochs > 0:
             print(f"EARLY STOP COUNTER ({bad_epochs}/{early_stop_patience})")
         
-        # Advance the warmup schedule -- during warmup this scales lr up
-        # linearly each epoch; after warmup it becomes a no-op (multiplier = 1.0)
         last_val_state = val_m
         
         if batch_size >= 256:
+            # Advance the warmup schedule -- during warmup this scales lr up
+            # linearly each epoch; after warmup it becomes a no-op (multiplier = 1.0)
             scheduler.step()
 
         epoch_end_time = time.time()
@@ -257,8 +274,13 @@ def train(
         print(f"[{epoch_duration}][Best Epoch: {best_epoch} (val_loss: {best_val_metrics['crossentropy_loss']:.4f}) (val_f1: {best_val_metrics['f1_score']:.4f})] Epoch {cur_epoch+1} Finished")
         print("-------------------------------------------")
 
-    model.load_state_dict(best_model_state_dict)
-    ToneAIMetrics.print(best_val_metrics, f"Restored to Best Epoch: Epoch {best_epoch}:\nBEST VALIDATION STATE:")
+    # Restore best state guard
+    if best_model_state_dict is not None:
+        model.load_state_dict(best_model_state_dict)
+        ToneAIMetrics.print(best_val_metrics, f"Restored to Best Epoch: Epoch {best_epoch}:\nBEST VALIDATION STATE:")
+    else:
+        print("[!] WARNING: No best model state was saved (all epochs failed/NaN). Returning current model state.")
+        best_val_metrics = val_m
     
     start_time = time.time()
     _eval_part_epoch(model, loss_fn, device, dataloader_test, metric_loader, split_name='TEST')
