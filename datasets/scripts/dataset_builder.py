@@ -106,11 +106,14 @@ def dataset_loader(dataset_name: str, emotion_mapper: dict, intensity_mapper: di
             else:
                 ecache = None
             if intensity_mapper is not None:
-                icache = intensity_mapper.get(parsed_file_data["found_intensity"])
-                if icache is None:
-                    continue
-                elif icache not in INTENSITY_LABELS:
-                    raise FileNotFoundError(f"ERROR CAPTURING FILE AT INTENSITY: {parsed_file_data['found_intensity']}")
+                if parsed_file_data["found_intensity"] is None:
+                    icache = None
+                else:
+                    icache = intensity_mapper.get(parsed_file_data["found_intensity"])
+                    if icache is None:
+                        continue
+                    elif icache not in INTENSITY_LABELS:
+                        raise FileNotFoundError(f"ERROR CAPTURING FILE AT INTENSITY: {parsed_file_data['found_intensity']}")
             else:
                 icache = None
             

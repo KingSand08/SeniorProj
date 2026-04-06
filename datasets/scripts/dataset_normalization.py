@@ -19,7 +19,7 @@ def dataset_normalization(
     emotion_cols: list[str] | None = None,
     random_state: int = 42,
     verbose: bool = True,
-):    
+) -> dict:    
     """Tone AI Emotion Normalization
     
     Normalize `datasets/categories/data.xlsx` into `datasets/categories/data_normalized.xlsx`. The following are
@@ -29,7 +29,7 @@ def dataset_normalization(
              - Finds the global least-occurring emotion (across all rows)
              - Samples each emotion to that count
              - Ignores partition while sampling
-             - Adds final `Partition` column to output
+             - Adds final emotion `Partition` column to output
 
         2 -> Partition + Emotion normalization (based on lowest occurring emotion of the total dataset, across the
              noise/voice partitions of the dataset)
@@ -50,7 +50,12 @@ def dataset_normalization(
              - Ensures equal `voice`/`noise` representation and equal emotion representation per partition
              - Ensures every emotion has the same final total count: `shared_min * 2`
              - Adds final `Partition` column to output
-    
+        
+        4 -> N1 Inetnsity Normalization
+             - Finds the global least-occurring intensity (across all rows)
+            - Samples each intensity to that count
+             - Ignores partition while sampling
+             - Adds final emotion `Partition` column to output    
     Args:
         - normalize_mode (int): is the mode which the normalization runs on (mode 1: emotion norm only, 
             mode 2: partition add, mode 3: partition combiened).
@@ -229,7 +234,7 @@ def dataset_normalization(
     # ---------------------------
     # Mode 3: Strict shared minimum across all (partition, emotion) combos
     # ---------------------------
-    else:
+    elif normalize_mode == 3:
         output_path = categories_dir / "data_n_3.xlsx"
         combo_counts = (
             df.groupby(["_partition", "_emotion"])
@@ -273,6 +278,33 @@ def dataset_normalization(
             "(all partition/emotion combos sampled to shared minimum; "
             "final per-emotion total = shared_min * 2)"
         )
+    # ---------------------------
+    # Mode 4: Intensity-only (global least intensity)
+    # ---------------------------
+    elif normalize_mode == 4:
+        intensity_cols = [c for c in ['INeutral', 'I1', 'I2', 'I3'] if c in df.columns]
+        if not intensity_cols:
+            raise ValueError("No intensity columns found in dataset.")
+
+        # remove no rows with no instensity        
+        df["_intensity"] = df[intensity_cols].idxmax(axis=1)
+        has_intensity = df[intensity_cols].sum(axis=1) > 0
+        df = df[has_intensity].copy()
+
+        df["_intensity"] = df[intensity_cols].idxmax(axis=1)
+        intensity_counts = df["_intensity"].value_counts().sort_values()
+        target_count = int(intensity_counts.iloc[0])
+        least_intensity = str(intensity_counts.index[0])
+
+        normalized_df = (
+            df.groupby("_intensity", group_keys=False)
+            .sample(n=target_count, random_state=random_state)
+            .sample(frac=1, random_state=random_state)
+            .reset_index(drop=True)
+        )
+        normalized_df = normalized_df.drop(columns=["_intensity"])
+        mode_description = "Intensity-only normalization (global least intensity; partition ignored during sampling)"
+
 
     # Build output and append final Partition column at the end
     if "Partition" in normalized_df.columns:

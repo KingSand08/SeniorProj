@@ -44,6 +44,7 @@ echo "⌛️ Normalizing the Datsets for training 🟥🟦🟨🟩..."
 python3 "$DIR/cli_interpreter.py" normalize_s
 python3 "$DIR/cli_interpreter.py" normalize_m
 python3 "$DIR/cli_interpreter.py" normalize_h
+python3 "$DIR/cli_interpreter.py" normalize_i
 echo "✅ Finished Normalizing the Datsets for training 🟥🟦🟨🟩..."
 
 echo "🏁 Finished Loading Data 🏁"
