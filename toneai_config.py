@@ -22,7 +22,8 @@ TENSORFLOW_FRAMEWORK_PATH = ROOT_DIR / "preprocessing" / "tensorflow"
 AUDIO_FILE_PATH = DATA_PATH / "files"
 DATASET_PATH = DATA_PATH / "categories"
 FULL_DATA_PATH = DATA_PATH / "categories" / "data.xlsx"
-CACHE_DIR = LAB_PATH / "cache"/ "waveform_cache" / "emotion"
+EMOTION_CACHE_DIR = LAB_PATH / "cache"/ "waveform_cache" / "emotion"
+INTENSITY_CACHE_DIR = LAB_PATH / "cache"/ "waveform_cache" / "intensity"
 
 SAMPLE_RATE = 16000
 LONGEST_VIDEO = 4 # In seconds

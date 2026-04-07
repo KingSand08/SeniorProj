@@ -1,5 +1,6 @@
 import os
 import threading
+from typing import Literal
 import torch as pt
 import torchaudio as ta
 from torch.utils.data import Dataset
@@ -93,12 +94,12 @@ class ToneAudioDataset(Dataset, ABC):
         - semaphore (threading.Semaphore): Limits concurrent disk I/O operations.
 
     """
-    def __init__(self, dataset_file: PosixPath, audio_dirs_path: PosixPath, transformation: ta.transforms.MelSpectrogram, target_sample_rate: int, num_samples: int, device: pt.device = 'cpu', dataset_type: str = 'emotion', use_cache: bool = False, save_to_disk: bool = False, cache_dir: PosixPath = None):
+    def __init__(self, dataset_file: PosixPath, audio_dirs_path: PosixPath, transformation: ta.transforms.MelSpectrogram, target_sample_rate: int, num_samples: int, dataset_type: Literal['emotion', 'intensity'], device: pt.device = 'cpu', use_cache: bool = False, save_to_disk: bool = False, cache_dir: PosixPath = None):
         self.audio_df = pd.read_excel(dataset_file, skiprows=[0])
         if dataset_type == 'emotion':
             self.audio_labels = self.audio_df.iloc[:, 3:12]  # Emotion classes (9): Neutral, Joy, Trust, Fear, Surprise, Sadness, Disgust, Anger, Anticipation
         elif dataset_type == 'intensity':
-            self.audio_labels = self.audio_df.iloc[:, 12:]   # Intensity classes (3): I1, I2, I3
+            self.audio_labels = self.audio_df.iloc[:, 12:15]   # Intensity classes (3): I1, I2, I3
         else:
             raise ValueError(f"Invalid dataset_type: {dataset_type}, should either be 'emotion' or 'intensity'.")
         self.audio_dir = audio_dirs_path
@@ -343,8 +344,8 @@ class ToneAudioWaveDataset(ToneAudioDataset):
         - cache_dir (str, optional): Directory for disk caching. Defaults to None.
 
     """
-    def __init__(self, dataset_file: str, audio_dirs_path: str, transformation: ta.transforms.MelSpectrogram, target_sample_rate: int, num_samples: int, device: pt.device = 'cpu', dataset_type: str = 'emotion', use_cache: bool = False, save_to_disk: bool = False, cache_dir: str = None):
-        super().__init__(dataset_file, audio_dirs_path, transformation, target_sample_rate, num_samples, device, dataset_type, use_cache, save_to_disk, cache_dir)
+    def __init__(self, dataset_file: str, audio_dirs_path: str, transformation: ta.transforms.MelSpectrogram, target_sample_rate: int, num_samples: int, dataset_type: Literal['emotion', 'intensity'], device: pt.device = 'cpu', use_cache: bool = False, save_to_disk: bool = False, cache_dir: str = None):
+        super().__init__(dataset_file, audio_dirs_path, transformation, target_sample_rate, num_samples, dataset_type, device, use_cache, save_to_disk, cache_dir)
 
     def _compute_(self, auido_file_path: str) -> pt.Tensor:
         """Loads an audio file and returns transformed features.
