@@ -1,4 +1,5 @@
 from pathlib import Path
+from typing import Literal
 from toneai.ml.testing import ToneAIOptunaTest
 import toneai.ml.models as tmodels
 from toneai.ml.loader import load_data, ToneAIDataManger
@@ -9,9 +10,9 @@ ROOT_DIR = Path(__file__).resolve().parent.parent.parent
 def test_gen(dir_name: str, db_name: str, model, n_batch_size:int, pdata: ToneAIDataManger):
     return ToneAIOptunaTest(ROOT_DIR / "labs" / dir_name / "stats" / db_name, f"n1_b{n_batch_size}", pdata, model)
 
-def preprocess(n_batch_size: int, db_path: Path, db_name: str, treaded_status: bool):
+def preprocess(type: Literal['emotion', 'emo', 'e', 'intensity', 'inten' , 'i', 'both', 'b'], n_batch_size: int, db_path: Path, db_name: str, treaded_status: bool):
     # Load Dataset at set batch size
-    pdata = load_data(db_path, enable_threads = treaded_status, batch_size = n_batch_size)
+    pdata = load_data(type, db_path, enable_threads = treaded_status, batch_size = n_batch_size)
     
     # Create ToneAI Optuna Test Classes Per Model
     cnn_emotest = test_gen("CNN", db_name, tmodels.CNNNetwork, n_batch_size, pdata)
