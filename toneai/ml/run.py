@@ -51,27 +51,29 @@ def test_run(model_test: ToneAIOptunaTest, en: int, pn: int, tn: int):
     
 def emotion_label_test(avoid_list: list[str], epoch_n: int, patience_n: int, trial_n: int, dir_name: str, model: tmodels, n_batch_size: int, treaded_status: bool):
     combo_list = []
-    for k in range(MIN_EMOTIONS, len(EMOTION_LABELS) + 1):
+    for k in range(8, len(EMOTION_LABELS) + 1):
         combo_list.extend(list(combinations(EMOTION_LABELS, k)))
 
     for emo_set in tqdm(combo_list, desc=f"Emotion Sets Trained (k>={MIN_EMOTIONS})"):
         included = list(emo_set)
-        set_name = "-".join(CODES[e] for e in included)
+        excluded = [e for e in EMOTION_LABELS if e not in included]
 
         print(f"{'EMOTIONS USED:':<18}", end="")
         for emotion in included:
             print(f"{emotion:<10}", end="")
         print()
 
+        set_name = "-".join(CODES[e] for e in included)
+
         if set_name in avoid_list:
             print("already completed!")
             continue
 
         DATASET_PATH = ROOT_DIR / "datasets" / "categories" / "emotion_combinations" / "norm" / f"data_n_1_{set_name}.xlsx"
-        OPTUNA_DB_NAME = f"optuna_emotion_n1_{set_name}"
+        OPTUNA_DB_NAME = f"optuna_emotion_simple"
 
         pdata = load_data('e', DATASET_PATH, enable_threads=treaded_status, batch_size=n_batch_size)
-        emotest = test_gen(dir_name, OPTUNA_DB_NAME, model, n_batch_size, pdata, "emotion_label_test")
+        emotest = test_gen(dir_name, OPTUNA_DB_NAME, model, n_batch_size, pdata, f"_{set_name}")
         test_run(emotest, epoch_n, patience_n, trial_n)
 
         width = shutil.get_terminal_size(fallback=(140, 1)).columns

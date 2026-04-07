@@ -1,1393 +1,348 @@
-Emotion Sets Trained (k>=4):   0%|          | 0/382 [00:00<?, ?it/s]EMOTIONS USED:    Neutral   Joy       Trust     Fear      
+EMOTIONS USED:    Neutral   Joy       Trust     Fear      Surprise  Sadness   Disgust   Anger     
 Device: cuda
-[Uncached][Emotion Model] Loading Data... :   0%|          | 0/15539 [00:00<?, ?it/s]
-[0:00:04][15539/15539][Emotion Model] Finished, cache preprocessing. Now ready to test the cache...
-[Cached][Emotion Model][TRAINING SET] Loading Data... :   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:00][Cached][12431|80.00%][Emotion Model][TRAINING SET] Finished loading! Dataset ready for validation set...
-[Cached][Emotion Model][VALIDATION SET] Loading Data... :   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00][Cached][1554|10.00%][Emotion Model][VALIDATION SET] Finished loading! Dataset ready for test set...
-[Cached][Emotion Model][TEST SET] Loading Data... :   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00][Cached][1554|10.00%][Emotion Model][TEST SET] Finished loading all sets! Dataset ready for model training!
-[I 2026-04-06 23:53:25,487] Using an existing study with name 'n1_b128_emotion_label_test' instead of creating a new one.
+[Uncached][Emotion Model] Loading Data... :   0%|          | 0/26839 [00:00<?, ?it/s]
+[0:00:08][26839/26839][Emotion Model] Finished, cache preprocessing. Now ready to test the cache...
+[Cached][Emotion Model][TRAINING SET] Loading Data... :   0%|          | 0/168 [00:00<?, ?it/s]
+[0:00:00][Cached][21471|80.00%][Emotion Model][TRAINING SET] Finished loading! Dataset ready for validation set...
+[Cached][Emotion Model][VALIDATION SET] Loading Data... :   0%|          | 0/21 [00:00<?, ?it/s]
+[0:00:00][Cached][2684|10.00%][Emotion Model][VALIDATION SET] Finished loading! Dataset ready for test set...
+[Cached][Emotion Model][TEST SET] Loading Data... :   0%|          | 0/21 [00:00<?, ?it/s]
+[0:00:00][Cached][2684|10.00%][Emotion Model][TEST SET] Finished loading all sets! Dataset ready for model training!
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  Model:        CNNNetwork
+  Study:        n1_b128__neu-joy-tru-fea-sur-sad-dis-ang
+  Epochs:       250  |  Patience: 80  |  Trials: 12  |  Batch Size: 128
+VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV
 ===================================================================================================
- >> Trial 18:
+ >> Trial 0:
 ===================================================================================================
-run_started: 2026-04-06T23:53:25
+run_started: 2026-04-07T09:21:21
 metrics: loss, acc, precision, f1_macro, recall_macro, val_loss (early stop monitor)
 early_stopping: patience=80, min_delta=0.0
 run_config:
-  trail.number: 18
-  lr: 0.011646231850427968
-  weight_decay: 4.332350301605074e-05
-  dropout_p: 0.15384710572513113
+  trail.number: 0
+  lr: 0.0007182741011628163
+  weight_decay: 0.0005669849511478851
+  dropout_p: 0.36599697090570255
   hidden_dim: 64
-  label_smoothing: 0.020317732021302472
-  optimizer: AdamW
+  label_smoothing: 0.005808361216819946
+  optimizer: Adam
 --------------------------------------------------
-Training for model (dataset properties of: # of files: 13985, Train Partition: 89%, Val Partition: 11% ,Test Partition: 11%)
+Training for model (dataset properties of: # of files: 24155, Train Partition: 89%, Val Partition: 11% ,Test Partition: 11%)
 Epoch Progress:   0%|          | 0/250 [00:00<?, ?it/s]
-[Trial 18] Epoch 1:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 32.27 | Precision: 0.3227 | Recall Score: 0.1844 | F1-Score: 0.1721 | Loss: 1.629961
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 37.13 | Precision: 0.3713 | Recall Score: 0.3712 | F1-Score: 0.3096 | Loss: 1.367007
-[0:00:01.494924][Best Epoch: 1 (val_loss: 1.3670) (val_f1: 0.3096)] Epoch 1 Finished
+[Trial 0] Epoch 1:
+Training Batches:   0%|          | 0/168 [00:00<?, ?it/s]
+[0:00:02] TRAIN      SET  | Acc: 15.20 | Precision: 0.1520 | Recall Score: 0.1351 | F1-Score: 0.1312 | Loss: 2.076094
+VALIDATION Batches:   0%|          | 0/21 [00:00<?, ?it/s]
+[0:00:00] VALIDATION SET  | Acc: 19.37 | Precision: 0.1937 | Recall Score: 0.1936 | F1-Score: 0.1482 | Loss: 2.040647
+[0:00:02.260301][Best Epoch: 1 (val_loss: 2.0406) (val_f1: 0.1482)] Epoch 1 Finished
 -------------------------------------------
-[Trial 18] Epoch 2:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 38.89 | Precision: 0.3889 | Recall Score: 0.3889 | F1-Score: 0.3466 | Loss: 1.367335
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 37.39 | Precision: 0.3739 | Recall Score: 0.3737 | F1-Score: 0.3274 | Loss: 1.298166
-[0:00:01.068419][Best Epoch: 2 (val_loss: 1.2982) (val_f1: 0.3274)] Epoch 2 Finished
+[Trial 0] Epoch 2:
+Training Batches:   0%|          | 0/168 [00:00<?, ?it/s]
+[0:00:01] TRAIN      SET  | Acc: 21.73 | Precision: 0.2173 | Recall Score: 0.2173 | F1-Score: 0.1977 | Loss: 1.897482
+VALIDATION Batches:   0%|          | 0/21 [00:00<?, ?it/s]
+[0:00:00] VALIDATION SET  | Acc: 26.86 | Precision: 0.2686 | Recall Score: 0.2685 | F1-Score: 0.2062 | Loss: 1.921255
+[0:00:01.839883][Best Epoch: 2 (val_loss: 1.9213) (val_f1: 0.2062)] Epoch 2 Finished
 -------------------------------------------
-[Trial 18] Epoch 3:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 45.16 | Precision: 0.4516 | Recall Score: 0.4516 | F1-Score: 0.3957 | Loss: 1.260769
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 34.17 | Precision: 0.3417 | Recall Score: 0.3415 | F1-Score: 0.2585 | Loss: 1.976556
+[Trial 0] Epoch 3:
+Training Batches:   0%|          | 0/168 [00:00<?, ?it/s]
+[0:00:01] TRAIN      SET  | Acc: 26.66 | Precision: 0.2666 | Recall Score: 0.2666 | F1-Score: 0.2333 | Loss: 1.859532
+VALIDATION Batches:   0%|          | 0/21 [00:00<?, ?it/s]
+[0:00:00] VALIDATION SET  | Acc: 29.14 | Precision: 0.2914 | Recall Score: 0.2913 | F1-Score: 0.2558 | Loss: 1.917335
+[0:00:01.868590][Best Epoch: 3 (val_loss: 1.9173) (val_f1: 0.2558)] Epoch 3 Finished
+-------------------------------------------
+[Trial 0] Epoch 4:
+Training Batches:   0%|          | 0/168 [00:00<?, ?it/s]
+[0:00:01] TRAIN      SET  | Acc: 29.64 | Precision: 0.2964 | Recall Score: 0.2964 | F1-Score: 0.2673 | Loss: 1.756115
+VALIDATION Batches:   0%|          | 0/21 [00:00<?, ?it/s]
+[0:00:00] VALIDATION SET  | Acc: 20.19 | Precision: 0.2019 | Recall Score: 0.2018 | F1-Score: 0.1370 | Loss: 2.147542
 EARLY STOP COUNTER (1/80)
-[0:00:01.063038][Best Epoch: 2 (val_loss: 1.2982) (val_f1: 0.3274)] Epoch 3 Finished
+[0:00:01.867098][Best Epoch: 3 (val_loss: 1.9173) (val_f1: 0.2558)] Epoch 4 Finished
 -------------------------------------------
-[Trial 18] Epoch 4:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 48.40 | Precision: 0.4840 | Recall Score: 0.4841 | F1-Score: 0.4183 | Loss: 0.991478
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 32.50 | Precision: 0.3250 | Recall Score: 0.3248 | F1-Score: 0.2301 | Loss: 2.601090
+[Trial 0] Epoch 5:
+Training Batches:   0%|          | 0/168 [00:00<?, ?it/s]
+[0:00:01] TRAIN      SET  | Acc: 31.79 | Precision: 0.3179 | Recall Score: 0.3179 | F1-Score: 0.2859 | Loss: 1.700080
+VALIDATION Batches:   0%|          | 0/21 [00:00<?, ?it/s]
+[0:00:00] VALIDATION SET  | Acc: 18.89 | Precision: 0.1889 | Recall Score: 0.1888 | F1-Score: 0.1294 | Loss: 2.306330
 EARLY STOP COUNTER (2/80)
-[0:00:01.068955][Best Epoch: 2 (val_loss: 1.2982) (val_f1: 0.3274)] Epoch 4 Finished
+[0:00:01.859054][Best Epoch: 3 (val_loss: 1.9173) (val_f1: 0.2558)] Epoch 5 Finished
 -------------------------------------------
-[Trial 18] Epoch 5:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 49.94 | Precision: 0.4994 | Recall Score: 0.4994 | F1-Score: 0.4393 | Loss: 1.473187
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 30.63 | Precision: 0.3063 | Recall Score: 0.3061 | F1-Score: 0.1885 | Loss: 3.163878
-EARLY STOP COUNTER (3/80)
-[0:00:01.069169][Best Epoch: 2 (val_loss: 1.2982) (val_f1: 0.3274)] Epoch 5 Finished
+[Trial 0] Epoch 6:
+Training Batches:   0%|          | 0/168 [00:00<?, ?it/s]
+[0:00:01] TRAIN      SET  | Acc: 32.80 | Precision: 0.3280 | Recall Score: 0.3280 | F1-Score: 0.2978 | Loss: 1.695788
+VALIDATION Batches:   0%|          | 0/21 [00:00<?, ?it/s]
+[0:00:00] VALIDATION SET  | Acc: 17.44 | Precision: 0.1744 | Recall Score: 0.1742 | F1-Score: 0.0921 | Loss: 2.269212
+EARLY STOP COUNTER (2/80)
+[0:00:01.855147][Best Epoch: 3 (val_loss: 1.9173) (val_f1: 0.2558)] Epoch 6 Finished
 -------------------------------------------
-[Trial 18] Epoch 6:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 51.13 | Precision: 0.5113 | Recall Score: 0.5113 | F1-Score: 0.4463 | Loss: 1.122951
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 31.98 | Precision: 0.3198 | Recall Score: 0.3196 | F1-Score: 0.2094 | Loss: 1.761996
-EARLY STOP COUNTER (3/80)
-[0:00:01.064085][Best Epoch: 2 (val_loss: 1.2982) (val_f1: 0.3274)] Epoch 6 Finished
+[Trial 0] Epoch 7:
+Training Batches:   0%|          | 0/168 [00:00<?, ?it/s]
+[0:00:01] TRAIN      SET  | Acc: 34.30 | Precision: 0.3430 | Recall Score: 0.3430 | F1-Score: 0.3105 | Loss: 1.714460
+VALIDATION Batches:   0%|          | 0/21 [00:00<?, ?it/s]
+[0:00:00] VALIDATION SET  | Acc: 34.46 | Precision: 0.3446 | Recall Score: 0.3445 | F1-Score: 0.3061 | Loss: 1.777073
+[0:00:01.848658][Best Epoch: 7 (val_loss: 1.7771) (val_f1: 0.3061)] Epoch 7 Finished
 -------------------------------------------
-[Trial 18] Epoch 7:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 53.09 | Precision: 0.5309 | Recall Score: 0.5310 | F1-Score: 0.4611 | Loss: 0.939004
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 30.82 | Precision: 0.3082 | Recall Score: 0.3080 | F1-Score: 0.2091 | Loss: 2.261751
-EARLY STOP COUNTER (4/80)
-[0:00:01.076608][Best Epoch: 2 (val_loss: 1.2982) (val_f1: 0.3274)] Epoch 7 Finished
--------------------------------------------
-[Trial 18] Epoch 8:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 54.11 | Precision: 0.5411 | Recall Score: 0.5411 | F1-Score: 0.4713 | Loss: 1.234203
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 32.11 | Precision: 0.3211 | Recall Score: 0.3209 | F1-Score: 0.2029 | Loss: 1.804839
-EARLY STOP COUNTER (4/80)
-[0:00:01.062664][Best Epoch: 2 (val_loss: 1.2982) (val_f1: 0.3274)] Epoch 8 Finished
--------------------------------------------
-[Trial 18] Epoch 9:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 53.85 | Precision: 0.5385 | Recall Score: 0.5385 | F1-Score: 0.4717 | Loss: 1.522776
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 55.66 | Precision: 0.5566 | Recall Score: 0.5568 | F1-Score: 0.4772 | Loss: 0.898082
-[0:00:01.073756][Best Epoch: 9 (val_loss: 0.8981) (val_f1: 0.4772)] Epoch 9 Finished
--------------------------------------------
-[Trial 18] Epoch 10:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:00] TRAIN      SET  | Acc: 55.07 | Precision: 0.5507 | Recall Score: 0.5507 | F1-Score: 0.4865 | Loss: 0.879991
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 47.88 | Precision: 0.4788 | Recall Score: 0.4790 | F1-Score: 0.4150 | Loss: 0.915449
+[Trial 0] Epoch 8:
+Training Batches:   0%|          | 0/168 [00:00<?, ?it/s]
+[0:00:01] TRAIN      SET  | Acc: 36.15 | Precision: 0.3615 | Recall Score: 0.3615 | F1-Score: 0.3296 | Loss: 1.750878
+VALIDATION Batches:   0%|          | 0/21 [00:00<?, ?it/s]
+[0:00:00] VALIDATION SET  | Acc: 20.31 | Precision: 0.2031 | Recall Score: 0.2029 | F1-Score: 0.1499 | Loss: 2.206639
 EARLY STOP COUNTER (1/80)
-[0:00:01.058997][Best Epoch: 9 (val_loss: 0.8981) (val_f1: 0.4772)] Epoch 10 Finished
+[0:00:01.824306][Best Epoch: 7 (val_loss: 1.7771) (val_f1: 0.3061)] Epoch 8 Finished
 -------------------------------------------
-[Trial 18] Epoch 11:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 55.13 | Precision: 0.5513 | Recall Score: 0.5513 | F1-Score: 0.4827 | Loss: 1.055083
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 53.54 | Precision: 0.5354 | Recall Score: 0.5356 | F1-Score: 0.4635 | Loss: 0.777148
-[0:00:01.066248][Best Epoch: 11 (val_loss: 0.7771) (val_f1: 0.4635)] Epoch 11 Finished
+[Trial 0] Epoch 9:
+Training Batches:   0%|          | 0/168 [00:00<?, ?it/s]
+[0:00:01] TRAIN      SET  | Acc: 37.08 | Precision: 0.3708 | Recall Score: 0.3708 | F1-Score: 0.3409 | Loss: 1.757378
+VALIDATION Batches:   0%|          | 0/21 [00:00<?, ?it/s]
+[0:00:00] VALIDATION SET  | Acc: 37.78 | Precision: 0.3778 | Recall Score: 0.3777 | F1-Score: 0.3451 | Loss: 1.720915
+[0:00:01.839875][Best Epoch: 9 (val_loss: 1.7209) (val_f1: 0.3451)] Epoch 9 Finished
 -------------------------------------------
-[Trial 18] Epoch 12:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 55.99 | Precision: 0.5599 | Recall Score: 0.5599 | F1-Score: 0.4918 | Loss: 1.056950
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 32.56 | Precision: 0.3256 | Recall Score: 0.3254 | F1-Score: 0.2406 | Loss: 1.810323
+[Trial 0] Epoch 10:
+Training Batches:   0%|          | 0/168 [00:00<?, ?it/s]
+[0:00:01] TRAIN      SET  | Acc: 38.34 | Precision: 0.3834 | Recall Score: 0.3834 | F1-Score: 0.3546 | Loss: 1.636510
+VALIDATION Batches:   0%|          | 0/21 [00:00<?, ?it/s]
+[0:00:00] VALIDATION SET  | Acc: 32.30 | Precision: 0.3230 | Recall Score: 0.3229 | F1-Score: 0.2695 | Loss: 1.901511
 EARLY STOP COUNTER (1/80)
-[0:00:01.074146][Best Epoch: 11 (val_loss: 0.7771) (val_f1: 0.4635)] Epoch 12 Finished
+[0:00:01.831710][Best Epoch: 9 (val_loss: 1.7209) (val_f1: 0.3451)] Epoch 10 Finished
 -------------------------------------------
-[Trial 18] Epoch 13:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:00] TRAIN      SET  | Acc: 56.25 | Precision: 0.5625 | Recall Score: 0.5625 | F1-Score: 0.4982 | Loss: 0.769547
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 29.09 | Precision: 0.2909 | Recall Score: 0.2906 | F1-Score: 0.1765 | Loss: 3.125383
+[Trial 0] Epoch 11:
+Training Batches:   0%|          | 0/168 [00:00<?, ?it/s]
+[0:00:01] TRAIN      SET  | Acc: 39.30 | Precision: 0.3930 | Recall Score: 0.3930 | F1-Score: 0.3645 | Loss: 1.519943
+VALIDATION Batches:   0%|          | 0/21 [00:00<?, ?it/s]
+[0:00:00] VALIDATION SET  | Acc: 22.02 | Precision: 0.2202 | Recall Score: 0.2200 | F1-Score: 0.1671 | Loss: 2.245667
 EARLY STOP COUNTER (2/80)
-[0:00:01.061468][Best Epoch: 11 (val_loss: 0.7771) (val_f1: 0.4635)] Epoch 13 Finished
+[0:00:01.872283][Best Epoch: 9 (val_loss: 1.7209) (val_f1: 0.3451)] Epoch 11 Finished
 -------------------------------------------
-[Trial 18] Epoch 14:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:00] TRAIN      SET  | Acc: 57.00 | Precision: 0.5700 | Recall Score: 0.5700 | F1-Score: 0.5097 | Loss: 0.967754
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 29.47 | Precision: 0.2947 | Recall Score: 0.2945 | F1-Score: 0.1830 | Loss: 3.017692
+[Trial 0] Epoch 12:
+Training Batches:   0%|          | 0/168 [00:00<?, ?it/s]
+[0:00:01] TRAIN      SET  | Acc: 39.52 | Precision: 0.3952 | Recall Score: 0.3952 | F1-Score: 0.3693 | Loss: 1.707326
+VALIDATION Batches:   0%|          | 0/21 [00:00<?, ?it/s]
+[0:00:00] VALIDATION SET  | Acc: 36.14 | Precision: 0.3614 | Recall Score: 0.3612 | F1-Score: 0.3343 | Loss: 1.787998
 EARLY STOP COUNTER (2/80)
-[0:00:01.058567][Best Epoch: 11 (val_loss: 0.7771) (val_f1: 0.4635)] Epoch 14 Finished
+[0:00:01.835410][Best Epoch: 9 (val_loss: 1.7209) (val_f1: 0.3451)] Epoch 12 Finished
 -------------------------------------------
-[Trial 18] Epoch 15:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 57.14 | Precision: 0.5714 | Recall Score: 0.5714 | F1-Score: 0.5128 | Loss: 0.973337
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 51.22 | Precision: 0.5122 | Recall Score: 0.5124 | F1-Score: 0.4430 | Loss: 1.068446
-EARLY STOP COUNTER (2/80)
-[0:00:01.066533][Best Epoch: 11 (val_loss: 0.7771) (val_f1: 0.4635)] Epoch 15 Finished
--------------------------------------------
-[Trial 18] Epoch 16:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 56.64 | Precision: 0.5664 | Recall Score: 0.5664 | F1-Score: 0.5052 | Loss: 1.118799
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 30.12 | Precision: 0.3012 | Recall Score: 0.3009 | F1-Score: 0.1969 | Loss: 2.928326
+[Trial 0] Epoch 13:
+Training Batches:   0%|          | 0/168 [00:00<?, ?it/s]
+[0:00:01] TRAIN      SET  | Acc: 40.87 | Precision: 0.4087 | Recall Score: 0.4087 | F1-Score: 0.3832 | Loss: 1.512746
+VALIDATION Batches:   0%|          | 0/21 [00:00<?, ?it/s]
+[0:00:00] VALIDATION SET  | Acc: 14.31 | Precision: 0.1431 | Recall Score: 0.1429 | F1-Score: 0.0564 | Loss: 3.263288
 EARLY STOP COUNTER (3/80)
-[0:00:01.076654][Best Epoch: 11 (val_loss: 0.7771) (val_f1: 0.4635)] Epoch 16 Finished
+[0:00:01.824238][Best Epoch: 9 (val_loss: 1.7209) (val_f1: 0.3451)] Epoch 13 Finished
 -------------------------------------------
-[Trial 18] Epoch 17:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 57.68 | Precision: 0.5768 | Recall Score: 0.5768 | F1-Score: 0.5146 | Loss: 1.124729
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 30.05 | Precision: 0.3005 | Recall Score: 0.3002 | F1-Score: 0.1990 | Loss: 2.365875
+[Trial 0] Epoch 14:
+Training Batches:   0%|          | 0/168 [00:00<?, ?it/s]
+[0:00:01] TRAIN      SET  | Acc: 41.70 | Precision: 0.4170 | Recall Score: 0.4170 | F1-Score: 0.3916 | Loss: 1.588943
+VALIDATION Batches:   0%|          | 0/21 [00:00<?, ?it/s]
+[0:00:00] VALIDATION SET  | Acc: 15.50 | Precision: 0.1550 | Recall Score: 0.1548 | F1-Score: 0.0782 | Loss: 2.718017
 EARLY STOP COUNTER (3/80)
-[0:00:01.080518][Best Epoch: 11 (val_loss: 0.7771) (val_f1: 0.4635)] Epoch 17 Finished
+[0:00:01.831365][Best Epoch: 9 (val_loss: 1.7209) (val_f1: 0.3451)] Epoch 14 Finished
 -------------------------------------------
-[Trial 18] Epoch 18:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 59.13 | Precision: 0.5913 | Recall Score: 0.5914 | F1-Score: 0.5353 | Loss: 1.197901
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 30.50 | Precision: 0.3050 | Recall Score: 0.3047 | F1-Score: 0.2068 | Loss: 2.070276
+[Trial 0] Epoch 15:
+Training Batches:   0%|          | 0/168 [00:00<?, ?it/s]
+[0:00:01] TRAIN      SET  | Acc: 42.26 | Precision: 0.4226 | Recall Score: 0.4226 | F1-Score: 0.3997 | Loss: 1.416478
+VALIDATION Batches:   0%|          | 0/21 [00:00<?, ?it/s]
+[0:00:00] VALIDATION SET  | Acc: 22.95 | Precision: 0.2295 | Recall Score: 0.2293 | F1-Score: 0.1893 | Loss: 2.150620
 EARLY STOP COUNTER (3/80)
-[0:00:01.093280][Best Epoch: 11 (val_loss: 0.7771) (val_f1: 0.4635)] Epoch 18 Finished
+[0:00:01.827607][Best Epoch: 9 (val_loss: 1.7209) (val_f1: 0.3451)] Epoch 15 Finished
 -------------------------------------------
-[Trial 18] Epoch 19:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 58.52 | Precision: 0.5852 | Recall Score: 0.5853 | F1-Score: 0.5331 | Loss: 1.209177
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 32.05 | Precision: 0.3205 | Recall Score: 0.3202 | F1-Score: 0.2332 | Loss: 2.277328
+[Trial 0] Epoch 16:
+Training Batches:   0%|          | 0/168 [00:00<?, ?it/s]
+[0:00:01] TRAIN      SET  | Acc: 42.91 | Precision: 0.4291 | Recall Score: 0.4291 | F1-Score: 0.4050 | Loss: 1.610846
+VALIDATION Batches:   0%|          | 0/21 [00:00<?, ?it/s]
+[0:00:00] VALIDATION SET  | Acc: 30.55 | Precision: 0.3055 | Recall Score: 0.3055 | F1-Score: 0.2782 | Loss: 1.815321
+EARLY STOP COUNTER (3/80)
+[0:00:01.828993][Best Epoch: 9 (val_loss: 1.7209) (val_f1: 0.3451)] Epoch 16 Finished
+-------------------------------------------
+[Trial 0] Epoch 17:
+Training Batches:   0%|          | 0/168 [00:00<?, ?it/s]
+[0:00:01] TRAIN      SET  | Acc: 44.32 | Precision: 0.4432 | Recall Score: 0.4432 | F1-Score: 0.4238 | Loss: 1.527562
+VALIDATION Batches:   0%|          | 0/21 [00:00<?, ?it/s]
+[0:00:00] VALIDATION SET  | Acc: 30.96 | Precision: 0.3096 | Recall Score: 0.3094 | F1-Score: 0.2745 | Loss: 1.827928
 EARLY STOP COUNTER (4/80)
-[0:00:01.086881][Best Epoch: 11 (val_loss: 0.7771) (val_f1: 0.4635)] Epoch 19 Finished
+[0:00:01.826991][Best Epoch: 9 (val_loss: 1.7209) (val_f1: 0.3451)] Epoch 17 Finished
 -------------------------------------------
-[Trial 18] Epoch 20:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 59.16 | Precision: 0.5916 | Recall Score: 0.5916 | F1-Score: 0.5407 | Loss: 1.420524
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 34.11 | Precision: 0.3411 | Recall Score: 0.3408 | F1-Score: 0.2618 | Loss: 1.878596
-EARLY STOP COUNTER (4/80)
-[0:00:01.074628][Best Epoch: 11 (val_loss: 0.7771) (val_f1: 0.4635)] Epoch 20 Finished
--------------------------------------------
-[Trial 18] Epoch 21:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 58.06 | Precision: 0.5806 | Recall Score: 0.5806 | F1-Score: 0.5274 | Loss: 0.939508
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 31.08 | Precision: 0.3108 | Recall Score: 0.3106 | F1-Score: 0.2054 | Loss: 2.099133
+[Trial 0] Epoch 18:
+Training Batches:   0%|          | 0/168 [00:00<?, ?it/s]
+[0:00:01] TRAIN      SET  | Acc: 45.12 | Precision: 0.4512 | Recall Score: 0.4512 | F1-Score: 0.4303 | Loss: 1.585600
+VALIDATION Batches:   0%|          | 0/21 [00:00<?, ?it/s]
+[0:00:00] VALIDATION SET  | Acc: 18.85 | Precision: 0.1885 | Recall Score: 0.1884 | F1-Score: 0.1194 | Loss: 2.457069
 EARLY STOP COUNTER (5/80)
-[0:00:01.127794][Best Epoch: 11 (val_loss: 0.7771) (val_f1: 0.4635)] Epoch 21 Finished
+[0:00:01.829467][Best Epoch: 9 (val_loss: 1.7209) (val_f1: 0.3451)] Epoch 18 Finished
 -------------------------------------------
-[Trial 18] Epoch 22:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 58.62 | Precision: 0.5862 | Recall Score: 0.5862 | F1-Score: 0.5376 | Loss: 1.058219
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 31.02 | Precision: 0.3102 | Recall Score: 0.3099 | F1-Score: 0.2123 | Loss: 2.372321
+[Trial 0] Epoch 19:
+Training Batches:   0%|          | 0/168 [00:00<?, ?it/s]
+[0:00:01] TRAIN      SET  | Acc: 45.87 | Precision: 0.4587 | Recall Score: 0.4587 | F1-Score: 0.4398 | Loss: 1.506156
+VALIDATION Batches:   0%|          | 0/21 [00:00<?, ?it/s]
+[0:00:00] VALIDATION SET  | Acc: 16.73 | Precision: 0.1673 | Recall Score: 0.1672 | F1-Score: 0.0878 | Loss: 2.683638
 EARLY STOP COUNTER (6/80)
-[0:00:01.133185][Best Epoch: 11 (val_loss: 0.7771) (val_f1: 0.4635)] Epoch 22 Finished
+[0:00:01.832462][Best Epoch: 9 (val_loss: 1.7209) (val_f1: 0.3451)] Epoch 19 Finished
 -------------------------------------------
-[Trial 18] Epoch 23:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 60.39 | Precision: 0.6039 | Recall Score: 0.6039 | F1-Score: 0.5529 | Loss: 1.513995
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 38.35 | Precision: 0.3835 | Recall Score: 0.3833 | F1-Score: 0.3228 | Loss: 1.655387
+[Trial 0] Epoch 20:
+Training Batches:   0%|          | 0/168 [00:00<?, ?it/s]
+[0:00:01] TRAIN      SET  | Acc: 46.52 | Precision: 0.4652 | Recall Score: 0.4652 | F1-Score: 0.4472 | Loss: 1.401957
+VALIDATION Batches:   0%|          | 0/21 [00:00<?, ?it/s]
+[0:00:00] VALIDATION SET  | Acc: 15.28 | Precision: 0.1528 | Recall Score: 0.1526 | F1-Score: 0.0710 | Loss: 2.602355
 EARLY STOP COUNTER (6/80)
-[0:00:01.148584][Best Epoch: 11 (val_loss: 0.7771) (val_f1: 0.4635)] Epoch 23 Finished
+[0:00:01.830625][Best Epoch: 9 (val_loss: 1.7209) (val_f1: 0.3451)] Epoch 20 Finished
 -------------------------------------------
-[Trial 18] Epoch 24:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 60.28 | Precision: 0.6028 | Recall Score: 0.6028 | F1-Score: 0.5608 | Loss: 1.278053
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 57.40 | Precision: 0.5740 | Recall Score: 0.5742 | F1-Score: 0.5076 | Loss: 0.727095
-[0:00:01.132532][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 24 Finished
+[Trial 0] Epoch 21:
+Training Batches:   0%|          | 0/168 [00:00<?, ?it/s]
+[0:00:01] TRAIN      SET  | Acc: 47.93 | Precision: 0.4793 | Recall Score: 0.4793 | F1-Score: 0.4623 | Loss: 1.373518
+VALIDATION Batches:   0%|          | 0/21 [00:00<?, ?it/s]
+[0:00:00] VALIDATION SET  | Acc: 18.59 | Precision: 0.1859 | Recall Score: 0.1858 | F1-Score: 0.1290 | Loss: 2.317227
+EARLY STOP COUNTER (6/80)
+[0:00:01.836102][Best Epoch: 9 (val_loss: 1.7209) (val_f1: 0.3451)] Epoch 21 Finished
 -------------------------------------------
-[Trial 18] Epoch 25:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 59.44 | Precision: 0.5944 | Recall Score: 0.5944 | F1-Score: 0.5484 | Loss: 0.916503
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 28.25 | Precision: 0.2825 | Recall Score: 0.2822 | F1-Score: 0.1649 | Loss: 2.585624
+[Trial 0] Epoch 22:
+Training Batches:   0%|          | 0/168 [00:00<?, ?it/s]
+[0:00:01] TRAIN      SET  | Acc: 48.81 | Precision: 0.4881 | Recall Score: 0.4881 | F1-Score: 0.4717 | Loss: 1.393791
+VALIDATION Batches:   0%|          | 0/21 [00:00<?, ?it/s]
+[0:00:00] VALIDATION SET  | Acc: 37.85 | Precision: 0.3785 | Recall Score: 0.3783 | F1-Score: 0.3652 | Loss: 1.772797
+EARLY STOP COUNTER (6/80)
+[0:00:01.825299][Best Epoch: 9 (val_loss: 1.7209) (val_f1: 0.3451)] Epoch 22 Finished
+-------------------------------------------
+[Trial 0] Epoch 23:
+Training Batches:   0%|          | 0/168 [00:00<?, ?it/s]
+[0:00:01] TRAIN      SET  | Acc: 49.54 | Precision: 0.4954 | Recall Score: 0.4954 | F1-Score: 0.4800 | Loss: 1.459642
+VALIDATION Batches:   0%|          | 0/21 [00:00<?, ?it/s]
+[0:00:00] VALIDATION SET  | Acc: 43.14 | Precision: 0.4314 | Recall Score: 0.4314 | F1-Score: 0.4113 | Loss: 1.646888
+[0:00:01.830932][Best Epoch: 23 (val_loss: 1.6469) (val_f1: 0.4113)] Epoch 23 Finished
+-------------------------------------------
+[Trial 0] Epoch 24:
+Training Batches:   0%|          | 0/168 [00:00<?, ?it/s]
+[0:00:01] TRAIN      SET  | Acc: 51.14 | Precision: 0.5114 | Recall Score: 0.5114 | F1-Score: 0.4967 | Loss: 1.303608
+VALIDATION Batches:   0%|          | 0/21 [00:00<?, ?it/s]
+[0:00:00] VALIDATION SET  | Acc: 24.93 | Precision: 0.2493 | Recall Score: 0.2491 | F1-Score: 0.2008 | Loss: 2.332101
 EARLY STOP COUNTER (1/80)
-[0:00:01.112918][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 25 Finished
+[0:00:01.826832][Best Epoch: 23 (val_loss: 1.6469) (val_f1: 0.4113)] Epoch 24 Finished
 -------------------------------------------
-[Trial 18] Epoch 26:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 60.12 | Precision: 0.6012 | Recall Score: 0.6013 | F1-Score: 0.5674 | Loss: 1.195370
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 26.96 | Precision: 0.2696 | Recall Score: 0.2693 | F1-Score: 0.1387 | Loss: 3.597377
+[Trial 0] Epoch 25:
+Training Batches:   0%|          | 0/168 [00:00<?, ?it/s]
+[0:00:01] TRAIN      SET  | Acc: 51.67 | Precision: 0.5167 | Recall Score: 0.5166 | F1-Score: 0.5027 | Loss: 1.414617
+VALIDATION Batches:   0%|          | 0/21 [00:00<?, ?it/s]
+[0:00:00] VALIDATION SET  | Acc: 17.36 | Precision: 0.1736 | Recall Score: 0.1735 | F1-Score: 0.1044 | Loss: 2.654671
 EARLY STOP COUNTER (2/80)
-[0:00:01.090675][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 26 Finished
+[0:00:01.827261][Best Epoch: 23 (val_loss: 1.6469) (val_f1: 0.4113)] Epoch 25 Finished
 -------------------------------------------
-[Trial 18] Epoch 27:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 60.75 | Precision: 0.6075 | Recall Score: 0.6075 | F1-Score: 0.5701 | Loss: 1.291483
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 28.12 | Precision: 0.2812 | Recall Score: 0.2809 | F1-Score: 0.1597 | Loss: 2.856337
+[Trial 0] Epoch 26:
+Training Batches:   0%|          | 0/168 [00:00<?, ?it/s]
+[0:00:01] TRAIN      SET  | Acc: 52.88 | Precision: 0.5288 | Recall Score: 0.5288 | F1-Score: 0.5175 | Loss: 1.421123
+VALIDATION Batches:   0%|          | 0/21 [00:00<?, ?it/s]
+[0:00:00] VALIDATION SET  | Acc: 43.96 | Precision: 0.4396 | Recall Score: 0.4395 | F1-Score: 0.4234 | Loss: 1.696234
 EARLY STOP COUNTER (2/80)
-[0:00:01.094311][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 27 Finished
+[0:00:01.845501][Best Epoch: 23 (val_loss: 1.6469) (val_f1: 0.4113)] Epoch 26 Finished
 -------------------------------------------
-[Trial 18] Epoch 28:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 61.18 | Precision: 0.6118 | Recall Score: 0.6118 | F1-Score: 0.5744 | Loss: 0.764018
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 34.88 | Precision: 0.3488 | Recall Score: 0.3486 | F1-Score: 0.2697 | Loss: 1.605098
-EARLY STOP COUNTER (2/80)
-[0:00:01.081163][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 28 Finished
--------------------------------------------
-[Trial 18] Epoch 29:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 62.01 | Precision: 0.6201 | Recall Score: 0.6201 | F1-Score: 0.5845 | Loss: 1.253633
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 26.19 | Precision: 0.2619 | Recall Score: 0.2616 | F1-Score: 0.1239 | Loss: 3.387562
+[Trial 0] Epoch 27:
+Training Batches:   0%|          | 0/168 [00:00<?, ?it/s]
+[0:00:01] TRAIN      SET  | Acc: 54.04 | Precision: 0.5404 | Recall Score: 0.5404 | F1-Score: 0.5288 | Loss: 1.095142
+VALIDATION Batches:   0%|          | 0/21 [00:00<?, ?it/s]
+[0:00:00] VALIDATION SET  | Acc: 16.43 | Precision: 0.1643 | Recall Score: 0.1641 | F1-Score: 0.0938 | Loss: 2.621438
 EARLY STOP COUNTER (3/80)
-[0:00:01.081235][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 29 Finished
+[0:00:01.864803][Best Epoch: 23 (val_loss: 1.6469) (val_f1: 0.4113)] Epoch 27 Finished
 -------------------------------------------
-[Trial 18] Epoch 30:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 60.87 | Precision: 0.6087 | Recall Score: 0.6087 | F1-Score: 0.5751 | Loss: 0.806971
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 36.42 | Precision: 0.3642 | Recall Score: 0.3640 | F1-Score: 0.3022 | Loss: 1.721070
+[Trial 0] Epoch 28:
+Training Batches:   0%|          | 0/168 [00:00<?, ?it/s]
+[0:00:01] TRAIN      SET  | Acc: 55.31 | Precision: 0.5531 | Recall Score: 0.5531 | F1-Score: 0.5432 | Loss: 1.207461
+VALIDATION Batches:   0%|          | 0/21 [00:00<?, ?it/s]
+[0:00:00] VALIDATION SET  | Acc: 25.00 | Precision: 0.2500 | Recall Score: 0.2499 | F1-Score: 0.2197 | Loss: 2.275718
 EARLY STOP COUNTER (3/80)
-[0:00:01.087935][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 30 Finished
+[0:00:01.831696][Best Epoch: 23 (val_loss: 1.6469) (val_f1: 0.4113)] Epoch 28 Finished
 -------------------------------------------
-[Trial 18] Epoch 31:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 62.59 | Precision: 0.6259 | Recall Score: 0.6260 | F1-Score: 0.5876 | Loss: 1.105760
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 29.47 | Precision: 0.2947 | Recall Score: 0.2944 | F1-Score: 0.1862 | Loss: 2.307510
+[Trial 0] Epoch 29:
+Training Batches:   0%|          | 0/168 [00:00<?, ?it/s]
+[0:00:01] TRAIN      SET  | Acc: 56.49 | Precision: 0.5649 | Recall Score: 0.5649 | F1-Score: 0.5551 | Loss: 0.954666
+VALIDATION Batches:   0%|          | 0/21 [00:00<?, ?it/s]
+[0:00:00] VALIDATION SET  | Acc: 19.45 | Precision: 0.1945 | Recall Score: 0.1945 | F1-Score: 0.1040 | Loss: 2.582593
 EARLY STOP COUNTER (4/80)
-[0:00:01.086408][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 31 Finished
+[0:00:01.828286][Best Epoch: 23 (val_loss: 1.6469) (val_f1: 0.4113)] Epoch 29 Finished
 -------------------------------------------
-[Trial 18] Epoch 32:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 62.92 | Precision: 0.6292 | Recall Score: 0.6292 | F1-Score: 0.5940 | Loss: 0.927466
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 50.26 | Precision: 0.5026 | Recall Score: 0.5025 | F1-Score: 0.4735 | Loss: 0.959549
+[Trial 0] Epoch 30:
+Training Batches:   0%|          | 0/168 [00:00<?, ?it/s]
+[0:00:01] TRAIN      SET  | Acc: 57.38 | Precision: 0.5738 | Recall Score: 0.5738 | F1-Score: 0.5644 | Loss: 1.278480
+VALIDATION Batches:   0%|          | 0/21 [00:00<?, ?it/s]
+[0:00:00] VALIDATION SET  | Acc: 22.24 | Precision: 0.2224 | Recall Score: 0.2224 | F1-Score: 0.1749 | Loss: 2.268525
 EARLY STOP COUNTER (4/80)
-[0:00:01.076924][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 32 Finished
+[0:00:01.830987][Best Epoch: 23 (val_loss: 1.6469) (val_f1: 0.4113)] Epoch 30 Finished
 -------------------------------------------
-[Trial 18] Epoch 33:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 61.39 | Precision: 0.6139 | Recall Score: 0.6140 | F1-Score: 0.5768 | Loss: 1.133661
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 42.66 | Precision: 0.4266 | Recall Score: 0.4264 | F1-Score: 0.3807 | Loss: 1.125856
+[Trial 0] Epoch 31:
+Training Batches:   0%|          | 0/168 [00:00<?, ?it/s]
+[0:00:01] TRAIN      SET  | Acc: 59.40 | Precision: 0.5940 | Recall Score: 0.5940 | F1-Score: 0.5856 | Loss: 1.054035
+VALIDATION Batches:   0%|          | 0/21 [00:00<?, ?it/s]
+[0:00:00] VALIDATION SET  | Acc: 29.77 | Precision: 0.2977 | Recall Score: 0.2976 | F1-Score: 0.2747 | Loss: 2.150601
+EARLY STOP COUNTER (4/80)
+[0:00:01.822494][Best Epoch: 23 (val_loss: 1.6469) (val_f1: 0.4113)] Epoch 31 Finished
+-------------------------------------------
+[Trial 0] Epoch 32:
+Training Batches:   0%|          | 0/168 [00:00<?, ?it/s]
+[0:00:01] TRAIN      SET  | Acc: 60.32 | Precision: 0.6032 | Recall Score: 0.6032 | F1-Score: 0.5956 | Loss: 1.272161
+VALIDATION Batches:   0%|          | 0/21 [00:00<?, ?it/s]
+[0:00:00] VALIDATION SET  | Acc: 24.89 | Precision: 0.2489 | Recall Score: 0.2489 | F1-Score: 0.2018 | Loss: 2.356196
 EARLY STOP COUNTER (5/80)
-[0:00:01.075472][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 33 Finished
+[0:00:01.836987][Best Epoch: 23 (val_loss: 1.6469) (val_f1: 0.4113)] Epoch 32 Finished
 -------------------------------------------
-[Trial 18] Epoch 34:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 62.42 | Precision: 0.6242 | Recall Score: 0.6243 | F1-Score: 0.5917 | Loss: 1.419434
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 32.50 | Precision: 0.3250 | Recall Score: 0.3247 | F1-Score: 0.2373 | Loss: 1.796658
+[Trial 0] Epoch 33:
+Training Batches:   0%|          | 0/168 [00:00<?, ?it/s]
+[0:00:01] TRAIN      SET  | Acc: 61.19 | Precision: 0.6119 | Recall Score: 0.6119 | F1-Score: 0.6044 | Loss: 1.062752
+VALIDATION Batches:   0%|          | 0/21 [00:00<?, ?it/s]
+[0:00:00] VALIDATION SET  | Acc: 27.09 | Precision: 0.2709 | Recall Score: 0.2707 | F1-Score: 0.2429 | Loss: 2.277778
+EARLY STOP COUNTER (5/80)
+[0:00:01.824739][Best Epoch: 23 (val_loss: 1.6469) (val_f1: 0.4113)] Epoch 33 Finished
+-------------------------------------------
+[Trial 0] Epoch 34:
+Training Batches:   0%|          | 0/168 [00:00<?, ?it/s]
+[0:00:01] TRAIN      SET  | Acc: 62.68 | Precision: 0.6268 | Recall Score: 0.6268 | F1-Score: 0.6207 | Loss: 1.145044
+VALIDATION Batches:   0%|          | 0/21 [00:00<?, ?it/s]
+[0:00:00] VALIDATION SET  | Acc: 19.56 | Precision: 0.1956 | Recall Score: 0.1955 | F1-Score: 0.1221 | Loss: 2.605452
 EARLY STOP COUNTER (6/80)
-[0:00:01.075353][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 34 Finished
+[0:00:01.826001][Best Epoch: 23 (val_loss: 1.6469) (val_f1: 0.4113)] Epoch 34 Finished
 -------------------------------------------
-[Trial 18] Epoch 35:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 63.97 | Precision: 0.6397 | Recall Score: 0.6397 | F1-Score: 0.6115 | Loss: 0.889969
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 26.77 | Precision: 0.2677 | Recall Score: 0.2674 | F1-Score: 0.1354 | Loss: 3.055667
+[Trial 0] Epoch 35:
+Training Batches:   0%|          | 0/168 [00:00<?, ?it/s]
+[0:00:01] TRAIN      SET  | Acc: 64.67 | Precision: 0.6467 | Recall Score: 0.6467 | F1-Score: 0.6414 | Loss: 1.089330
+VALIDATION Batches:   0%|          | 0/21 [00:00<?, ?it/s]
+[0:00:00] VALIDATION SET  | Acc: 21.35 | Precision: 0.2135 | Recall Score: 0.2135 | F1-Score: 0.1629 | Loss: 2.243709
+EARLY STOP COUNTER (6/80)
+[0:00:01.826901][Best Epoch: 23 (val_loss: 1.6469) (val_f1: 0.4113)] Epoch 35 Finished
+-------------------------------------------
+[Trial 0] Epoch 36:
+Training Batches:   0%|          | 0/168 [00:00<?, ?it/s]
+[0:00:01] TRAIN      SET  | Acc: 65.10 | Precision: 0.6510 | Recall Score: 0.6510 | F1-Score: 0.6461 | Loss: 0.898479
+VALIDATION Batches:   0%|          | 0/21 [00:00<?, ?it/s]
+[0:00:00] VALIDATION SET  | Acc: 23.58 | Precision: 0.2358 | Recall Score: 0.2357 | F1-Score: 0.1874 | Loss: 2.305938
 EARLY STOP COUNTER (7/80)
-[0:00:01.100718][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 35 Finished
+[0:00:01.829921][Best Epoch: 23 (val_loss: 1.6469) (val_f1: 0.4113)] Epoch 36 Finished
 -------------------------------------------
-[Trial 18] Epoch 36:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 64.11 | Precision: 0.6411 | Recall Score: 0.6412 | F1-Score: 0.6149 | Loss: 1.321224
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 27.73 | Precision: 0.2773 | Recall Score: 0.2770 | F1-Score: 0.1540 | Loss: 2.878296
+[Trial 0] Epoch 37:
+Training Batches:   0%|          | 0/168 [00:00<?, ?it/s]
+[0:00:01] TRAIN      SET  | Acc: 66.66 | Precision: 0.6666 | Recall Score: 0.6666 | F1-Score: 0.6616 | Loss: 1.014905
+VALIDATION Batches:   0%|          | 0/21 [00:00<?, ?it/s]
+[0:00:00] VALIDATION SET  | Acc: 35.25 | Precision: 0.3525 | Recall Score: 0.3524 | F1-Score: 0.3420 | Loss: 1.991187
 EARLY STOP COUNTER (7/80)
-[0:00:01.075989][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 36 Finished
+[0:00:01.901440][Best Epoch: 23 (val_loss: 1.6469) (val_f1: 0.4113)] Epoch 37 Finished
 -------------------------------------------
-[Trial 18] Epoch 37:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 64.00 | Precision: 0.6400 | Recall Score: 0.6400 | F1-Score: 0.6102 | Loss: 0.917459
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 26.38 | Precision: 0.2638 | Recall Score: 0.2635 | F1-Score: 0.1292 | Loss: 1.796516
-EARLY STOP COUNTER (7/80)
-[0:00:01.076639][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 37 Finished
--------------------------------------------
-[Trial 18] Epoch 38:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 64.00 | Precision: 0.6400 | Recall Score: 0.6400 | F1-Score: 0.6079 | Loss: 0.795637
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 25.87 | Precision: 0.2587 | Recall Score: 0.2584 | F1-Score: 0.1177 | Loss: 3.150007
+[Trial 0] Epoch 38:
+Training Batches:   0%|          | 0/168 [00:00<?, ?it/s]
+[0:00:01] TRAIN      SET  | Acc: 68.12 | Precision: 0.6812 | Recall Score: 0.6812 | F1-Score: 0.6763 | Loss: 0.923598
+VALIDATION Batches:   0%|          | 0/21 [00:00<?, ?it/s]
+[0:00:00] VALIDATION SET  | Acc: 28.99 | Precision: 0.2899 | Recall Score: 0.2898 | F1-Score: 0.2718 | Loss: 2.267489
 EARLY STOP COUNTER (8/80)
-[0:00:01.080709][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 38 Finished
+[0:00:01.823685][Best Epoch: 23 (val_loss: 1.6469) (val_f1: 0.4113)] Epoch 38 Finished
 -------------------------------------------
-[Trial 18] Epoch 39:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 64.65 | Precision: 0.6465 | Recall Score: 0.6465 | F1-Score: 0.6202 | Loss: 0.986674
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 31.66 | Precision: 0.3166 | Recall Score: 0.3163 | F1-Score: 0.2252 | Loss: 2.216424
+[Trial 0] Epoch 39:
+Training Batches:   0%|          | 0/168 [00:00<?, ?it/s]
+[0:00:01] TRAIN      SET  | Acc: 68.80 | Precision: 0.6880 | Recall Score: 0.6880 | F1-Score: 0.6841 | Loss: 0.799451
+VALIDATION Batches:   0%|          | 0/21 [00:00<?, ?it/s]
+[0:00:00] VALIDATION SET  | Acc: 36.36 | Precision: 0.3636 | Recall Score: 0.3636 | F1-Score: 0.3533 | Loss: 2.121788
 EARLY STOP COUNTER (8/80)
-[0:00:01.101840][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 39 Finished
+[0:00:01.832870][Best Epoch: 23 (val_loss: 1.6469) (val_f1: 0.4113)] Epoch 39 Finished
 -------------------------------------------
-[Trial 18] Epoch 40:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 65.19 | Precision: 0.6519 | Recall Score: 0.6519 | F1-Score: 0.6267 | Loss: 1.293458
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 44.53 | Precision: 0.4453 | Recall Score: 0.4452 | F1-Score: 0.3951 | Loss: 0.999926
+[Trial 0] Epoch 40:
+Training Batches:   0%|          | 0/168 [00:00<?, ?it/s]
+[0:00:01] TRAIN      SET  | Acc: 70.52 | Precision: 0.7052 | Recall Score: 0.7052 | F1-Score: 0.7019 | Loss: 0.937280
+VALIDATION Batches:   0%|          | 0/21 [00:00<?, ?it/s]
+[0:00:00] VALIDATION SET  | Acc: 30.85 | Precision: 0.3085 | Recall Score: 0.3085 | F1-Score: 0.2995 | Loss: 2.086587
 EARLY STOP COUNTER (8/80)
-[0:00:01.073228][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 40 Finished
+[0:00:01.832207][Best Epoch: 23 (val_loss: 1.6469) (val_f1: 0.4113)] Epoch 40 Finished
 -------------------------------------------
-[Trial 18] Epoch 41:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 64.92 | Precision: 0.6492 | Recall Score: 0.6492 | F1-Score: 0.6256 | Loss: 1.081518
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 27.93 | Precision: 0.2793 | Recall Score: 0.2790 | F1-Score: 0.1575 | Loss: 3.128755
-EARLY STOP COUNTER (9/80)
-[0:00:01.094055][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 41 Finished
--------------------------------------------
-[Trial 18] Epoch 42:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 64.81 | Precision: 0.6481 | Recall Score: 0.6482 | F1-Score: 0.6268 | Loss: 0.944951
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 35.71 | Precision: 0.3571 | Recall Score: 0.3569 | F1-Score: 0.2899 | Loss: 1.505934
-EARLY STOP COUNTER (9/80)
-[0:00:01.077501][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 42 Finished
--------------------------------------------
-[Trial 18] Epoch 43:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 64.00 | Precision: 0.6400 | Recall Score: 0.6400 | F1-Score: 0.6138 | Loss: 1.099980
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 28.96 | Precision: 0.2896 | Recall Score: 0.2893 | F1-Score: 0.1760 | Loss: 2.686724
-EARLY STOP COUNTER (10/80)
-[0:00:01.089945][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 43 Finished
--------------------------------------------
-[Trial 18] Epoch 44:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 65.92 | Precision: 0.6592 | Recall Score: 0.6593 | F1-Score: 0.6361 | Loss: 0.824376
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 30.37 | Precision: 0.3037 | Recall Score: 0.3035 | F1-Score: 0.2038 | Loss: 2.110513
-EARLY STOP COUNTER (10/80)
-[0:00:01.108330][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 44 Finished
--------------------------------------------
-[Trial 18] Epoch 45:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 65.88 | Precision: 0.6588 | Recall Score: 0.6589 | F1-Score: 0.6369 | Loss: 0.815258
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 37.45 | Precision: 0.3745 | Recall Score: 0.3742 | F1-Score: 0.3099 | Loss: 1.597818
-EARLY STOP COUNTER (10/80)
-[0:00:01.079863][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 45 Finished
--------------------------------------------
-[Trial 18] Epoch 46:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 65.96 | Precision: 0.6596 | Recall Score: 0.6597 | F1-Score: 0.6396 | Loss: 0.719255
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 29.02 | Precision: 0.2902 | Recall Score: 0.2899 | F1-Score: 0.1768 | Loss: 3.009382
-EARLY STOP COUNTER (11/80)
-[0:00:01.108924][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 46 Finished
--------------------------------------------
-[Trial 18] Epoch 47:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 66.44 | Precision: 0.6644 | Recall Score: 0.6644 | F1-Score: 0.6462 | Loss: 1.005148
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 50.06 | Precision: 0.5006 | Recall Score: 0.5005 | F1-Score: 0.4682 | Loss: 1.043474
-EARLY STOP COUNTER (11/80)
-[0:00:01.089363][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 47 Finished
--------------------------------------------
-[Trial 18] Epoch 48:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 66.36 | Precision: 0.6636 | Recall Score: 0.6636 | F1-Score: 0.6376 | Loss: 0.902817
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 31.66 | Precision: 0.3166 | Recall Score: 0.3164 | F1-Score: 0.2215 | Loss: 2.275838
-EARLY STOP COUNTER (12/80)
-[0:00:01.086703][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 48 Finished
--------------------------------------------
-[Trial 18] Epoch 49:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 66.94 | Precision: 0.6694 | Recall Score: 0.6694 | F1-Score: 0.6494 | Loss: 1.050498
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 29.47 | Precision: 0.2947 | Recall Score: 0.2944 | F1-Score: 0.1846 | Loss: 2.551496
-EARLY STOP COUNTER (13/80)
-[0:00:01.076618][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 49 Finished
--------------------------------------------
-[Trial 18] Epoch 50:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 68.10 | Precision: 0.6810 | Recall Score: 0.6810 | F1-Score: 0.6634 | Loss: 1.071330
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 49.61 | Precision: 0.4961 | Recall Score: 0.4963 | F1-Score: 0.4835 | Loss: 1.229194
-EARLY STOP COUNTER (13/80)
-[0:00:01.085402][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 50 Finished
--------------------------------------------
-[Trial 18] Epoch 51:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 67.28 | Precision: 0.6728 | Recall Score: 0.6728 | F1-Score: 0.6565 | Loss: 0.697713
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 60.75 | Precision: 0.6075 | Recall Score: 0.6076 | F1-Score: 0.5800 | Loss: 0.803479
-EARLY STOP COUNTER (13/80)
-[0:00:01.086663][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 51 Finished
--------------------------------------------
-[Trial 18] Epoch 52:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 67.80 | Precision: 0.6780 | Recall Score: 0.6780 | F1-Score: 0.6598 | Loss: 0.932717
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 27.35 | Precision: 0.2735 | Recall Score: 0.2732 | F1-Score: 0.1464 | Loss: 3.295133
-EARLY STOP COUNTER (14/80)
-[0:00:01.092714][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 52 Finished
--------------------------------------------
-[Trial 18] Epoch 53:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 68.32 | Precision: 0.6832 | Recall Score: 0.6832 | F1-Score: 0.6672 | Loss: 1.427493
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 29.21 | Precision: 0.2921 | Recall Score: 0.2918 | F1-Score: 0.1796 | Loss: 2.645894
-EARLY STOP COUNTER (14/80)
-[0:00:01.076700][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 53 Finished
--------------------------------------------
-[Trial 18] Epoch 54:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 68.76 | Precision: 0.6876 | Recall Score: 0.6876 | F1-Score: 0.6755 | Loss: 1.178301
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 28.12 | Precision: 0.2812 | Recall Score: 0.2809 | F1-Score: 0.1628 | Loss: 3.144854
-EARLY STOP COUNTER (15/80)
-[0:00:01.100459][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 54 Finished
--------------------------------------------
-[Trial 18] Epoch 55:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 68.84 | Precision: 0.6884 | Recall Score: 0.6885 | F1-Score: 0.6726 | Loss: 0.646295
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 27.99 | Precision: 0.2799 | Recall Score: 0.2796 | F1-Score: 0.1602 | Loss: 2.519218
-EARLY STOP COUNTER (15/80)
-[0:00:01.150366][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 55 Finished
--------------------------------------------
-[Trial 18] Epoch 56:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 69.68 | Precision: 0.6968 | Recall Score: 0.6968 | F1-Score: 0.6812 | Loss: 1.043265
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 29.02 | Precision: 0.2902 | Recall Score: 0.2899 | F1-Score: 0.1774 | Loss: 2.561686
-EARLY STOP COUNTER (16/80)
-[0:00:01.106261][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 56 Finished
--------------------------------------------
-[Trial 18] Epoch 57:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 69.69 | Precision: 0.6969 | Recall Score: 0.6969 | F1-Score: 0.6854 | Loss: 1.132736
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 34.56 | Precision: 0.3456 | Recall Score: 0.3453 | F1-Score: 0.2727 | Loss: 1.613969
-EARLY STOP COUNTER (16/80)
-[0:00:01.091488][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 57 Finished
--------------------------------------------
-[Trial 18] Epoch 58:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 68.77 | Precision: 0.6877 | Recall Score: 0.6877 | F1-Score: 0.6723 | Loss: 1.138349
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 28.70 | Precision: 0.2870 | Recall Score: 0.2867 | F1-Score: 0.1720 | Loss: 3.045698
-EARLY STOP COUNTER (17/80)
-[0:00:01.095572][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 58 Finished
--------------------------------------------
-[Trial 18] Epoch 59:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 70.08 | Precision: 0.7008 | Recall Score: 0.7008 | F1-Score: 0.6898 | Loss: 1.237813
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 26.38 | Precision: 0.2638 | Recall Score: 0.2635 | F1-Score: 0.1280 | Loss: 3.005577
-EARLY STOP COUNTER (17/80)
-[0:00:01.106807][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 59 Finished
--------------------------------------------
-[Trial 18] Epoch 60:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 69.83 | Precision: 0.6983 | Recall Score: 0.6983 | F1-Score: 0.6864 | Loss: 0.704979
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 43.24 | Precision: 0.4324 | Recall Score: 0.4322 | F1-Score: 0.3945 | Loss: 1.124047
-EARLY STOP COUNTER (17/80)
-[0:00:01.084183][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 60 Finished
--------------------------------------------
-[Trial 18] Epoch 61:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 71.02 | Precision: 0.7102 | Recall Score: 0.7102 | F1-Score: 0.6968 | Loss: 0.945142
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 36.62 | Precision: 0.3662 | Recall Score: 0.3659 | F1-Score: 0.3056 | Loss: 1.547435
-EARLY STOP COUNTER (18/80)
-[0:00:01.094279][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 61 Finished
--------------------------------------------
-[Trial 18] Epoch 62:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 71.04 | Precision: 0.7104 | Recall Score: 0.7104 | F1-Score: 0.6987 | Loss: 0.570981
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 51.67 | Precision: 0.5167 | Recall Score: 0.5169 | F1-Score: 0.5149 | Loss: 1.217749
-EARLY STOP COUNTER (18/80)
-[0:00:01.097213][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 62 Finished
--------------------------------------------
-[Trial 18] Epoch 63:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 72.21 | Precision: 0.7221 | Recall Score: 0.7221 | F1-Score: 0.7108 | Loss: 0.873301
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 26.77 | Precision: 0.2677 | Recall Score: 0.2674 | F1-Score: 0.1356 | Loss: 2.564374
-EARLY STOP COUNTER (19/80)
-[0:00:01.086064][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 63 Finished
--------------------------------------------
-[Trial 18] Epoch 64:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 71.72 | Precision: 0.7172 | Recall Score: 0.7173 | F1-Score: 0.7053 | Loss: 0.651608
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 55.86 | Precision: 0.5586 | Recall Score: 0.5586 | F1-Score: 0.5544 | Loss: 0.912504
-EARLY STOP COUNTER (19/80)
-[0:00:01.089500][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 64 Finished
--------------------------------------------
-[Trial 18] Epoch 65:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 71.52 | Precision: 0.7152 | Recall Score: 0.7152 | F1-Score: 0.7016 | Loss: 1.535412
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 31.15 | Precision: 0.3115 | Recall Score: 0.3112 | F1-Score: 0.2407 | Loss: 1.584891
-EARLY STOP COUNTER (20/80)
-[0:00:01.091338][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 65 Finished
--------------------------------------------
-[Trial 18] Epoch 66:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 72.48 | Precision: 0.7248 | Recall Score: 0.7248 | F1-Score: 0.7171 | Loss: 0.796607
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 25.87 | Precision: 0.2587 | Recall Score: 0.2584 | F1-Score: 0.1180 | Loss: 3.433298
-EARLY STOP COUNTER (21/80)
-[0:00:01.091773][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 66 Finished
--------------------------------------------
-[Trial 18] Epoch 67:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 72.43 | Precision: 0.7243 | Recall Score: 0.7243 | F1-Score: 0.7106 | Loss: 0.570693
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 29.34 | Precision: 0.2934 | Recall Score: 0.2931 | F1-Score: 0.1834 | Loss: 3.580382
-EARLY STOP COUNTER (22/80)
-[0:00:01.090563][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 67 Finished
--------------------------------------------
-[Trial 18] Epoch 68:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 72.33 | Precision: 0.7233 | Recall Score: 0.7233 | F1-Score: 0.7131 | Loss: 0.930043
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 38.67 | Precision: 0.3867 | Recall Score: 0.3865 | F1-Score: 0.3334 | Loss: 1.378099
-EARLY STOP COUNTER (22/80)
-[0:00:01.079862][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 68 Finished
--------------------------------------------
-[Trial 18] Epoch 69:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 73.24 | Precision: 0.7324 | Recall Score: 0.7324 | F1-Score: 0.7221 | Loss: 1.048658
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 57.79 | Precision: 0.5779 | Recall Score: 0.5780 | F1-Score: 0.5712 | Loss: 0.941653
-EARLY STOP COUNTER (22/80)
-[0:00:01.079173][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 69 Finished
--------------------------------------------
-[Trial 18] Epoch 70:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 72.53 | Precision: 0.7253 | Recall Score: 0.7253 | F1-Score: 0.7137 | Loss: 0.660264
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 35.07 | Precision: 0.3507 | Recall Score: 0.3504 | F1-Score: 0.2736 | Loss: 1.943048
-EARLY STOP COUNTER (23/80)
-[0:00:01.086685][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 70 Finished
--------------------------------------------
-[Trial 18] Epoch 71:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 73.49 | Precision: 0.7349 | Recall Score: 0.7349 | F1-Score: 0.7255 | Loss: 0.749619
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 61.39 | Precision: 0.6139 | Recall Score: 0.6140 | F1-Score: 0.5995 | Loss: 1.080173
-EARLY STOP COUNTER (23/80)
-[0:00:01.086352][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 71 Finished
--------------------------------------------
-[Trial 18] Epoch 72:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 73.41 | Precision: 0.7341 | Recall Score: 0.7341 | F1-Score: 0.7247 | Loss: 1.021560
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 29.86 | Precision: 0.2986 | Recall Score: 0.2983 | F1-Score: 0.1927 | Loss: 2.496643
-EARLY STOP COUNTER (24/80)
-[0:00:01.089601][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 72 Finished
--------------------------------------------
-[Trial 18] Epoch 73:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 73.93 | Precision: 0.7393 | Recall Score: 0.7393 | F1-Score: 0.7295 | Loss: 0.816013
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 50.51 | Precision: 0.5051 | Recall Score: 0.5049 | F1-Score: 0.4792 | Loss: 1.211207
-EARLY STOP COUNTER (24/80)
-[0:00:01.085914][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 73 Finished
--------------------------------------------
-[Trial 18] Epoch 74:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 72.32 | Precision: 0.7232 | Recall Score: 0.7232 | F1-Score: 0.7167 | Loss: 1.259229
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 25.93 | Precision: 0.2593 | Recall Score: 0.2590 | F1-Score: 0.1189 | Loss: 5.789463
-EARLY STOP COUNTER (25/80)
-[0:00:01.082903][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 74 Finished
--------------------------------------------
-[Trial 18] Epoch 75:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 73.66 | Precision: 0.7366 | Recall Score: 0.5893 | F1-Score: 0.5837 | Loss: 0.521014
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 55.79 | Precision: 0.5579 | Recall Score: 0.5581 | F1-Score: 0.5214 | Loss: 0.761669
-EARLY STOP COUNTER (25/80)
-[0:00:01.085526][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 75 Finished
--------------------------------------------
-[Trial 18] Epoch 76:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 72.09 | Precision: 0.7209 | Recall Score: 0.7209 | F1-Score: 0.7120 | Loss: 0.511347
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 56.18 | Precision: 0.5618 | Recall Score: 0.5619 | F1-Score: 0.5619 | Loss: 0.838400
-EARLY STOP COUNTER (26/80)
-[0:00:01.087492][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 76 Finished
--------------------------------------------
-[Trial 18] Epoch 77:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 74.27 | Precision: 0.7427 | Recall Score: 0.7427 | F1-Score: 0.7359 | Loss: 1.067307
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 29.41 | Precision: 0.2941 | Recall Score: 0.2937 | F1-Score: 0.1828 | Loss: 2.428698
-EARLY STOP COUNTER (27/80)
-[0:00:01.090924][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 77 Finished
--------------------------------------------
-[Trial 18] Epoch 78:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 74.67 | Precision: 0.7467 | Recall Score: 0.7467 | F1-Score: 0.7398 | Loss: 0.563036
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 41.83 | Precision: 0.4183 | Recall Score: 0.4184 | F1-Score: 0.3810 | Loss: 1.284938
-EARLY STOP COUNTER (27/80)
-[0:00:01.092021][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 78 Finished
--------------------------------------------
-[Trial 18] Epoch 79:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 75.52 | Precision: 0.7552 | Recall Score: 0.7552 | F1-Score: 0.7487 | Loss: 0.788915
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 31.34 | Precision: 0.3134 | Recall Score: 0.3131 | F1-Score: 0.2267 | Loss: 2.300528
-EARLY STOP COUNTER (28/80)
-[0:00:01.115724][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 79 Finished
--------------------------------------------
-[Trial 18] Epoch 80:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 74.72 | Precision: 0.7472 | Recall Score: 0.7472 | F1-Score: 0.7422 | Loss: 0.523259
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 28.70 | Precision: 0.2870 | Recall Score: 0.2867 | F1-Score: 0.1730 | Loss: 3.519475
-EARLY STOP COUNTER (29/80)
-[0:00:01.115244][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 80 Finished
--------------------------------------------
-[Trial 18] Epoch 81:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 75.63 | Precision: 0.7563 | Recall Score: 0.7563 | F1-Score: 0.7502 | Loss: 0.563712
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 59.07 | Precision: 0.5907 | Recall Score: 0.5908 | F1-Score: 0.5743 | Loss: 0.951335
-EARLY STOP COUNTER (29/80)
-[0:00:01.117441][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 81 Finished
--------------------------------------------
-[Trial 18] Epoch 82:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 75.49 | Precision: 0.7549 | Recall Score: 0.7549 | F1-Score: 0.7477 | Loss: 1.037224
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 31.47 | Precision: 0.3147 | Recall Score: 0.3143 | F1-Score: 0.2105 | Loss: 2.649745
-EARLY STOP COUNTER (30/80)
-[0:00:01.115961][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 82 Finished
--------------------------------------------
-[Trial 18] Epoch 83:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 76.49 | Precision: 0.7649 | Recall Score: 0.7649 | F1-Score: 0.7588 | Loss: 0.588157
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 26.25 | Precision: 0.2625 | Recall Score: 0.2622 | F1-Score: 0.1376 | Loss: 5.206411
-EARLY STOP COUNTER (31/80)
-[0:00:01.117270][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 83 Finished
--------------------------------------------
-[Trial 18] Epoch 84:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 72.91 | Precision: 0.7291 | Recall Score: 0.7292 | F1-Score: 0.7226 | Loss: 0.670281
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 33.98 | Precision: 0.3398 | Recall Score: 0.3394 | F1-Score: 0.2359 | Loss: 2.185680
-EARLY STOP COUNTER (31/80)
-[0:00:01.134842][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 84 Finished
--------------------------------------------
-[Trial 18] Epoch 85:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 76.32 | Precision: 0.7632 | Recall Score: 0.7632 | F1-Score: 0.7604 | Loss: 0.920474
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 34.88 | Precision: 0.3488 | Recall Score: 0.3484 | F1-Score: 0.2615 | Loss: 2.243077
-EARLY STOP COUNTER (32/80)
-[0:00:01.095754][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 85 Finished
--------------------------------------------
-[Trial 18] Epoch 86:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 76.48 | Precision: 0.7648 | Recall Score: 0.7648 | F1-Score: 0.7603 | Loss: 1.370395
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 27.67 | Precision: 0.2767 | Recall Score: 0.2764 | F1-Score: 0.1513 | Loss: 2.980702
-EARLY STOP COUNTER (33/80)
-[0:00:01.096683][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 86 Finished
--------------------------------------------
-[Trial 18] Epoch 87:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 75.83 | Precision: 0.7583 | Recall Score: 0.7584 | F1-Score: 0.7527 | Loss: 1.393357
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 29.09 | Precision: 0.2909 | Recall Score: 0.2905 | F1-Score: 0.1794 | Loss: 2.942188
-EARLY STOP COUNTER (33/80)
-[0:00:01.116684][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 87 Finished
--------------------------------------------
-[Trial 18] Epoch 88:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 75.39 | Precision: 0.7539 | Recall Score: 0.7539 | F1-Score: 0.7487 | Loss: 0.819791
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 34.62 | Precision: 0.3462 | Recall Score: 0.3459 | F1-Score: 0.2946 | Loss: 1.401552
-EARLY STOP COUNTER (33/80)
-[0:00:01.125037][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 88 Finished
--------------------------------------------
-[Trial 18] Epoch 89:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 76.78 | Precision: 0.7678 | Recall Score: 0.7678 | F1-Score: 0.7635 | Loss: 0.974708
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 30.12 | Precision: 0.3012 | Recall Score: 0.3008 | F1-Score: 0.1967 | Loss: 2.517834
-EARLY STOP COUNTER (34/80)
-[0:00:01.112251][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 89 Finished
--------------------------------------------
-[Trial 18] Epoch 90:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 77.85 | Precision: 0.7785 | Recall Score: 0.7785 | F1-Score: 0.7754 | Loss: 0.796915
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 32.63 | Precision: 0.3263 | Recall Score: 0.3259 | F1-Score: 0.2467 | Loss: 2.506089
-EARLY STOP COUNTER (34/80)
-[0:00:01.117120][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 90 Finished
--------------------------------------------
-[Trial 18] Epoch 91:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 78.35 | Precision: 0.7835 | Recall Score: 0.7835 | F1-Score: 0.7811 | Loss: 0.450415
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 56.11 | Precision: 0.5611 | Recall Score: 0.5611 | F1-Score: 0.5541 | Loss: 1.047567
-EARLY STOP COUNTER (34/80)
-[0:00:01.112607][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 91 Finished
--------------------------------------------
-[Trial 18] Epoch 92:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 77.48 | Precision: 0.7748 | Recall Score: 0.7748 | F1-Score: 0.7721 | Loss: 0.693498
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 42.79 | Precision: 0.4279 | Recall Score: 0.4276 | F1-Score: 0.3861 | Loss: 1.493314
-EARLY STOP COUNTER (35/80)
-[0:00:01.114900][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 92 Finished
--------------------------------------------
-[Trial 18] Epoch 93:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 77.85 | Precision: 0.7785 | Recall Score: 0.7785 | F1-Score: 0.7758 | Loss: 0.471757
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 32.24 | Precision: 0.3224 | Recall Score: 0.3220 | F1-Score: 0.2233 | Loss: 2.892457
-EARLY STOP COUNTER (36/80)
-[0:00:01.109546][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 93 Finished
--------------------------------------------
-[Trial 18] Epoch 94:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 79.91 | Precision: 0.7991 | Recall Score: 0.7991 | F1-Score: 0.7981 | Loss: 1.395627
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 27.86 | Precision: 0.2786 | Recall Score: 0.2783 | F1-Score: 0.1637 | Loss: 3.596530
-EARLY STOP COUNTER (37/80)
-[0:00:01.110037][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 94 Finished
--------------------------------------------
-[Trial 18] Epoch 95:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 78.34 | Precision: 0.7834 | Recall Score: 0.7834 | F1-Score: 0.7822 | Loss: 0.435219
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 30.05 | Precision: 0.3005 | Recall Score: 0.3001 | F1-Score: 0.2107 | Loss: 2.559028
-EARLY STOP COUNTER (37/80)
-[0:00:01.116840][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 95 Finished
--------------------------------------------
-[Trial 18] Epoch 96:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 79.89 | Precision: 0.7989 | Recall Score: 0.7989 | F1-Score: 0.7969 | Loss: 0.964125
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 33.40 | Precision: 0.3340 | Recall Score: 0.3336 | F1-Score: 0.2315 | Loss: 2.699956
-EARLY STOP COUNTER (38/80)
-[0:00:01.107214][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 96 Finished
--------------------------------------------
-[Trial 18] Epoch 97:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 80.07 | Precision: 0.8007 | Recall Score: 0.8007 | F1-Score: 0.7992 | Loss: 0.636673
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 34.62 | Precision: 0.3462 | Recall Score: 0.3458 | F1-Score: 0.2485 | Loss: 2.172297
-EARLY STOP COUNTER (38/80)
-[0:00:01.076017][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 97 Finished
--------------------------------------------
-[Trial 18] Epoch 98:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 78.34 | Precision: 0.7834 | Recall Score: 0.7834 | F1-Score: 0.7816 | Loss: 0.714150
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 36.42 | Precision: 0.3642 | Recall Score: 0.3638 | F1-Score: 0.3000 | Loss: 1.839317
-EARLY STOP COUNTER (38/80)
-[0:00:01.110431][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 98 Finished
--------------------------------------------
-[Trial 18] Epoch 99:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 79.21 | Precision: 0.7921 | Recall Score: 0.7921 | F1-Score: 0.7913 | Loss: 1.179182
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 58.69 | Precision: 0.5869 | Recall Score: 0.5868 | F1-Score: 0.5889 | Loss: 1.173483
-EARLY STOP COUNTER (38/80)
-[0:00:01.130630][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 99 Finished
--------------------------------------------
-[Trial 18] Epoch 100:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 79.27 | Precision: 0.7927 | Recall Score: 0.7927 | F1-Score: 0.7910 | Loss: 0.488798
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 34.30 | Precision: 0.3430 | Recall Score: 0.3426 | F1-Score: 0.2714 | Loss: 2.741800
-EARLY STOP COUNTER (39/80)
-[0:00:01.139611][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 100 Finished
--------------------------------------------
-[Trial 18] Epoch 101:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 80.02 | Precision: 0.8002 | Recall Score: 0.6401 | F1-Score: 0.6390 | Loss: 0.736609
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 34.36 | Precision: 0.3436 | Recall Score: 0.3433 | F1-Score: 0.2675 | Loss: 2.079846
-EARLY STOP COUNTER (39/80)
-[0:00:01.140654][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 101 Finished
--------------------------------------------
-[Trial 18] Epoch 102:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 79.70 | Precision: 0.7970 | Recall Score: 0.7970 | F1-Score: 0.7956 | Loss: 1.036414
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 38.80 | Precision: 0.3880 | Recall Score: 0.3877 | F1-Score: 0.3409 | Loss: 1.499810
-EARLY STOP COUNTER (39/80)
-[0:00:01.096563][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 102 Finished
--------------------------------------------
-[Trial 18] Epoch 103:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 80.82 | Precision: 0.8082 | Recall Score: 0.8082 | F1-Score: 0.8077 | Loss: 1.047132
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 29.09 | Precision: 0.2909 | Recall Score: 0.2905 | F1-Score: 0.1847 | Loss: 3.345666
-EARLY STOP COUNTER (40/80)
-[0:00:01.131793][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 103 Finished
--------------------------------------------
-[Trial 18] Epoch 104:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 79.53 | Precision: 0.7953 | Recall Score: 0.7953 | F1-Score: 0.7938 | Loss: 0.652947
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 30.95 | Precision: 0.3095 | Recall Score: 0.3092 | F1-Score: 0.2360 | Loss: 2.612838
-EARLY STOP COUNTER (40/80)
-[0:00:01.085262][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 104 Finished
--------------------------------------------
-[Trial 18] Epoch 105:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 80.94 | Precision: 0.8094 | Recall Score: 0.8094 | F1-Score: 0.8090 | Loss: 0.498469
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 57.53 | Precision: 0.5753 | Recall Score: 0.5753 | F1-Score: 0.5822 | Loss: 0.987984
-EARLY STOP COUNTER (40/80)
-[0:00:01.108694][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 105 Finished
--------------------------------------------
-[Trial 18] Epoch 106:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 81.46 | Precision: 0.8146 | Recall Score: 0.8146 | F1-Score: 0.8149 | Loss: 1.018145
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 48.58 | Precision: 0.4858 | Recall Score: 0.4856 | F1-Score: 0.4517 | Loss: 1.463312
-EARLY STOP COUNTER (41/80)
-[0:00:01.089713][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 106 Finished
--------------------------------------------
-[Trial 18] Epoch 107:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 81.26 | Precision: 0.8126 | Recall Score: 0.8126 | F1-Score: 0.8125 | Loss: 0.657656
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 30.24 | Precision: 0.3024 | Recall Score: 0.3021 | F1-Score: 0.2332 | Loss: 2.326878
-EARLY STOP COUNTER (42/80)
-[0:00:01.082251][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 107 Finished
--------------------------------------------
-[Trial 18] Epoch 108:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 81.95 | Precision: 0.8195 | Recall Score: 0.8195 | F1-Score: 0.8199 | Loss: 0.851637
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 30.76 | Precision: 0.3076 | Recall Score: 0.3072 | F1-Score: 0.2263 | Loss: 2.417238
-EARLY STOP COUNTER (43/80)
-[0:00:01.090319][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 108 Finished
--------------------------------------------
-[Trial 18] Epoch 109:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 82.72 | Precision: 0.8272 | Recall Score: 0.8272 | F1-Score: 0.8280 | Loss: 0.858264
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 32.05 | Precision: 0.3205 | Recall Score: 0.3201 | F1-Score: 0.2521 | Loss: 1.994810
-EARLY STOP COUNTER (43/80)
-[0:00:01.080400][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 109 Finished
--------------------------------------------
-[Trial 18] Epoch 110:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 84.05 | Precision: 0.8405 | Recall Score: 0.8405 | F1-Score: 0.8409 | Loss: 0.514121
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 36.23 | Precision: 0.3623 | Recall Score: 0.3619 | F1-Score: 0.2940 | Loss: 1.836777
-EARLY STOP COUNTER (43/80)
-[0:00:01.104895][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 110 Finished
--------------------------------------------
-[Trial 18] Epoch 111:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 83.79 | Precision: 0.8379 | Recall Score: 0.8379 | F1-Score: 0.8381 | Loss: 0.351144
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 27.86 | Precision: 0.2786 | Recall Score: 0.2786 | F1-Score: 0.2199 | Loss: 2.342327
-EARLY STOP COUNTER (44/80)
-[0:00:01.083087][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 111 Finished
--------------------------------------------
-[Trial 18] Epoch 112:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 83.68 | Precision: 0.8368 | Recall Score: 0.8368 | F1-Score: 0.8375 | Loss: 0.453475
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 31.21 | Precision: 0.3121 | Recall Score: 0.3117 | F1-Score: 0.2287 | Loss: 2.167505
-EARLY STOP COUNTER (44/80)
-[0:00:01.103090][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 112 Finished
--------------------------------------------
-[Trial 18] Epoch 113:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 83.07 | Precision: 0.8307 | Recall Score: 0.8307 | F1-Score: 0.8308 | Loss: 0.620323
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 24.71 | Precision: 0.2471 | Recall Score: 0.2469 | F1-Score: 0.1717 | Loss: 2.729865
-EARLY STOP COUNTER (45/80)
-[0:00:01.074157][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 113 Finished
--------------------------------------------
-[Trial 18] Epoch 114:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 84.17 | Precision: 0.8417 | Recall Score: 0.8417 | F1-Score: 0.8422 | Loss: 0.417036
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 51.42 | Precision: 0.5142 | Recall Score: 0.5140 | F1-Score: 0.5105 | Loss: 1.343265
-EARLY STOP COUNTER (45/80)
-[0:00:01.085769][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 114 Finished
--------------------------------------------
-[Trial 18] Epoch 115:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 85.70 | Precision: 0.8570 | Recall Score: 0.8570 | F1-Score: 0.8578 | Loss: 0.587752
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 57.34 | Precision: 0.5734 | Recall Score: 0.5734 | F1-Score: 0.5714 | Loss: 1.124813
-EARLY STOP COUNTER (45/80)
-[0:00:01.102107][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 115 Finished
--------------------------------------------
-[Trial 18] Epoch 116:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 82.74 | Precision: 0.8274 | Recall Score: 0.8274 | F1-Score: 0.8273 | Loss: 0.544610
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 32.30 | Precision: 0.3230 | Recall Score: 0.3227 | F1-Score: 0.2609 | Loss: 2.076412
-EARLY STOP COUNTER (46/80)
-[0:00:01.079647][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 116 Finished
--------------------------------------------
-[Trial 18] Epoch 117:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 83.56 | Precision: 0.8356 | Recall Score: 0.8356 | F1-Score: 0.8361 | Loss: 0.992186
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 37.19 | Precision: 0.3719 | Recall Score: 0.3716 | F1-Score: 0.3309 | Loss: 2.012423
-EARLY STOP COUNTER (46/80)
-[0:00:01.079350][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 117 Finished
--------------------------------------------
-[Trial 18] Epoch 118:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 83.10 | Precision: 0.8310 | Recall Score: 0.8310 | F1-Score: 0.8310 | Loss: 0.187778
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 36.74 | Precision: 0.3674 | Recall Score: 0.3671 | F1-Score: 0.3064 | Loss: 1.796612
-EARLY STOP COUNTER (46/80)
-[0:00:01.077891][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 118 Finished
--------------------------------------------
-[Trial 18] Epoch 119:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 85.20 | Precision: 0.8520 | Recall Score: 0.8520 | F1-Score: 0.8532 | Loss: 0.345668
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 31.27 | Precision: 0.3127 | Recall Score: 0.3124 | F1-Score: 0.2360 | Loss: 3.020251
-EARLY STOP COUNTER (47/80)
-[0:00:01.086810][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 119 Finished
--------------------------------------------
-[Trial 18] Epoch 120:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 85.75 | Precision: 0.8575 | Recall Score: 0.8575 | F1-Score: 0.8586 | Loss: 0.872157
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 55.66 | Precision: 0.5566 | Recall Score: 0.5566 | F1-Score: 0.5635 | Loss: 1.190086
-EARLY STOP COUNTER (47/80)
-[0:00:01.090644][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 120 Finished
--------------------------------------------
-[Trial 18] Epoch 121:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 85.10 | Precision: 0.8510 | Recall Score: 0.8510 | F1-Score: 0.8515 | Loss: 0.724454
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 33.85 | Precision: 0.3385 | Recall Score: 0.3381 | F1-Score: 0.2775 | Loss: 1.938569
-EARLY STOP COUNTER (48/80)
-[0:00:01.090430][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 121 Finished
--------------------------------------------
-[Trial 18] Epoch 122:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 86.28 | Precision: 0.8628 | Recall Score: 0.8628 | F1-Score: 0.8635 | Loss: 0.963261
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 44.27 | Precision: 0.4427 | Recall Score: 0.4425 | F1-Score: 0.4370 | Loss: 1.421982
-EARLY STOP COUNTER (48/80)
-[0:00:01.073076][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 122 Finished
--------------------------------------------
-[Trial 18] Epoch 123:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 86.08 | Precision: 0.8608 | Recall Score: 0.8608 | F1-Score: 0.8616 | Loss: 0.698336
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 42.02 | Precision: 0.4202 | Recall Score: 0.4199 | F1-Score: 0.3911 | Loss: 1.424823
-EARLY STOP COUNTER (49/80)
-[0:00:01.084495][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 123 Finished
--------------------------------------------
-[Trial 18] Epoch 124:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 87.76 | Precision: 0.8776 | Recall Score: 0.8776 | F1-Score: 0.8786 | Loss: 0.349582
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 27.35 | Precision: 0.2735 | Recall Score: 0.2732 | F1-Score: 0.1872 | Loss: 2.314637
-EARLY STOP COUNTER (50/80)
-[0:00:01.079318][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 124 Finished
--------------------------------------------
-[Trial 18] Epoch 125:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 86.85 | Precision: 0.8685 | Recall Score: 0.8685 | F1-Score: 0.8693 | Loss: 0.603232
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 28.70 | Precision: 0.2870 | Recall Score: 0.2867 | F1-Score: 0.2089 | Loss: 2.935234
-EARLY STOP COUNTER (51/80)
-[0:00:01.084084][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 125 Finished
--------------------------------------------
-[Trial 18] Epoch 126:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 85.81 | Precision: 0.8581 | Recall Score: 0.8581 | F1-Score: 0.8589 | Loss: 0.512188
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 27.61 | Precision: 0.2761 | Recall Score: 0.2757 | F1-Score: 0.1769 | Loss: 2.582189
-EARLY STOP COUNTER (51/80)
-[0:00:01.077193][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 126 Finished
--------------------------------------------
-[Trial 18] Epoch 127:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 87.57 | Precision: 0.8757 | Recall Score: 0.8757 | F1-Score: 0.8764 | Loss: 0.323503
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 30.44 | Precision: 0.3044 | Recall Score: 0.3040 | F1-Score: 0.2252 | Loss: 2.528410
-EARLY STOP COUNTER (51/80)
-[0:00:01.082354][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 127 Finished
--------------------------------------------
-[Trial 18] Epoch 128:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 87.71 | Precision: 0.8771 | Recall Score: 0.8771 | F1-Score: 0.8779 | Loss: 0.408250
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 34.43 | Precision: 0.3443 | Recall Score: 0.3440 | F1-Score: 0.3054 | Loss: 1.879488
-EARLY STOP COUNTER (51/80)
-[0:00:01.084608][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 128 Finished
--------------------------------------------
-[Trial 18] Epoch 129:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 88.37 | Precision: 0.8837 | Recall Score: 0.8837 | F1-Score: 0.8845 | Loss: 0.717905
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 30.44 | Precision: 0.3044 | Recall Score: 0.3040 | F1-Score: 0.2252 | Loss: 2.120137
-EARLY STOP COUNTER (52/80)
-[0:00:01.079742][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 129 Finished
--------------------------------------------
-[Trial 18] Epoch 130:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 87.80 | Precision: 0.8780 | Recall Score: 0.8780 | F1-Score: 0.8787 | Loss: 0.367253
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 45.69 | Precision: 0.4569 | Recall Score: 0.4567 | F1-Score: 0.4609 | Loss: 1.442748
-EARLY STOP COUNTER (52/80)
-[0:00:01.082433][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 130 Finished
--------------------------------------------
-[Trial 18] Epoch 131:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 88.10 | Precision: 0.8810 | Recall Score: 0.8810 | F1-Score: 0.8817 | Loss: 0.727771
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 24.58 | Precision: 0.2458 | Recall Score: 0.2455 | F1-Score: 0.1475 | Loss: 2.452749
-EARLY STOP COUNTER (53/80)
-[0:00:01.073363][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 131 Finished
--------------------------------------------
-[Trial 18] Epoch 132:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 89.04 | Precision: 0.8904 | Recall Score: 0.8904 | F1-Score: 0.8914 | Loss: 0.501035
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 24.39 | Precision: 0.2439 | Recall Score: 0.2436 | F1-Score: 0.1423 | Loss: 3.435278
-EARLY STOP COUNTER (54/80)
-[0:00:01.078894][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 132 Finished
--------------------------------------------
-[Trial 18] Epoch 133:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 87.78 | Precision: 0.8778 | Recall Score: 0.8778 | F1-Score: 0.8788 | Loss: 0.377014
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 26.64 | Precision: 0.2664 | Recall Score: 0.2661 | F1-Score: 0.1606 | Loss: 2.841460
-EARLY STOP COUNTER (54/80)
-[0:00:01.080768][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 133 Finished
--------------------------------------------
-[Trial 18] Epoch 134:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 89.01 | Precision: 0.8901 | Recall Score: 0.8901 | F1-Score: 0.8909 | Loss: 0.574154
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 27.03 | Precision: 0.2703 | Recall Score: 0.2700 | F1-Score: 0.1893 | Loss: 3.006783
-EARLY STOP COUNTER (55/80)
-[0:00:01.084959][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 134 Finished
--------------------------------------------
-[Trial 18] Epoch 135:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 88.38 | Precision: 0.8838 | Recall Score: 0.8838 | F1-Score: 0.8842 | Loss: 0.483745
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 26.45 | Precision: 0.2645 | Recall Score: 0.2642 | F1-Score: 0.1830 | Loss: 1.909863
-EARLY STOP COUNTER (55/80)
-[0:00:01.081079][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 135 Finished
--------------------------------------------
-[Trial 18] Epoch 136:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 88.13 | Precision: 0.8813 | Recall Score: 0.8813 | F1-Score: 0.8825 | Loss: 0.326213
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 35.14 | Precision: 0.3514 | Recall Score: 0.3511 | F1-Score: 0.3020 | Loss: 2.350132
-EARLY STOP COUNTER (56/80)
-[0:00:01.083463][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 136 Finished
--------------------------------------------
-[Trial 18] Epoch 137:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 89.27 | Precision: 0.8927 | Recall Score: 0.8927 | F1-Score: 0.8936 | Loss: 0.642788
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 25.55 | Precision: 0.2555 | Recall Score: 0.2552 | F1-Score: 0.1626 | Loss: 2.978328
-EARLY STOP COUNTER (57/80)
-[0:00:01.086591][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 137 Finished
--------------------------------------------
-[Trial 18] Epoch 138:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 87.69 | Precision: 0.8769 | Recall Score: 0.8769 | F1-Score: 0.8779 | Loss: 0.778663
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 28.44 | Precision: 0.2844 | Recall Score: 0.2841 | F1-Score: 0.1955 | Loss: 2.664184
-EARLY STOP COUNTER (57/80)
-[0:00:01.079022][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 138 Finished
--------------------------------------------
-[Trial 18] Epoch 139:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 86.37 | Precision: 0.8637 | Recall Score: 0.8637 | F1-Score: 0.8650 | Loss: 0.563241
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 32.18 | Precision: 0.3218 | Recall Score: 0.3214 | F1-Score: 0.2648 | Loss: 2.066170
-EARLY STOP COUNTER (57/80)
-[0:00:01.080032][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 139 Finished
--------------------------------------------
-[Trial 18] Epoch 140:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 89.03 | Precision: 0.8903 | Recall Score: 0.8903 | F1-Score: 0.8912 | Loss: 0.434676
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 28.44 | Precision: 0.2844 | Recall Score: 0.2841 | F1-Score: 0.2171 | Loss: 2.722284
-EARLY STOP COUNTER (58/80)
-[0:00:01.107576][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 140 Finished
--------------------------------------------
-[Trial 18] Epoch 141:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 89.63 | Precision: 0.8963 | Recall Score: 0.8963 | F1-Score: 0.8972 | Loss: 1.023106
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 27.80 | Precision: 0.2780 | Recall Score: 0.2777 | F1-Score: 0.2092 | Loss: 2.724031
-EARLY STOP COUNTER (59/80)
-[0:00:01.084882][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 141 Finished
--------------------------------------------
-[Trial 18] Epoch 142:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 89.60 | Precision: 0.8960 | Recall Score: 0.8960 | F1-Score: 0.8966 | Loss: 1.155937
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 27.61 | Precision: 0.2761 | Recall Score: 0.2758 | F1-Score: 0.1932 | Loss: 2.205009
-EARLY STOP COUNTER (59/80)
-[0:00:01.102680][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 142 Finished
--------------------------------------------
-[Trial 18] Epoch 143:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 88.43 | Precision: 0.8843 | Recall Score: 0.8843 | F1-Score: 0.8850 | Loss: 0.989236
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 25.03 | Precision: 0.2503 | Recall Score: 0.2500 | F1-Score: 0.1573 | Loss: 2.112539
-EARLY STOP COUNTER (59/80)
-[0:00:01.104747][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 143 Finished
--------------------------------------------
-[Trial 18] Epoch 144:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 88.58 | Precision: 0.8858 | Recall Score: 0.8858 | F1-Score: 0.8864 | Loss: 0.522422
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 28.25 | Precision: 0.2825 | Recall Score: 0.2822 | F1-Score: 0.2105 | Loss: 2.601713
-EARLY STOP COUNTER (60/80)
-[0:00:01.091590][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 144 Finished
--------------------------------------------
-[Trial 18] Epoch 145:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 90.76 | Precision: 0.9076 | Recall Score: 0.9076 | F1-Score: 0.9082 | Loss: 0.346133
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 37.77 | Precision: 0.3777 | Recall Score: 0.3774 | F1-Score: 0.3385 | Loss: 2.211888
-EARLY STOP COUNTER (60/80)
-[0:00:01.111283][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 145 Finished
--------------------------------------------
-[Trial 18] Epoch 146:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 90.92 | Precision: 0.9092 | Recall Score: 0.9092 | F1-Score: 0.9098 | Loss: 1.096923
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 28.12 | Precision: 0.2812 | Recall Score: 0.2809 | F1-Score: 0.1926 | Loss: 2.435261
-EARLY STOP COUNTER (61/80)
-[0:00:01.097234][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 146 Finished
--------------------------------------------
-[Trial 18] Epoch 147:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 87.54 | Precision: 0.8754 | Recall Score: 0.8754 | F1-Score: 0.8752 | Loss: 0.564731
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 29.15 | Precision: 0.2915 | Recall Score: 0.2912 | F1-Score: 0.1980 | Loss: 2.602000
-EARLY STOP COUNTER (62/80)
-[0:00:01.103688][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 147 Finished
--------------------------------------------
-[Trial 18] Epoch 148:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 91.10 | Precision: 0.9110 | Recall Score: 0.9110 | F1-Score: 0.9114 | Loss: 0.666473
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 33.46 | Precision: 0.3346 | Recall Score: 0.3343 | F1-Score: 0.2699 | Loss: 2.221503
-EARLY STOP COUNTER (62/80)
-[0:00:01.128776][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 148 Finished
--------------------------------------------
-[Trial 18] Epoch 149:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 91.14 | Precision: 0.9114 | Recall Score: 0.9114 | F1-Score: 0.9120 | Loss: 1.109591
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 30.05 | Precision: 0.3005 | Recall Score: 0.3002 | F1-Score: 0.2190 | Loss: 1.874617
-EARLY STOP COUNTER (62/80)
-[0:00:01.084749][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 149 Finished
--------------------------------------------
-[Trial 18] Epoch 150:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 90.20 | Precision: 0.9020 | Recall Score: 0.7216 | F1-Score: 0.7221 | Loss: 0.229867
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 31.47 | Precision: 0.3147 | Recall Score: 0.3144 | F1-Score: 0.2401 | Loss: 2.400565
-EARLY STOP COUNTER (63/80)
-[0:00:01.090564][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 150 Finished
--------------------------------------------
-[Trial 18] Epoch 151:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 90.32 | Precision: 0.9032 | Recall Score: 0.9032 | F1-Score: 0.9037 | Loss: 2.101430
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 26.77 | Precision: 0.2677 | Recall Score: 0.2674 | F1-Score: 0.1723 | Loss: 2.637540
-EARLY STOP COUNTER (64/80)
-[0:00:01.082511][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 151 Finished
--------------------------------------------
-[Trial 18] Epoch 152:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 88.18 | Precision: 0.8818 | Recall Score: 0.7055 | F1-Score: 0.7064 | Loss: 0.569986
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 33.78 | Precision: 0.3378 | Recall Score: 0.3375 | F1-Score: 0.2759 | Loss: 2.233644
-EARLY STOP COUNTER (64/80)
-[0:00:01.090603][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 152 Finished
--------------------------------------------
-[Trial 18] Epoch 153:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 88.10 | Precision: 0.8810 | Recall Score: 0.8810 | F1-Score: 0.8815 | Loss: 0.527932
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 34.88 | Precision: 0.3488 | Recall Score: 0.3484 | F1-Score: 0.2864 | Loss: 1.982887
-EARLY STOP COUNTER (64/80)
-[0:00:01.085391][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 153 Finished
--------------------------------------------
-[Trial 18] Epoch 154:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 90.25 | Precision: 0.9025 | Recall Score: 0.9025 | F1-Score: 0.9029 | Loss: 0.323083
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 32.05 | Precision: 0.3205 | Recall Score: 0.3201 | F1-Score: 0.2471 | Loss: 2.007502
-EARLY STOP COUNTER (65/80)
-[0:00:01.084711][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 154 Finished
--------------------------------------------
-[Trial 18] Epoch 155:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 89.30 | Precision: 0.8930 | Recall Score: 0.7144 | F1-Score: 0.7148 | Loss: 0.558598
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 35.07 | Precision: 0.3507 | Recall Score: 0.3504 | F1-Score: 0.3052 | Loss: 2.792868
-EARLY STOP COUNTER (66/80)
-[0:00:01.083935][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 155 Finished
--------------------------------------------
-[Trial 18] Epoch 156:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 90.90 | Precision: 0.9090 | Recall Score: 0.9090 | F1-Score: 0.9096 | Loss: 0.797259
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 40.03 | Precision: 0.4003 | Recall Score: 0.4001 | F1-Score: 0.3947 | Loss: 2.051349
-EARLY STOP COUNTER (66/80)
-[0:00:01.081011][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 156 Finished
--------------------------------------------
-[Trial 18] Epoch 157:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 90.11 | Precision: 0.9011 | Recall Score: 0.9011 | F1-Score: 0.9016 | Loss: 0.422357
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 42.21 | Precision: 0.4221 | Recall Score: 0.4219 | F1-Score: 0.4171 | Loss: 2.320714
-EARLY STOP COUNTER (67/80)
-[0:00:01.076442][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 157 Finished
--------------------------------------------
-[Trial 18] Epoch 158:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 91.07 | Precision: 0.9107 | Recall Score: 0.9107 | F1-Score: 0.9112 | Loss: 0.491692
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 29.09 | Precision: 0.2909 | Recall Score: 0.2906 | F1-Score: 0.2111 | Loss: 2.678104
-EARLY STOP COUNTER (68/80)
-[0:00:01.078839][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 158 Finished
--------------------------------------------
-[Trial 18] Epoch 159:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 92.40 | Precision: 0.9240 | Recall Score: 0.9240 | F1-Score: 0.9244 | Loss: 0.460245
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 39.77 | Precision: 0.3977 | Recall Score: 0.3974 | F1-Score: 0.3627 | Loss: 2.404100
-EARLY STOP COUNTER (68/80)
-[0:00:01.081943][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 159 Finished
--------------------------------------------
-[Trial 18] Epoch 160:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 91.67 | Precision: 0.9167 | Recall Score: 0.9167 | F1-Score: 0.9175 | Loss: 0.338939
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 27.67 | Precision: 0.2767 | Recall Score: 0.2764 | F1-Score: 0.1784 | Loss: 2.845684
-EARLY STOP COUNTER (69/80)
-[0:00:01.092104][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 160 Finished
--------------------------------------------
-[Trial 18] Epoch 161:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 93.08 | Precision: 0.9308 | Recall Score: 0.9308 | F1-Score: 0.9313 | Loss: 0.473390
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 36.29 | Precision: 0.3629 | Recall Score: 0.3626 | F1-Score: 0.3055 | Loss: 2.535808
-EARLY STOP COUNTER (69/80)
-[0:00:01.220801][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 161 Finished
--------------------------------------------
-[Trial 18] Epoch 162:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 90.52 | Precision: 0.9052 | Recall Score: 0.9052 | F1-Score: 0.9054 | Loss: 0.678277
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 29.34 | Precision: 0.2934 | Recall Score: 0.2931 | F1-Score: 0.2021 | Loss: 2.901966
-EARLY STOP COUNTER (70/80)
-[0:00:01.108143][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 162 Finished
--------------------------------------------
-[Trial 18] Epoch 163:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 89.53 | Precision: 0.8953 | Recall Score: 0.8953 | F1-Score: 0.8960 | Loss: 0.586394
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 41.96 | Precision: 0.4196 | Recall Score: 0.4193 | F1-Score: 0.3963 | Loss: 2.116988
-EARLY STOP COUNTER (70/80)
-[0:00:01.084848][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 163 Finished
--------------------------------------------
-[Trial 18] Epoch 164:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 89.54 | Precision: 0.8954 | Recall Score: 0.8954 | F1-Score: 0.8961 | Loss: 0.483759
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 27.93 | Precision: 0.2793 | Recall Score: 0.2789 | F1-Score: 0.1776 | Loss: 2.763371
-EARLY STOP COUNTER (71/80)
-[0:00:01.087838][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 164 Finished
--------------------------------------------
-[Trial 18] Epoch 165:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 90.02 | Precision: 0.9002 | Recall Score: 0.9003 | F1-Score: 0.9009 | Loss: 0.223784
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 50.00 | Precision: 0.5000 | Recall Score: 0.4998 | F1-Score: 0.4995 | Loss: 1.992212
-EARLY STOP COUNTER (71/80)
-[0:00:01.098445][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 165 Finished
--------------------------------------------
-[Trial 18] Epoch 166:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 90.72 | Precision: 0.9072 | Recall Score: 0.9072 | F1-Score: 0.9079 | Loss: 0.789595
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 25.80 | Precision: 0.2580 | Recall Score: 0.2577 | F1-Score: 0.1903 | Loss: 2.108423
-EARLY STOP COUNTER (72/80)
-[0:00:01.090558][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 166 Finished
--------------------------------------------
-[Trial 18] Epoch 167:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 90.07 | Precision: 0.9007 | Recall Score: 0.9007 | F1-Score: 0.9012 | Loss: 0.162496
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 30.89 | Precision: 0.3089 | Recall Score: 0.3085 | F1-Score: 0.2342 | Loss: 2.326516
-EARLY STOP COUNTER (73/80)
-[0:00:01.084472][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 167 Finished
--------------------------------------------
-[Trial 18] Epoch 168:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 91.28 | Precision: 0.9128 | Recall Score: 0.9128 | F1-Score: 0.9134 | Loss: 1.982113
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 29.21 | Precision: 0.2921 | Recall Score: 0.2918 | F1-Score: 0.2071 | Loss: 2.415512
-EARLY STOP COUNTER (74/80)
-[0:00:01.078430][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 168 Finished
--------------------------------------------
-[Trial 18] Epoch 169:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 91.30 | Precision: 0.9130 | Recall Score: 0.9130 | F1-Score: 0.9137 | Loss: 0.424693
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 28.06 | Precision: 0.2806 | Recall Score: 0.2802 | F1-Score: 0.1832 | Loss: 2.835180
-EARLY STOP COUNTER (75/80)
-[0:00:01.095168][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 169 Finished
--------------------------------------------
-[Trial 18] Epoch 170:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 91.58 | Precision: 0.9158 | Recall Score: 0.9158 | F1-Score: 0.9162 | Loss: 0.259151
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 30.24 | Precision: 0.3024 | Recall Score: 0.3021 | F1-Score: 0.2289 | Loss: 2.973578
-EARLY STOP COUNTER (76/80)
-[0:00:01.097059][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 170 Finished
--------------------------------------------
-[Trial 18] Epoch 171:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
-[0:00:01] TRAIN      SET  | Acc: 92.54 | Precision: 0.9254 | Recall Score: 0.7403 | F1-Score: 0.7407 | Loss: 0.540806
-VALIDATION Batches:   0%|          | 0/13 [00:00<?, ?it/s]
-[0:00:00] VALIDATION SET  | Acc: 31.21 | Precision: 0.3121 | Recall Score: 0.3117 | F1-Score: 0.2323 | Loss: 2.665746
-EARLY STOP COUNTER (76/80)
-[0:00:01.097074][Best Epoch: 24 (val_loss: 0.7271) (val_f1: 0.5076)] Epoch 171 Finished
--------------------------------------------
-[Trial 18] Epoch 172:
-Training Batches:   0%|          | 0/98 [00:00<?, ?it/s]
+[Trial 0] Epoch 41:
+Training Batches:   0%|          | 0/168 [00:00<?, ?it/s]
