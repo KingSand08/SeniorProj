@@ -26,8 +26,7 @@ class LabResult:
         self.db_name = db_name
         self.study_name = study_name
         self.print_name = print_name
-        if db_path:
-            self.db_path = db_path
+        self.db_path = db_path
     
     def __str__(self):
         return f"LabResult: (db_name='{self.db_name}', study_name='{self.study_name}', print_name='{self.print_name}')"
@@ -272,8 +271,7 @@ class ToneAIOptunaTest:
             self._stop_patience = stop_patience
         else:
             self._stop_patience = None
-        if grad_clip_norm:
-            self._grad_clip_norm = grad_clip_norm
+        self._grad_clip_norm = grad_clip_norm
     
     def set_epoch_n(self, epochs: int):
         """Set the new number of epochs that will be used per trial."""
@@ -389,14 +387,14 @@ class ToneAIOptunaTest:
             grad_clip_norm = self._grad_clip_norm
         )
 
-        print("+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-")
-        print_confusion_matrix(summary['test']['cm'], EMOTION_LABELS)
+        # print("+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-")
+        # print_confusion_matrix(summary['test']['cm'], EMOTION_LABELS)
         cm = summary["test"]["cm"]
 
         # make JSON-serializable
         if hasattr(cm, "detach"):
             cm = cm.detach().cpu().numpy()
-        print("+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-")
+        # print("+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-")
         print("===================================================================================================")
         
         trial.set_user_attr("test_cm", cm.astype(int).tolist())
