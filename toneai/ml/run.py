@@ -34,6 +34,17 @@ def preprocess(type: Literal['emotion', 'emo', 'e', 'intensity', 'inten' , 'i', 
     return cnn_emotest, fnn_emotest, rnn_emotest, gru_emotest, lstm_emotest, attention_emotest, yamnet_emotest
 
 def test_run(model_test: ToneAIOptunaTest, en: int, pn: int, tn: int):
+    width = shutil.get_terminal_size(fallback=(140, 1)).columns
+    
+    print('^' * width)
+    print(f"  Model:        {model_test._model_type.__name__}")
+    print(f"  Study:        {model_test.e_study_name}")
+    print(f"  Epochs:       {en}  |  Patience: {pn}  |  Trials: {tn}  |  Batch Size: {model_test.tdata.batch_size}")
+    print('V' * width)
+    
+    model_test.set_epoch_n(en)
+    model_test.set_patience_n(pn)
+    model_test.start_emo_testing(trial_n=tn)
     model_test.set_epoch_n(en)
     model_test.set_patience_n(pn)
     model_test.start_emo_testing(trial_n = tn)
