@@ -15,4 +15,4 @@ cnn_stats = OptunaStats(OPTUNA_DB_DIR , [
 ])
 
 # cnn_stats.print_all(title="All CNN Test Scores")
-cnn_stats.print_all(title="CNN Max Scores", max=True)
+cnn_stats.print_all(title="CNN Max Scores", mode="max")

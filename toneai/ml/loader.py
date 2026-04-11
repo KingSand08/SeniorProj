@@ -1,10 +1,11 @@
 import os
 from pathlib import Path
+import sys
 import time
 from datetime import timedelta
 from typing import Literal
 
-from tqdm.notebook import tqdm
+from tqdm.auto import tqdm
 import torch as pt
 import torchaudio as ta
 from torchsummary import summary
@@ -100,7 +101,7 @@ def load_data(type: Literal['emotion', 'emo', 'e', 'intensity', 'inten' , 'i', '
         )
 
         start_time = time.time()
-        for data in tqdm(emotion_loader, desc=f"[Uncached][Emotion Model] Loading Data... ", leave=False):
+        for data in tqdm(emotion_loader, desc=f"[Uncached][Emotion Model] Loading Data... ", leave=False, file=sys.stderr):
             pass
         end_time = time.time()
         duration = timedelta(seconds=end_time - start_time)
@@ -168,7 +169,7 @@ def load_data(type: Literal['emotion', 'emo', 'e', 'intensity', 'inten' , 'i', '
         n_val = len(emotion_val_dataloader.dataset)
         n_test = len(emotion_test_dataloader.dataset)
 
-        for data in tqdm(emotion_train_dataloader, desc=f"[Cached][Emotion Model][TRAINING SET] Loading Data... ", leave=False):
+        for data in tqdm(emotion_train_dataloader, desc=f"[Cached][Emotion Model][TRAINING SET] Loading Data... ", leave=False, file=sys.stderr):
             pass
         end_time = time.time()
         duration = timedelta(seconds=end_time - start_time)
@@ -176,7 +177,7 @@ def load_data(type: Literal['emotion', 'emo', 'e', 'intensity', 'inten' , 'i', '
 
         # Test Validation Set
         start_time = time.time()
-        for data in tqdm(emotion_val_dataloader, desc=f"[Cached][Emotion Model][VALIDATION SET] Loading Data... ", leave=False):
+        for data in tqdm(emotion_val_dataloader, desc=f"[Cached][Emotion Model][VALIDATION SET] Loading Data... ", leave=False, file=sys.stderr):
             pass
         end_time = time.time()
         duration = timedelta(seconds=end_time - start_time)
@@ -184,7 +185,7 @@ def load_data(type: Literal['emotion', 'emo', 'e', 'intensity', 'inten' , 'i', '
 
         # Test Test Set
         start_time = time.time()
-        for data in tqdm(emotion_test_dataloader, desc=f"[Cached][Emotion Model][TEST SET] Loading Data... ", leave=False):
+        for data in tqdm(emotion_test_dataloader, desc=f"[Cached][Emotion Model][TEST SET] Loading Data... ", leave=False, file=sys.stderr):
             pass
         end_time = time.time()
         duration = timedelta(seconds=end_time - start_time)
@@ -215,7 +216,7 @@ def load_data(type: Literal['emotion', 'emo', 'e', 'intensity', 'inten' , 'i', '
         )
 
         start_time = time.time()
-        for data in tqdm(intensity_loader, desc=f"[Uncached][Intensity Model] Loading Data... ", leave=False):
+        for data in tqdm(intensity_loader, desc=f"[Uncached][Intensity Model] Loading Data... ", leave=False, file=sys.stderr):
             pass
         end_time = time.time()
         duration = timedelta(seconds=end_time - start_time)
@@ -283,7 +284,7 @@ def load_data(type: Literal['emotion', 'emo', 'e', 'intensity', 'inten' , 'i', '
         n_val = len(intensity_val_dataloader.dataset)
         n_test = len(intensity_test_dataloader.dataset)
 
-        for data in tqdm(intensity_train_dataloader, desc=f"[Cached][Intensity Model][TRAINING SET] Loading Data... ", leave=False):
+        for data in tqdm(intensity_train_dataloader, desc=f"[Cached][Intensity Model][TRAINING SET] Loading Data... ", leave=False, file=sys.stderr):
             pass
         end_time = time.time()
         duration = timedelta(seconds=end_time - start_time)
@@ -291,7 +292,7 @@ def load_data(type: Literal['emotion', 'emo', 'e', 'intensity', 'inten' , 'i', '
 
         # Test Validation Set
         start_time = time.time()
-        for data in tqdm(intensity_val_dataloader, desc=f"[Cached][Intensity Model][VALIDATION SET] Loading Data... ", leave=False):
+        for data in tqdm(intensity_val_dataloader, desc=f"[Cached][Intensity Model][VALIDATION SET] Loading Data... ", leave=False, file=sys.stderr):
             pass
         end_time = time.time()
         duration = timedelta(seconds=end_time - start_time)
@@ -299,7 +300,7 @@ def load_data(type: Literal['emotion', 'emo', 'e', 'intensity', 'inten' , 'i', '
 
         # Test Test Set
         start_time = time.time()
-        for data in tqdm(intensity_test_dataloader, desc=f"[Cached][Intensity Model][TEST SET] Loading Data... ", leave=False):
+        for data in tqdm(intensity_test_dataloader, desc=f"[Cached][Intensity Model][TEST SET] Loading Data... ", leave=False, file=sys.stderr):
             pass
         end_time = time.time()
         duration = timedelta(seconds=end_time - start_time)

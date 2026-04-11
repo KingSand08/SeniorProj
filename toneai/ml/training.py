@@ -1,11 +1,46 @@
+import sys
 import math
 import time
 from datetime import timedelta, datetime
 from typing import Literal
 import optuna
 import torch as pt
-from tqdm.notebook import tqdm
+from tqdm.auto import tqdm
 from toneai.ml.metrics import ToneAIMetrics
+
+class ToneAITrainingResults():
+    def __init__(self, trial_input: dict, best_train_metrics: dict | None, best_val_metrics: dict | None, test_metrics: dict | None, best_model_state_dict: dict | None, fin_epoch: int, model = None):
+        self._trial_input = trial_input
+        self._best_train_metrics = best_train_metrics
+        self._best_val_metrics = best_val_metrics
+        self._test_metrics = test_metrics
+        self._best_model_state_dict = best_model_state_dict
+        self._fin_epoch = fin_epoch
+        if model != None:
+            self._model = model
+        else:
+            self._model = None 
+    
+    def get_trial_input(self):
+        return self._trial_input
+    
+    def get_best_train_metrics(self):
+        return self._best_train_metrics
+    
+    def get_best_val_metrics(self):
+        return self._best_val_metrics
+        
+    def get_test_metrics(self):
+        return self._test_metrics
+    
+    def get_best_model_state_dict(self):
+        return self._best_model_state_dict
+    
+    def get_fin_epoch(self):
+        return self._fin_epoch
+    
+    def get_model(self):
+        return self._model
 
 
 def train_header(dataloader_train: pt.utils.data.DataLoader, dataloader_val: pt.utils.data.DataLoader, dataloader_test: pt.utils.data.DataLoader, early_stop_patience: int = 4, early_stop_min_delta: float = 0.0, run_config: dict = None):
@@ -151,9 +186,10 @@ def train(
     early_stop_patience: int = 4, 
     early_stop_min_delta: float = 0.0, 
     hard_early_stop: bool = True,
-    hard_early_stop_loss_lim: float = 50,
-    hard_early_stop_epoch_lim: int = 15,
+    hard_early_stop_loss_lim: float = 2.1,
+    hard_early_stop_epoch_lim: int = 4,
     grad_clip_norm: float = None,
+    return_model: bool = False,
 ) -> dict:
     """Tone AI PyTorch Training Function (Train + Evaluate)
     
@@ -216,7 +252,7 @@ def train(
         scheduler = _get_warmup_scheduler(optimizer, warmup_epochs = 5)
     
     # Training Sequence
-    for cur_epoch in tqdm(range(epochs), desc="Epoch Progress", leave=False):
+    for cur_epoch in tqdm(range(epochs), desc="Epoch Progress", leave=False, file=sys.stderr):
         epoch_start_time = time.time()
         if trial_num != -1:
             print(f"[Trial {trial_num}] Epoch {cur_epoch+1}:")
@@ -290,4 +326,61 @@ def train(
     
     print(f"[{timedelta(seconds=time.time() - training_start_time)}] Finished Training")
     
-    return {"train": best_train_metrics, "validation": best_val_metrics, "test": test_metrics, "state": best_model_state_dict, "fin_epoch": best_epoch}
+    if return_model:
+        return ToneAITrainingResults(
+            {    
+                "device": device, 
+                "dataloader_train": dataloader_train, 
+                "dataloader_val": dataloader_val, 
+                "dataloader_test": dataloader_test,
+                "loss_fn": loss_fn, 
+                "optimizer": optimizer, 
+                "epochs": epochs, 
+                "metric_loader": metric_loader,
+                "batch_size": batch_size,
+                "prof": prof, 
+                "trial_num": trial_num, 
+                "early_stop": early_stop,
+                "early_stop_patience": early_stop_patience, 
+                "early_stop_min_delta": early_stop_min_delta, 
+                "hard_early_stop": hard_early_stop,
+                "hard_early_stop_loss_lim": hard_early_stop_loss_lim,
+                "hard_early_stop_epoch_lim": hard_early_stop_epoch_lim,
+                "grad_clip_norm": grad_clip_norm,
+            },
+            best_train_metrics,
+            best_val_metrics, 
+            test_metrics, 
+            best_model_state_dict, 
+            best_epoch,
+            model
+        )
+    else:
+        return ToneAITrainingResults(
+            {    
+                "device": device, 
+                "dataloader_train": dataloader_train, 
+                "dataloader_val": dataloader_val, 
+                "dataloader_test": dataloader_test,
+                "loss_fn": loss_fn, 
+                "optimizer": optimizer, 
+                "epochs": epochs, 
+                "metric_loader": metric_loader,
+                "batch_size": batch_size,
+                "prof": prof, 
+                "trial_num": trial_num, 
+                "early_stop": early_stop,
+                "early_stop_patience": early_stop_patience, 
+                "early_stop_min_delta": early_stop_min_delta, 
+                "hard_early_stop": hard_early_stop,
+                "hard_early_stop_loss_lim": hard_early_stop_loss_lim,
+                "hard_early_stop_epoch_lim": hard_early_stop_epoch_lim,
+                "grad_clip_norm": grad_clip_norm,
+            },
+            best_train_metrics,
+            best_val_metrics, 
+            test_metrics, 
+            best_model_state_dict, 
+            best_epoch,
+            model
+        )

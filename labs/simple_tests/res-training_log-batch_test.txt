@@ -1,0 +1,580 @@
+ TITLE: SIMPLE BATCH 128 RESULTS MAX SCORES ========================================================
+ Test Name: CNN N=1 B=128 Results:                                                                  
+[Trial 31] MAX F1 SCORE     
+Loss:   1.5615,        F1-Score:   0.4178,
+Accuracy:   0.4520,        
+Percision:   0.4520,        
+Recall:   0.4162,        
+AUROC:   0.8212,
+----------------------------------------------------------------------------------------------------
+ Test Name: FNN N=1 B=128 Results:                                                                  
+[Trial  3] MAX F1 SCORE     
+Loss:   2.0888,        F1-Score:   0.1971,
+Accuracy:   0.2696,        
+Percision:   0.2696,        
+Recall:   0.2189,        
+AUROC:   0.6482,
+----------------------------------------------------------------------------------------------------
+ Test Name: RNN N=1 B=128 Results:                                                                  
+[Trial 15] MAX F1 SCORE     
+Loss:   2.0590,        F1-Score:   0.1419,
+Accuracy:   0.2663,        
+Percision:   0.2663,        
+Recall:   0.2089,        
+AUROC:   0.6781,
+----------------------------------------------------------------------------------------------------
+ Test Name: GRU N=1 B=128 Results:                                                                  
+[Trial  9] MAX F1 SCORE     
+Loss:   1.6645,        F1-Score:   0.3894,
+Accuracy:   0.4212,        
+Percision:   0.4212,        
+Recall:   0.3913,        
+AUROC:   0.8058,
+----------------------------------------------------------------------------------------------------
+ Test Name: LSTM N=1 B=128 Results:                                                                 
+[Trial  6] MAX F1 SCORE     
+Loss:   1.7889,        F1-Score:   0.3894,
+Accuracy:   0.4230,        
+Percision:   0.4230,        
+Recall:   0.3858,        
+AUROC:   0.8097,
+----------------------------------------------------------------------------------------------------
+ Test Name: Attention N=1 B=128 Results:                                                            
+[Trial 11] MAX F1 SCORE     
+Loss:   1.6766,        F1-Score:   0.3234,
+Accuracy:   0.3727,        
+Percision:   0.3727,        
+Recall:   0.3203,        
+AUROC:   0.7676,
+----------------------------------------------------------------------------------------------------
+ Test Name: YamNet N=1 B=128 Results:                                                               
+[Trial 12] MAX F1 SCORE     
+Loss:   2.2051,        F1-Score:   0.0368,
+Accuracy:   0.1987,        
+Percision:   0.1987,        
+Recall:   0.1111,        
+AUROC:   0.5000,
+====================================================================================================
+
+ TITLE: SIMPLE BATCH 75 RESULTS MAX SCORES =========================================================
+ Test Name: CNN N=1 B=75 Results:                                                                   
+[Trial  3] MAX F1 SCORE     
+Loss:   1.5909,        F1-Score:   0.4247,
+Accuracy:   0.4529,        
+Percision:   0.4529,        
+Recall:   0.4142,        
+AUROC:   0.8210,
+----------------------------------------------------------------------------------------------------
+ Test Name: FNN N=1 B=75 Results:                                                                   
+[Trial  3] MAX F1 SCORE     
+Loss:   2.0907,        F1-Score:   0.1736,
+Accuracy:   0.2803,        
+Percision:   0.2803,        
+Recall:   0.2025,        
+AUROC:   0.6620,
+----------------------------------------------------------------------------------------------------
+ Test Name: RNN N=1 B=75 Results:                                                                   
+[Trial 13] MAX F1 SCORE     
+Loss:   2.1403,        F1-Score:   0.2100,
+Accuracy:   0.2668,        
+Percision:   0.2668,        
+Recall:   0.2387,        
+AUROC:   0.6873,
+----------------------------------------------------------------------------------------------------
+ Test Name: GRU N=1 B=75 Results:                                                                   
+[Trial  9] MAX F1 SCORE     
+Loss:   1.7587,        F1-Score:   0.3821,
+Accuracy:   0.4095,        
+Percision:   0.4095,        
+Recall:   0.3759,        
+AUROC:   0.8086,
+----------------------------------------------------------------------------------------------------
+ Test Name: LSTM N=1 B=75 Results:                                                                  
+[Trial  5] MAX F1 SCORE     
+Loss:   1.8113,        F1-Score:   0.3983,
+Accuracy:   0.4333,        
+Percision:   0.4333,        
+Recall:   0.3976,        
+AUROC:   0.8152,
+----------------------------------------------------------------------------------------------------
+ Test Name: Attention N=1 B=75 Results:                                                             
+[Trial 11] MAX F1 SCORE     
+Loss:   1.6756,        F1-Score:   0.3356,
+Accuracy:   0.3736,        
+Percision:   0.3736,        
+Recall:   0.3309,        
+AUROC:   0.7657,
+----------------------------------------------------------------------------------------------------
+ Test Name: YamNet N=1 B=75 Results:                                                                
+[Trial 11] MAX F1 SCORE     
+Loss:   2.2313,        F1-Score:   0.0368,
+Accuracy:   0.1987,        
+Percision:   0.1987,        
+Recall:   0.1111,        
+AUROC:   0.5000,
+====================================================================================================
+
+ TITLE: SIMPLE BATCH 50 RESULTS MAX SCORES =========================================================
+ Test Name: CNN N=1 B=50 Results:                                                                   
+[Trial  3] MAX F1 SCORE     
+Loss:   1.6159,        F1-Score:   0.4203,
+Accuracy:   0.4468,        
+Percision:   0.4468,        
+Recall:   0.4389,        
+AUROC:   0.8255,
+----------------------------------------------------------------------------------------------------
+ Test Name: FNN N=1 B=50 Results:                                                                   
+[Trial 17] MAX F1 SCORE     
+Loss:   2.5398,        F1-Score:   0.2698,
+Accuracy:   0.3270,        
+Percision:   0.3270,        
+Recall:   0.2594,        
+AUROC:   0.6891,
+----------------------------------------------------------------------------------------------------
+ Test Name: RNN N=1 B=50 Results:                                                                   
+[Trial 18] MAX F1 SCORE     
+Loss:   1.9908,        F1-Score:   0.2124,
+Accuracy:   0.3050,        
+Percision:   0.3050,        
+Recall:   0.2457,        
+AUROC:   0.7135,
+----------------------------------------------------------------------------------------------------
+ Test Name: GRU N=1 B=50 Results:                                                                   
+[Trial 12] MAX F1 SCORE     
+Loss:   1.7872,        F1-Score:   0.3821,
+Accuracy:   0.4128,        
+Percision:   0.4128,        
+Recall:   0.3755,        
+AUROC:   0.8097,
+----------------------------------------------------------------------------------------------------
+ Test Name: LSTM N=1 B=50 Results:                                                                  
+[Trial 18] MAX F1 SCORE     
+Loss:   1.5532,        F1-Score:   0.3903,
+Accuracy:   0.4193,        
+Percision:   0.4193,        
+Recall:   0.3850,        
+AUROC:   0.8045,
+----------------------------------------------------------------------------------------------------
+ Test Name: Attention N=1 B=50 Results:                                                             
+[Trial 11] MAX F1 SCORE     
+Loss:   1.6397,        F1-Score:   0.3247,
+Accuracy:   0.3666,        
+Percision:   0.3666,        
+Recall:   0.3209,        
+AUROC:   0.7652,
+----------------------------------------------------------------------------------------------------
+ Test Name: YamNet N=1 B=50 Results:                                                                
+[Trial 14] MAX F1 SCORE     
+Loss:   2.2325,        F1-Score:   0.0368,
+Accuracy:   0.1987,        
+Percision:   0.1987,        
+Recall:   0.1111,        
+AUROC:   0.5000,
+====================================================================================================
+
+ TITLE: SIMPLE BATCH 25 RESULTS MAX SCORES =========================================================
+ Test Name: CNN N=1 B=25 Results:                                                                   
+[Trial  4] MAX F1 SCORE     
+Loss:   1.6285,        F1-Score:   0.3419,
+Accuracy:   0.3792,        
+Percision:   0.3792,        
+Recall:   0.3556,        
+AUROC:   0.7830,
+----------------------------------------------------------------------------------------------------
+ Test Name: FNN N=1 B=25 Results:                                                                   
+[Trial 12] MAX F1 SCORE     
+Loss:   1.9554,        F1-Score:   0.2437,
+Accuracy:   0.3041,        
+Percision:   0.3041,        
+Recall:   0.2377,        
+AUROC:   0.6789,
+----------------------------------------------------------------------------------------------------
+ Test Name: RNN N=1 B=25 Results:                                                                   
+[Trial 14] MAX F1 SCORE     
+Loss:   2.3630,        F1-Score:   0.1322,
+Accuracy:   0.2453,        
+Percision:   0.2453,        
+Recall:   0.1746,        
+AUROC:   0.6519,
+----------------------------------------------------------------------------------------------------
+ Test Name: GRU N=1 B=25 Results:                                                                   
+[Trial 13] MAX F1 SCORE     
+Loss:   1.5062,        F1-Score:   0.3858,
+Accuracy:   0.4090,        
+Percision:   0.4090,        
+Recall:   0.3846,        
+AUROC:   0.8102,
+----------------------------------------------------------------------------------------------------
+ Test Name: LSTM N=1 B=25 Results:                                                                  
+[Trial  5] MAX F1 SCORE     
+Loss:   2.0330,        F1-Score:   0.3913,
+Accuracy:   0.4216,        
+Percision:   0.4216,        
+Recall:   0.3848,        
+AUROC:   0.7917,
+----------------------------------------------------------------------------------------------------
+ Test Name: Attention N=1 B=25 Results:                                                             
+[Trial 14] MAX F1 SCORE     
+Loss:   1.8115,        F1-Score:   0.3141,
+Accuracy:   0.3680,        
+Percision:   0.3680,        
+Recall:   0.3111,        
+AUROC:   0.7702,
+----------------------------------------------------------------------------------------------------
+ Test Name: YamNet N=1 B=25 Results:                                                                
+[Trial 17] MAX F1 SCORE     
+Loss:   2.2357,        F1-Score:   0.0368,
+Accuracy:   0.1987,        
+Percision:   0.1987,        
+Recall:   0.1111,        
+AUROC:   0.5000,
+====================================================================================================
+
+ TITLE: SIMPLE BATCH 1 RESULTS MAX SCORES ==========================================================
+ Test Name: CNN N=1 B=1 Results:                                                                    
+[Trial  6] MAX F1 SCORE     
+Loss:   2.4806,        F1-Score:   0.1271,
+Accuracy:   0.2360,        
+Percision:   0.2360,        
+Recall:   0.1674,        
+AUROC:   0.6595,
+----------------------------------------------------------------------------------------------------
+ Test Name: FNN N=1 B=1 Results:                                                                    
+[Trial  2] MAX F1 SCORE     
+Loss:   2.8216,        F1-Score:   0.2997,
+Accuracy:   0.3396,        
+Percision:   0.3396,        
+Recall:   0.2930,        
+AUROC:   0.6727,
+----------------------------------------------------------------------------------------------------
+ Test Name: RNN N=1 B=1 Results:                                                                    
+[Trial  2] MAX F1 SCORE     
+Loss:   2.2946,        F1-Score:   0.0809,
+Accuracy:   0.2472,        
+Percision:   0.2472,        
+Recall:   0.1490,        
+AUROC:   0.6409,
+----------------------------------------------------------------------------------------------------
+ Test Name: GRU N=1 B=1 Results:                                                                    
+[Trial 11] MAX F1 SCORE     
+Loss:   1.9735,        F1-Score:   0.3482,
+Accuracy:   0.3895,        
+Percision:   0.3895,        
+Recall:   0.3520,        
+AUROC:   0.7850,
+----------------------------------------------------------------------------------------------------
+ Test Name: LSTM N=1 B=1 Results:                                                                   
+[Trial 18] MAX F1 SCORE     
+Loss:   2.3355,        F1-Score:   0.3669,
+Accuracy:   0.3829,        
+Percision:   0.3829,        
+Recall:   0.3622,        
+AUROC:   0.7822,
+----------------------------------------------------------------------------------------------------
+ Test Name: Attention N=1 B=1 Results:                                                              
+[Trial 17] MAX F1 SCORE     
+Loss:   1.7862,        F1-Score:   0.3257,
+Accuracy:   0.3699,        
+Percision:   0.3699,        
+Recall:   0.3277,        
+AUROC:   0.7683,
+----------------------------------------------------------------------------------------------------
+ Test Name: YamNet N=1 B=1 Results:                                                                 
+[Trial 10] MAX F1 SCORE     
+Loss:   1.8916,        F1-Score:   0.0368,
+Accuracy:   0.1987,        
+Percision:   0.1987,        
+Recall:   0.1111,        
+AUROC:   0.5000,
+====================================================================================================
+
+ TITLE: SIMPLE BATCH 128 RESULTS TRIAL EVALS =======================================================
+ Test Name: CNN N=1 B=128 Results:                                                                  
+Number of Trials:                38
+Number of Trials with F1 > 0.3:  37 |  97%
+Number of Trials with F1 > 0.4:   9 |  24%
+Number of Trials with F1 > 0.6:   0 |   0%
+Number of Trials with F1 > 0.8:   0 |   0%
+Number of Trials with F1 > 0.9:   0 |   0%
+----------------------------------------------------------------------------------------------------
+ Test Name: FNN N=1 B=128 Results:                                                                  
+Number of Trials:                20
+Number of Trials with F1 > 0.3:   0 |   0%
+Number of Trials with F1 > 0.4:   0 |   0%
+Number of Trials with F1 > 0.6:   0 |   0%
+Number of Trials with F1 > 0.8:   0 |   0%
+Number of Trials with F1 > 0.9:   0 |   0%
+----------------------------------------------------------------------------------------------------
+ Test Name: RNN N=1 B=128 Results:                                                                  
+Number of Trials:                10
+Number of Trials with F1 > 0.3:   0 |   0%
+Number of Trials with F1 > 0.4:   0 |   0%
+Number of Trials with F1 > 0.6:   0 |   0%
+Number of Trials with F1 > 0.8:   0 |   0%
+Number of Trials with F1 > 0.9:   0 |   0%
+----------------------------------------------------------------------------------------------------
+ Test Name: GRU N=1 B=128 Results:                                                                  
+Number of Trials:                20
+Number of Trials with F1 > 0.3:  18 |  90%
+Number of Trials with F1 > 0.4:   0 |   0%
+Number of Trials with F1 > 0.6:   0 |   0%
+Number of Trials with F1 > 0.8:   0 |   0%
+Number of Trials with F1 > 0.9:   0 |   0%
+----------------------------------------------------------------------------------------------------
+ Test Name: LSTM N=1 B=128 Results:                                                                 
+Number of Trials:                20
+Number of Trials with F1 > 0.3:  19 |  95%
+Number of Trials with F1 > 0.4:   0 |   0%
+Number of Trials with F1 > 0.6:   0 |   0%
+Number of Trials with F1 > 0.8:   0 |   0%
+Number of Trials with F1 > 0.9:   0 |   0%
+----------------------------------------------------------------------------------------------------
+ Test Name: Attention N=1 B=128 Results:                                                            
+Number of Trials:                 8
+Number of Trials with F1 > 0.3:   5 |  62%
+Number of Trials with F1 > 0.4:   0 |   0%
+Number of Trials with F1 > 0.6:   0 |   0%
+Number of Trials with F1 > 0.8:   0 |   0%
+Number of Trials with F1 > 0.9:   0 |   0%
+----------------------------------------------------------------------------------------------------
+ Test Name: YamNet N=1 B=128 Results:                                                               
+Number of Trials:                20
+Number of Trials with F1 > 0.3:   0 |   0%
+Number of Trials with F1 > 0.4:   0 |   0%
+Number of Trials with F1 > 0.6:   0 |   0%
+Number of Trials with F1 > 0.8:   0 |   0%
+Number of Trials with F1 > 0.9:   0 |   0%
+====================================================================================================
+
+ TITLE: SIMPLE BATCH 75 RESULTS TRIAL EVALS ========================================================
+ Test Name: CNN N=1 B=75 Results:                                                                   
+Number of Trials:                20
+Number of Trials with F1 > 0.3:  17 |  85%
+Number of Trials with F1 > 0.4:   5 |  25%
+Number of Trials with F1 > 0.6:   0 |   0%
+Number of Trials with F1 > 0.8:   0 |   0%
+Number of Trials with F1 > 0.9:   0 |   0%
+----------------------------------------------------------------------------------------------------
+ Test Name: FNN N=1 B=75 Results:                                                                   
+Number of Trials:                20
+Number of Trials with F1 > 0.3:   0 |   0%
+Number of Trials with F1 > 0.4:   0 |   0%
+Number of Trials with F1 > 0.6:   0 |   0%
+Number of Trials with F1 > 0.8:   0 |   0%
+Number of Trials with F1 > 0.9:   0 |   0%
+----------------------------------------------------------------------------------------------------
+ Test Name: RNN N=1 B=75 Results:                                                                   
+Number of Trials:                14
+Number of Trials with F1 > 0.3:   0 |   0%
+Number of Trials with F1 > 0.4:   0 |   0%
+Number of Trials with F1 > 0.6:   0 |   0%
+Number of Trials with F1 > 0.8:   0 |   0%
+Number of Trials with F1 > 0.9:   0 |   0%
+----------------------------------------------------------------------------------------------------
+ Test Name: GRU N=1 B=75 Results:                                                                   
+Number of Trials:                20
+Number of Trials with F1 > 0.3:  18 |  90%
+Number of Trials with F1 > 0.4:   0 |   0%
+Number of Trials with F1 > 0.6:   0 |   0%
+Number of Trials with F1 > 0.8:   0 |   0%
+Number of Trials with F1 > 0.9:   0 |   0%
+----------------------------------------------------------------------------------------------------
+ Test Name: LSTM N=1 B=75 Results:                                                                  
+Number of Trials:                20
+Number of Trials with F1 > 0.3:  19 |  95%
+Number of Trials with F1 > 0.4:   0 |   0%
+Number of Trials with F1 > 0.6:   0 |   0%
+Number of Trials with F1 > 0.8:   0 |   0%
+Number of Trials with F1 > 0.9:   0 |   0%
+----------------------------------------------------------------------------------------------------
+ Test Name: Attention N=1 B=75 Results:                                                             
+Number of Trials:                 9
+Number of Trials with F1 > 0.3:   5 |  56%
+Number of Trials with F1 > 0.4:   0 |   0%
+Number of Trials with F1 > 0.6:   0 |   0%
+Number of Trials with F1 > 0.8:   0 |   0%
+Number of Trials with F1 > 0.9:   0 |   0%
+----------------------------------------------------------------------------------------------------
+ Test Name: YamNet N=1 B=75 Results:                                                                
+Number of Trials:                20
+Number of Trials with F1 > 0.3:   0 |   0%
+Number of Trials with F1 > 0.4:   0 |   0%
+Number of Trials with F1 > 0.6:   0 |   0%
+Number of Trials with F1 > 0.8:   0 |   0%
+Number of Trials with F1 > 0.9:   0 |   0%
+====================================================================================================
+
+ TITLE: SIMPLE BATCH 50 RESULTS TRIAL EVALS ========================================================
+ Test Name: CNN N=1 B=50 Results:                                                                   
+Number of Trials:                20
+Number of Trials with F1 > 0.3:  11 |  55%
+Number of Trials with F1 > 0.4:   1 |   5%
+Number of Trials with F1 > 0.6:   0 |   0%
+Number of Trials with F1 > 0.8:   0 |   0%
+Number of Trials with F1 > 0.9:   0 |   0%
+----------------------------------------------------------------------------------------------------
+ Test Name: FNN N=1 B=50 Results:                                                                   
+Number of Trials:                20
+Number of Trials with F1 > 0.3:   0 |   0%
+Number of Trials with F1 > 0.4:   0 |   0%
+Number of Trials with F1 > 0.6:   0 |   0%
+Number of Trials with F1 > 0.8:   0 |   0%
+Number of Trials with F1 > 0.9:   0 |   0%
+----------------------------------------------------------------------------------------------------
+ Test Name: RNN N=1 B=50 Results:                                                                   
+Number of Trials:                19
+Number of Trials with F1 > 0.3:   0 |   0%
+Number of Trials with F1 > 0.4:   0 |   0%
+Number of Trials with F1 > 0.6:   0 |   0%
+Number of Trials with F1 > 0.8:   0 |   0%
+Number of Trials with F1 > 0.9:   0 |   0%
+----------------------------------------------------------------------------------------------------
+ Test Name: GRU N=1 B=50 Results:                                                                   
+Number of Trials:                20
+Number of Trials with F1 > 0.3:  16 |  80%
+Number of Trials with F1 > 0.4:   0 |   0%
+Number of Trials with F1 > 0.6:   0 |   0%
+Number of Trials with F1 > 0.8:   0 |   0%
+Number of Trials with F1 > 0.9:   0 |   0%
+----------------------------------------------------------------------------------------------------
+ Test Name: LSTM N=1 B=50 Results:                                                                  
+Number of Trials:                20
+Number of Trials with F1 > 0.3:  19 |  95%
+Number of Trials with F1 > 0.4:   0 |   0%
+Number of Trials with F1 > 0.6:   0 |   0%
+Number of Trials with F1 > 0.8:   0 |   0%
+Number of Trials with F1 > 0.9:   0 |   0%
+----------------------------------------------------------------------------------------------------
+ Test Name: Attention N=1 B=50 Results:                                                             
+Number of Trials:                 9
+Number of Trials with F1 > 0.3:   5 |  56%
+Number of Trials with F1 > 0.4:   0 |   0%
+Number of Trials with F1 > 0.6:   0 |   0%
+Number of Trials with F1 > 0.8:   0 |   0%
+Number of Trials with F1 > 0.9:   0 |   0%
+----------------------------------------------------------------------------------------------------
+ Test Name: YamNet N=1 B=50 Results:                                                                
+Number of Trials:                20
+Number of Trials with F1 > 0.3:   0 |   0%
+Number of Trials with F1 > 0.4:   0 |   0%
+Number of Trials with F1 > 0.6:   0 |   0%
+Number of Trials with F1 > 0.8:   0 |   0%
+Number of Trials with F1 > 0.9:   0 |   0%
+====================================================================================================
+
+ TITLE: SIMPLE BATCH 25 RESULTS TRIAL EVALS ========================================================
+ Test Name: CNN N=1 B=25 Results:                                                                   
+Number of Trials:                20
+Number of Trials with F1 > 0.3:   3 |  15%
+Number of Trials with F1 > 0.4:   0 |   0%
+Number of Trials with F1 > 0.6:   0 |   0%
+Number of Trials with F1 > 0.8:   0 |   0%
+Number of Trials with F1 > 0.9:   0 |   0%
+----------------------------------------------------------------------------------------------------
+ Test Name: FNN N=1 B=25 Results:                                                                   
+Number of Trials:                20
+Number of Trials with F1 > 0.3:   0 |   0%
+Number of Trials with F1 > 0.4:   0 |   0%
+Number of Trials with F1 > 0.6:   0 |   0%
+Number of Trials with F1 > 0.8:   0 |   0%
+Number of Trials with F1 > 0.9:   0 |   0%
+----------------------------------------------------------------------------------------------------
+ Test Name: RNN N=1 B=25 Results:                                                                   
+Number of Trials:                20
+Number of Trials with F1 > 0.3:   0 |   0%
+Number of Trials with F1 > 0.4:   0 |   0%
+Number of Trials with F1 > 0.6:   0 |   0%
+Number of Trials with F1 > 0.8:   0 |   0%
+Number of Trials with F1 > 0.9:   0 |   0%
+----------------------------------------------------------------------------------------------------
+ Test Name: GRU N=1 B=25 Results:                                                                   
+Number of Trials:                20
+Number of Trials with F1 > 0.3:  13 |  65%
+Number of Trials with F1 > 0.4:   0 |   0%
+Number of Trials with F1 > 0.6:   0 |   0%
+Number of Trials with F1 > 0.8:   0 |   0%
+Number of Trials with F1 > 0.9:   0 |   0%
+----------------------------------------------------------------------------------------------------
+ Test Name: LSTM N=1 B=25 Results:                                                                  
+Number of Trials:                20
+Number of Trials with F1 > 0.3:  17 |  85%
+Number of Trials with F1 > 0.4:   0 |   0%
+Number of Trials with F1 > 0.6:   0 |   0%
+Number of Trials with F1 > 0.8:   0 |   0%
+Number of Trials with F1 > 0.9:   0 |   0%
+----------------------------------------------------------------------------------------------------
+ Test Name: Attention N=1 B=25 Results:                                                             
+Number of Trials:                12
+Number of Trials with F1 > 0.3:   3 |  25%
+Number of Trials with F1 > 0.4:   0 |   0%
+Number of Trials with F1 > 0.6:   0 |   0%
+Number of Trials with F1 > 0.8:   0 |   0%
+Number of Trials with F1 > 0.9:   0 |   0%
+----------------------------------------------------------------------------------------------------
+ Test Name: YamNet N=1 B=25 Results:                                                                
+Number of Trials:                20
+Number of Trials with F1 > 0.3:   0 |   0%
+Number of Trials with F1 > 0.4:   0 |   0%
+Number of Trials with F1 > 0.6:   0 |   0%
+Number of Trials with F1 > 0.8:   0 |   0%
+Number of Trials with F1 > 0.9:   0 |   0%
+====================================================================================================
+
+ TITLE: SIMPLE BATCH 1 RESULTS TRIAL EVALS =========================================================
+ Test Name: CNN N=1 B=1 Results:                                                                    
+Number of Trials:                20
+Number of Trials with F1 > 0.3:   0 |   0%
+Number of Trials with F1 > 0.4:   0 |   0%
+Number of Trials with F1 > 0.6:   0 |   0%
+Number of Trials with F1 > 0.8:   0 |   0%
+Number of Trials with F1 > 0.9:   0 |   0%
+----------------------------------------------------------------------------------------------------
+ Test Name: FNN N=1 B=1 Results:                                                                    
+Number of Trials:                20
+Number of Trials with F1 > 0.3:   0 |   0%
+Number of Trials with F1 > 0.4:   0 |   0%
+Number of Trials with F1 > 0.6:   0 |   0%
+Number of Trials with F1 > 0.8:   0 |   0%
+Number of Trials with F1 > 0.9:   0 |   0%
+----------------------------------------------------------------------------------------------------
+ Test Name: RNN N=1 B=1 Results:                                                                    
+Number of Trials:                20
+Number of Trials with F1 > 0.3:   0 |   0%
+Number of Trials with F1 > 0.4:   0 |   0%
+Number of Trials with F1 > 0.6:   0 |   0%
+Number of Trials with F1 > 0.8:   0 |   0%
+Number of Trials with F1 > 0.9:   0 |   0%
+----------------------------------------------------------------------------------------------------
+ Test Name: GRU N=1 B=1 Results:                                                                    
+Number of Trials:                20
+Number of Trials with F1 > 0.3:   7 |  35%
+Number of Trials with F1 > 0.4:   0 |   0%
+Number of Trials with F1 > 0.6:   0 |   0%
+Number of Trials with F1 > 0.8:   0 |   0%
+Number of Trials with F1 > 0.9:   0 |   0%
+----------------------------------------------------------------------------------------------------
+ Test Name: LSTM N=1 B=1 Results:                                                                   
+Number of Trials:                20
+Number of Trials with F1 > 0.3:  10 |  50%
+Number of Trials with F1 > 0.4:   0 |   0%
+Number of Trials with F1 > 0.6:   0 |   0%
+Number of Trials with F1 > 0.8:   0 |   0%
+Number of Trials with F1 > 0.9:   0 |   0%
+----------------------------------------------------------------------------------------------------
+ Test Name: Attention N=1 B=1 Results:                                                              
+Number of Trials:                19
+Number of Trials with F1 > 0.3:   7 |  37%
+Number of Trials with F1 > 0.4:   0 |   0%
+Number of Trials with F1 > 0.6:   0 |   0%
+Number of Trials with F1 > 0.8:   0 |   0%
+Number of Trials with F1 > 0.9:   0 |   0%
+----------------------------------------------------------------------------------------------------
+ Test Name: YamNet N=1 B=1 Results:                                                                 
+Number of Trials:                20
+Number of Trials with F1 > 0.3:   0 |   0%
+Number of Trials with F1 > 0.4:   0 |   0%
+Number of Trials with F1 > 0.6:   0 |   0%
+Number of Trials with F1 > 0.8:   0 |   0%
+Number of Trials with F1 > 0.9:   0 |   0%
+====================================================================================================
+

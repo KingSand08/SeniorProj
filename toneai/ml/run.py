@@ -3,35 +3,38 @@ import shutil
 from typing import Literal
 from itertools import combinations
 from tqdm.auto import tqdm
+import torch as pt
 
 from toneai.ml.testing import ToneAIOptunaTest
 import toneai.ml.models as tmodels
 from toneai.ml.loader import load_data, ToneAIDataManger
-from toneai_config import CODES, EMOTION_LABELS, MIN_EMOTIONS
+from toneai.ml.training import ToneAITrainingResults, train, train_header
+from toneai_config import CODES, EMOTION_LABELS, INTENSITY_LABELS, MIN_EMOTIONS
 
 
 ROOT_DIR = Path(__file__).resolve().parent.parent.parent
 
-def test_gen(dir_name: str, db_name: str, model: tmodels, n_batch_size:int, pdata: ToneAIDataManger, custom_test_name: str = None):
-    if custom_test_name:
-        return ToneAIOptunaTest(ROOT_DIR / "labs" / dir_name / "stats" / db_name, f"n1_b{n_batch_size}_{custom_test_name}", pdata, model)
+def test_gen(dir_name: str, db_name: str, model: tmodels, n_batch_size:int, pdata: ToneAIDataManger, custom_study_name: str = None):
+    if custom_study_name:
+        return ToneAIOptunaTest(ROOT_DIR / "labs" / dir_name / "stats" / db_name, f"n1_b{n_batch_size}_{custom_study_name}", pdata, model)
     else:
         return ToneAIOptunaTest(ROOT_DIR / "labs" / dir_name / "stats" / db_name, f"n1_b{n_batch_size}", pdata, model)
 
-def preprocess(type: Literal['emotion', 'emo', 'e', 'intensity', 'inten' , 'i', 'both', 'b'], n_batch_size: int, db_path: Path, db_name: str, treaded_status: bool):
+def multi_preprocess(test_type: Literal['emotion', 'emo', 'e', 'intensity', 'inten' , 'i', 'both', 'b'], n_batch_size: int, db_path: Path, db_name: str, threaded_status: bool):
     # Load Dataset at set batch size
-    pdata = load_data(type, db_path, enable_threads = treaded_status, batch_size = n_batch_size)
+    pdata = load_data(test_type, db_path, enable_threads = threaded_status, batch_size = n_batch_size)
     
     # Create ToneAI Optuna Test Classes Per Model
-    cnn_emotest = test_gen("CNN", db_name, tmodels.CNNNetwork, n_batch_size, pdata)
-    fnn_emotest = test_gen("FNN", db_name, tmodels.FNNModel, n_batch_size, pdata)
-    rnn_emotest = test_gen("RNN", db_name, tmodels.RNNModel, n_batch_size, pdata)
-    gru_emotest = test_gen("GRU", db_name, tmodels.GRUModel, n_batch_size, pdata)
-    lstm_emotest = test_gen("LSTM", db_name, tmodels.LSTMModel, n_batch_size, pdata)
-    attention_emotest = test_gen("Attention", db_name, tmodels.AttentionModel, n_batch_size, pdata)
-    yamnet_emotest = test_gen("YamNet", db_name, tmodels.YamNetHeadModel, n_batch_size, pdata)
+    cnn_test = test_gen("CNN", db_name, tmodels.CNNNetwork, n_batch_size, pdata)
+    fnn_test = test_gen("FNN", db_name, tmodels.FNNModel, n_batch_size, pdata)
+    rnn_test = test_gen("RNN", db_name, tmodels.RNNModel, n_batch_size, pdata)
+    gru_test = test_gen("GRU", db_name, tmodels.GRUModel, n_batch_size, pdata)
+    lstm_test = test_gen("LSTM", db_name, tmodels.LSTMModel, n_batch_size, pdata)
+    attention_test = test_gen("Attention", db_name, tmodels.AttentionModel, n_batch_size, pdata)
+    yamnet_test = test_gen("YamNet", db_name, tmodels.YamNetHeadModel, n_batch_size, pdata)
     
-    return cnn_emotest, fnn_emotest, rnn_emotest, gru_emotest, lstm_emotest, attention_emotest, yamnet_emotest
+    return cnn_test, fnn_test, rnn_test, gru_test, lstm_test, attention_test, yamnet_test
+
 
 def test_run(model_test: ToneAIOptunaTest, en: int, pn: int, tn: int):
     width = shutil.get_terminal_size(fallback=(140, 1)).columns
@@ -45,11 +48,9 @@ def test_run(model_test: ToneAIOptunaTest, en: int, pn: int, tn: int):
     model_test.set_epoch_n(en)
     model_test.set_patience_n(pn)
     model_test.start_emo_testing(trial_n=tn)
-    model_test.set_epoch_n(en)
-    model_test.set_patience_n(pn)
-    model_test.start_emo_testing(trial_n = tn)
+
     
-def emotion_label_test(avoid_list: list[str], epoch_n: int, patience_n: int, trial_n: int, dir_name: str, model: tmodels, n_batch_size: int, treaded_status: bool):
+def emotion_label_test(avoid_list: list[str], epoch_n: int, patience_n: int, trial_n: int, dir_name: str, model: tmodels, n_batch_size: int, threaded_status: bool):
     combo_list = []
     for k in range(8, len(EMOTION_LABELS) + 1):
         combo_list.extend(list(combinations(EMOTION_LABELS, k)))
@@ -72,21 +73,24 @@ def emotion_label_test(avoid_list: list[str], epoch_n: int, patience_n: int, tri
         DATASET_PATH = ROOT_DIR / "datasets" / "categories" / "emotion_combinations" / "norm" / f"data_n_1_{set_name}.xlsx"
         OPTUNA_DB_NAME = f"optuna_emotion_simple"
 
-        pdata = load_data('e', DATASET_PATH, enable_threads=treaded_status, batch_size=n_batch_size)
+        pdata = load_data('e', DATASET_PATH, enable_threads=threaded_status, batch_size=n_batch_size)
         emotest = test_gen(dir_name, OPTUNA_DB_NAME, model, n_batch_size, pdata, f"_{set_name}")
         test_run(emotest, epoch_n, patience_n, trial_n)
 
         width = shutil.get_terminal_size(fallback=(140, 1)).columns
         print(('=' * width + '\n') * 5)
 
-def all_emotion_label_test(avoid_list: list[str], epoch_n: int, patience_n: int, trial_n: int, n_batch_size: int, treaded_status: bool):
+
+def all_emotion_label_test(avoid_list: list[str], epoch_n: int, patience_n: int, trial_n: int, n_batch_size: int, threaded_status: bool):
     for dir_name, model in [("CNN", tmodels.CNNNetwork), ("FNN", tmodels.FNNModel), ("RNN", tmodels.RNNModel), ("GRU", tmodels.GRUModel), ("LSTM", tmodels.LSTMModel), ("Attention", tmodels.AttentionModel), ("YamNet", tmodels.YamNetHeadModel)]:
-        emotion_label_test(avoid_list, epoch_n, patience_n, trial_n, dir_name, model, n_batch_size, treaded_status)
+        emotion_label_test(avoid_list, epoch_n, patience_n, trial_n, dir_name, model, n_batch_size, threaded_status)
+
 
 def batch_test(epoch_n: int, patience_n: int, trial_n: int, n_batch_size: int, db_path: Path, db_name: str, threaded_status: bool):
-    tests = preprocess('e', n_batch_size, db_path, db_name, threaded_status)
+    tests = multi_preprocess('e', n_batch_size, db_path, db_name, threaded_status)
     for t in tests:
         test_run(t, epoch_n, patience_n, trial_n)
+
 
 def all_batch_tests(batch_configs: list[tuple[int, int, int, int]], db_path: Path, db_name: str, threaded_status: bool):
     """
@@ -95,9 +99,59 @@ def all_batch_tests(batch_configs: list[tuple[int, int, int, int]], db_path: Pat
     for bs, en, pn, tn in batch_configs:
         batch_test(en, pn, tn, bs, db_path, db_name, threaded_status)
 
+
 def all_batch_emotion_label_tests(avoid_list: list[str], batch_configs: list[tuple[int, int, int, int]], threaded_status: bool):
     """
     batch_configs: list of (batch_size, epoch_n, patience_n, trial_n)
     """
     for bs, en, pn, tn in batch_configs:
         all_emotion_label_test(avoid_list, en, pn, tn, bs, threaded_status)
+
+
+def run_training(model_type: tmodels, 
+                 test_type: Literal['emotion', 'emo', 'e', 'intensity', 'inten' , 'i'], 
+                 n_batch_size: int, 
+                 db_path: Path, 
+                 threaded_status: bool, 
+                 epoch_n: int, 
+                 optimizer_type: pt.optim.Adam | pt.optim.AdamW, 
+                 hidden_dim: int, 
+                 dropout_p: float, 
+                 label_smoothing: float,
+                 lr: float,
+                 weight_decay: float, 
+                 early_stop: bool | None = None,
+                 early_stop_patience: int | None = None,
+                 hard_early_stop: bool | None = None,
+                 hard_early_stop_loss_lim: float | None = None,
+                 hard_early_stop_epoch_lim: int | None = None,
+                 grad_clip_norm = None, 
+                ) -> ToneAITrainingResults:
+    
+    pdata = load_data(test_type, db_path, enable_threads = threaded_status, batch_size = n_batch_size)
+
+    labels_used = EMOTION_LABELS if test_type in  ['e' , 'emotion'] else INTENSITY_LABELS 
+    model = model_type(label_num=len(labels_used), hidden_dim=hidden_dim, dropout_p=dropout_p).to(pdata.device)
+    loss_fn = pt.nn.CrossEntropyLoss(label_smoothing=label_smoothing)
+    optimizer = optimizer_type(model.parameters(), lr=lr, weight_decay=weight_decay)
+        
+    train_header(pdata.train_dataloader, pdata.val_dataloader, pdata.test_dataloader, early_stop_patience)
+    return train(
+        model,
+        pdata.device,
+        pdata.train_dataloader,
+        pdata.val_dataloader,
+        pdata.test_dataloader,
+        loss_fn,
+        optimizer,
+        epoch_n,
+        metric_loader = pdata.metrics,
+        batch_size = pdata.batch_size,
+        early_stop = early_stop,
+        early_stop_patience = early_stop_patience,
+        hard_early_stop = hard_early_stop,
+        hard_early_stop_loss_lim = hard_early_stop_loss_lim,
+        hard_early_stop_epoch_lim = hard_early_stop_epoch_lim,
+        grad_clip_norm = grad_clip_norm,
+        return_model = True
+    )

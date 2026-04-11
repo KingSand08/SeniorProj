@@ -16,6 +16,6 @@ all_batch_tests(
     ],
     # db_path = ROOT_DIR / "datasets" / "categories" / "emotion_combinations" / "norm" / "data_n_1_neu-joy-tru-fea-sur-sad-dis-ang.xlsx",
     db_path = ROOT_DIR / "datasets" / "categories" / "data_n_1.xlsx",
-    db_name = "optina_emotion_simple",
+    db_name = "optuna_emotion_simple",
     threaded_status = False,
 )

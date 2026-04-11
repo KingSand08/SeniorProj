@@ -348,10 +348,11 @@ class ToneAIOptunaTest:
         
         # opt_name = trial.suggest_categorical("optimizer", ["Adam", "AdamW", "SGD"]) # REMOVE SGD FOR NOW
         opt_name = trial.suggest_categorical("optimizer", ["Adam", "AdamW"])
-        if opt_name == "SGD":
-            momentum = trial.suggest_float("momentum", 0.0, 0.95)
-            optimizer = optim.SGD(model.parameters(), lr=lr, momentum=momentum, weight_decay=weight_decay)
-        elif opt_name == "AdamW":
+        # if opt_name == "SGD":
+        #     momentum = trial.suggest_float("momentum", 0.0, 0.95)
+        #     optimizer = optim.SGD(model.parameters(), lr=lr, momentum=momentum, weight_decay=weight_decay)
+        # elif opt_name == "AdamW":
+        if opt_name == "AdamW":
             optimizer = optim.AdamW(model.parameters(), lr=lr, weight_decay=weight_decay)
         else:
             optimizer = optim.Adam(model.parameters(), lr=lr, weight_decay=weight_decay)
