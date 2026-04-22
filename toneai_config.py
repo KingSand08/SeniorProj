@@ -1,6 +1,10 @@
 """This module is for containing all of the project constants"""
-import os
 from pathlib import Path
+import random
+import numpy as np
+import torch as pt
+
+
 EMOTION_LABELS = ["Neutral", "Joy", "Trust", "Fear", "Surprise", "Sadness", "Disgust", "Anger", "Anticipation"]
 INTENSITY_LABELS = ["INeutral", "I1", "I2", "I3"]
 
@@ -40,3 +44,12 @@ EPOCHS=100
 MAX_EPOCHS=200
 
 OPTIMIZE_EPOCHES = 100
+
+SEED = 42
+def seed_everything():
+    random.seed(SEED)
+    np.random.seed(SEED)
+    pt.manual_seed(SEED)
+    pt.cuda.manual_seed_all(SEED)
+    pt.backends.cudnn.deterministic = True
+    pt.backends.cudnn.benchmark = False

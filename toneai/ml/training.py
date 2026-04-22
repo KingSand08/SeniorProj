@@ -7,6 +7,7 @@ import optuna
 import torch as pt
 from tqdm.auto import tqdm
 from toneai.ml.metrics import ToneAIMetrics
+from toneai_config import seed_everything
 
 class ToneAITrainingResults():
     def __init__(self, trial_input: dict, best_train_metrics: dict | None, best_val_metrics: dict | None, test_metrics: dict | None, best_model_state_dict: dict | None, fin_epoch: int, model = None):
@@ -230,6 +231,9 @@ def train(
         "state"      :: the best model state, and the epoch that best validation metrics was on.
     
     """
+    # Set randomness
+    seed_everything()
+    
     # Start epoch training/tuning timer
     training_start_time = time.time()    
     # Container for best evaluation metrics

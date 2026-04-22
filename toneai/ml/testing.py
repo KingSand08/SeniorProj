@@ -5,8 +5,8 @@ import logging
 from typing import List, Literal
 import numpy as np
 import optuna
-from torch import optim, nn, manual_seed, cuda
-from toneai_config import EMOTION_LABELS
+from torch import optim, nn
+from toneai_config import EMOTION_LABELS, SEED, seed_everything
 from toneai.ml.loader import ToneAIDataManger
 from toneai.ml.metrics import print_confusion_matrix
 from toneai.ml.training import train, train_header
@@ -316,6 +316,7 @@ class ToneAIOptunaTest:
     
     def emotion_objective(self, trial: optuna.Trial):
         """Default objective function for emotions."""
+        
         if self._trial__epochs == None:
             raise ValueError("[!] The number of _epochs has not been set! Please select a value between [1, inf).")
         elif self._trial__epochs <= 0:
@@ -326,9 +327,7 @@ class ToneAIOptunaTest:
         elif self._stop_patience <= 0:
             raise ValueError("[!] The number of _stop_patience is below the limit of the selectable range [1, inf).")
         
-        manual_seed(42)
-        if self.tdata.device == "cuda":
-            cuda.manual_seed_all(42)
+        seed_everything()
         
         # Suggest values of the hyperparameters using a trial object.
         BASE_LR_MIN = 1e-6
@@ -405,7 +404,7 @@ class ToneAIOptunaTest:
         trial.set_user_attr("test_auroc", summary['test']['auroc'])
         
         # Optuna objectives: (min val_loss, max val_f1)
-        return summary['test']['crossentropy_loss'], summary['test']['f1_score']
+        return summary['val']['crossentropy_loss'], summary['val']['f1_score']
 
     def _create_emotion_study(self):
         """Default emotion creation study. Necessary when changing the db_path and/or emotion study_name."""
@@ -415,7 +414,7 @@ class ToneAIOptunaTest:
             storage=f"sqlite:///{self.db_path.resolve().as_posix()}.db",
             load_if_exists=True,
             directions=["minimize", "maximize"],
-            sampler=optuna.samplers.TPESampler(seed=42),
+            sampler=optuna.samplers.TPESampler(seed=SEED),
             pruner=optuna.pruners.MedianPruner(n_startup_trials=5, n_warmup_steps=2)
         )
     

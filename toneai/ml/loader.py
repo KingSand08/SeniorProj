@@ -15,7 +15,7 @@ import numpy as np
 
 from toneai.ml.dataset import ToneAudioWaveDataset
 from toneai.ml.metrics import ToneAIMetrics, print_split_class_counts
-from toneai_config import AUDIO_FILE_PATH, EMOTION_CACHE_DIR, INTENSITY_CACHE_DIR, SAMPLE_RATE, NUM_SAMPLES, EMOTION_LABELS, INTENSITY_LABELS
+from toneai_config import AUDIO_FILE_PATH, EMOTION_CACHE_DIR, INTENSITY_CACHE_DIR, SAMPLE_RATE, NUM_SAMPLES, EMOTION_LABELS, INTENSITY_LABELS, SEED, seed_everything
 
 
 
@@ -67,7 +67,8 @@ def load_data(type: Literal['emotion', 'emo', 'e', 'intensity', 'inten' , 'i', '
         device='cpu'
     print("Device:", device)
 
-    pt.Generator().manual_seed(42)
+    seed_everything()
+    _g = pt.Generator().manual_seed(SEED)
     
     melspectogram = ta.transforms.MelSpectrogram(
             sample_rate = SAMPLE_RATE,
@@ -97,7 +98,8 @@ def load_data(type: Literal['emotion', 'emo', 'e', 'intensity', 'inten' , 'i', '
         emotion_loader = DataLoader(
             ds_emotion,
             shuffle = False,
-            pin_memory = (device == "cuda")
+            pin_memory = (device == "cuda"),
+            generator=_g,
         )
 
         start_time = time.time()
@@ -112,7 +114,6 @@ def load_data(type: Literal['emotion', 'emo', 'e', 'intensity', 'inten' , 'i', '
         # audio_labels is a pandas DataFrame of one-hot rows
         targets = ds_emotion.audio_labels.to_numpy().argmax(axis=1)
 
-        SEED = 1234
         all_idx = np.arange(len(targets))
 
         # 1) Train (80%) vs Temp (20%), stratified
@@ -145,6 +146,7 @@ def load_data(type: Literal['emotion', 'emo', 'e', 'intensity', 'inten' , 'i', '
             batch_size = batch_size,
             pin_memory=(device == "cuda"),
             shuffle = True,
+            generator=_g,
         )
 
         emotion_val_dataloader = DataLoader(
@@ -152,6 +154,7 @@ def load_data(type: Literal['emotion', 'emo', 'e', 'intensity', 'inten' , 'i', '
             batch_size = batch_size,
             pin_memory=(device == "cuda"),
             shuffle = False,
+            generator=_g,
         )
 
         emotion_test_dataloader = DataLoader(
@@ -159,6 +162,7 @@ def load_data(type: Literal['emotion', 'emo', 'e', 'intensity', 'inten' , 'i', '
             batch_size = batch_size,
             pin_memory=(device == "cuda"),
             shuffle = False,
+            generator=_g,
         )
 
         # Test Training Set
@@ -212,7 +216,8 @@ def load_data(type: Literal['emotion', 'emo', 'e', 'intensity', 'inten' , 'i', '
         intensity_loader = DataLoader(
             ds_intensity,
             shuffle = False,
-            pin_memory = (device == "cuda")
+            pin_memory = (device == "cuda"),
+            generator=_g,
         )
 
         start_time = time.time()
@@ -227,7 +232,6 @@ def load_data(type: Literal['emotion', 'emo', 'e', 'intensity', 'inten' , 'i', '
         # audio_labels is a pandas DataFrame of one-hot rows
         targets = ds_intensity.audio_labels.to_numpy().argmax(axis=1)
 
-        SEED = 1234
         all_idx = np.arange(len(targets))
 
         # 1) Train (80%) vs Temp (20%), stratified
@@ -260,6 +264,7 @@ def load_data(type: Literal['emotion', 'emo', 'e', 'intensity', 'inten' , 'i', '
             batch_size = batch_size,
             pin_memory=(device == "cuda"),
             shuffle = True,
+            generator=_g,
         )
 
         intensity_val_dataloader = DataLoader(
@@ -267,6 +272,7 @@ def load_data(type: Literal['emotion', 'emo', 'e', 'intensity', 'inten' , 'i', '
             batch_size = batch_size,
             pin_memory=(device == "cuda"),
             shuffle = False,
+            generator=_g,
         )
 
         intensity_test_dataloader = DataLoader(
@@ -274,6 +280,7 @@ def load_data(type: Literal['emotion', 'emo', 'e', 'intensity', 'inten' , 'i', '
             batch_size = batch_size,
             pin_memory=(device == "cuda"),
             shuffle = False,
+            generator=_g,
         )
 
         # Test Training Set
