@@ -38,7 +38,24 @@ def multi_preprocess(test_type: Literal['emotion', 'emo', 'e', 'intensity', 'int
     return simple_cnn_test, cnn_test, fnn_test, rnn_test
     # return gru_test, lstm_test, attention_test, yamnet_test
 
-
+def shrink_perturb(state_dict: dict, lamda: float = 0.5, sigma: float = 0.01) -> dict:
+    """Apply shrink-and-perturb to a state dict (Ash & Adams, NeurIPS 2020).
+    
+    Args:
+        state_dict: Model state dict to perturb.
+        lamda: Shrink factor (0 to 1). Lower = more perturbation.
+        sigma: Gaussian noise standard deviation.
+    
+    Returns:
+        Perturbed state dict.
+    """
+    perturbed = {}
+    for name, param in state_dict.items():
+        if 'weight' in name:
+            perturbed[name] = (lamda * param) + pt.normal(0.0, sigma, size=param.shape)
+        else:
+            perturbed[name] = param  # biases unchanged
+    return perturbed
 
 def test_run(model_test: ToneAIOptunaTest, en: int, pn: int, tn: int):
     width = shutil.get_terminal_size(fallback=(140, 1)).columns
@@ -129,6 +146,7 @@ def run_training(model_type: tmodels,
                  hard_early_stop_loss_lim: float | None = None,
                  hard_early_stop_epoch_lim: int | None = None,
                  grad_clip_norm = None, 
+                 initial_state: dict | None = None,
                 ) -> ToneAITrainingResults:
     
     pdata = load_data(test_type, db_path, enable_threads = threaded_status, batch_size = n_batch_size)
@@ -136,6 +154,11 @@ def run_training(model_type: tmodels,
     labels_used = EMOTION_LABELS if test_type in  ['e' , 'emotion'] else INTENSITY_LABELS 
     model = model_type(label_num=len(labels_used), hidden_dim=hidden_dim, dropout_p=dropout_p).to(pdata.device)
     loss_fn = pt.nn.CrossEntropyLoss(label_smoothing=label_smoothing)
+    
+    # Used in warm training
+    if initial_state is not None:
+        model.load_state_dict(initial_state)
+    
     optimizer = optimizer_type(model.parameters(), lr=lr, weight_decay=weight_decay)
         
     train_header(pdata.train_dataloader, pdata.val_dataloader, pdata.test_dataloader, early_stop_patience)
