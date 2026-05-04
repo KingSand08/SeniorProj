@@ -90,21 +90,21 @@ def all_emotion_label_test(avoid_list: list[str], epoch_n: int, patience_n: int,
         emotion_label_test(avoid_list, epoch_n, patience_n, trial_n, dir_name, model, n_batch_size, threaded_status)
 
 
-def batch_test(epoch_n: int, patience_n: int, trial_n: int, n_batch_size: int, db_path: Path, db_name: str, threaded_status: bool):
-    tests = multi_preprocess('e', n_batch_size, db_path, db_name, threaded_status)
+def batch_test(type: Literal['emotion', 'emo', 'e', 'intensity', 'inten' , 'i', 'both', 'b'], epoch_n: int, patience_n: int, trial_n: int, n_batch_size: int, db_path: Path, db_name: str, threaded_status: bool):
+    tests = multi_preprocess(type, n_batch_size, db_path, db_name, threaded_status)
     for t in tests:
         test_run(t, epoch_n, patience_n, trial_n)
 
 
-def all_batch_tests(batch_configs: list[tuple[int, int, int, int]], db_path: Path, db_name: str, threaded_status: bool):
+def all_batch_tests(type: Literal['emotion', 'emo', 'e', 'intensity', 'inten' , 'i', 'both', 'b'], batch_configs: list[tuple[int, int, int, int]], db_path: Path, db_name: str, threaded_status: bool):
     """
     batch_configs: list of (batch_size, epoch_n, patience_n, trial_n)
     """
     for bs, en, pn, tn in batch_configs:
-        batch_test(en, pn, tn, bs, db_path, db_name, threaded_status)
+        batch_test(type, en, pn, tn, bs, db_path, db_name, threaded_status)
 
 
-def all_batch_emotion_label_tests(avoid_list: list[str], batch_configs: list[tuple[int, int, int, int]], threaded_status: bool):
+def all_batch_emotion_label_tests(test_type: Literal['emotion', 'emo', 'e', 'intensity', 'inten' , 'i'], avoid_list: list[str], batch_configs: list[tuple[int, int, int, int]], threaded_status: bool):
     """
     batch_configs: list of (batch_size, epoch_n, patience_n, trial_n)
     """

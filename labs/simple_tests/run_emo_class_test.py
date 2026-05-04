@@ -6,6 +6,8 @@ sys.path.insert(0, str(ROOT_DIR))
 from toneai.ml.run import all_batch_emotion_label_tests
 
 all_batch_emotion_label_tests(
+    type='e',
+    
     # ONLY Testing w/o: Anticipation, Trust, Neutral
     # Avoid emotions already known to be essential to model fitting
     avoid_list     = [
@@ -17,6 +19,7 @@ all_batch_emotion_label_tests(
         "neu-tru-fea-sur-sad-dis-ang-ant",      # joy
         "neu-joy-tru-fea-sur-sad-dis-ang-ant"   # all
         ],
+    
     # epoch_n, patience_n, trial_n, n_batch_size
     batch_configs=[
         # (128, 250,  80, 15),

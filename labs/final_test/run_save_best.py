@@ -23,6 +23,7 @@ for model_type in MODELS:
             try:
                 width = shutil.get_terminal_size(fallback=(140, 1)).columns
                 print('^' * width)
+                print(f"  Test Type:    EMOTION")
                 print(f"  Model:        {model_type.__name__}")
                 print(f"  Batch Size:   {batch_size}  |  Trial: {trial+1}/{trial_n}")
                 print('V' * width)
