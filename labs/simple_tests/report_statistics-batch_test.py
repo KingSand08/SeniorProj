@@ -10,6 +10,7 @@ from toneai.ml.testing import OptunaStats, LabResult
 OPTUNA_DB_NAME = "optuna_emotion_simple"
 
 # Lab Paths
+SIMPLE_CNN_LAB_PATH = ROOT_DIR / "labs" / "SimpleCNN" / "stats"
 CNN_LAB_PATH = ROOT_DIR / "labs" / "CNN" / "stats"
 FNN_LAB_PATH = ROOT_DIR / "labs" / "FNN" / "stats"
 RNN_LAB_PATH = ROOT_DIR / "labs" / "RNN" / "stats"
@@ -22,6 +23,7 @@ def class_test_gen(batch_size: int) -> OptunaStats:
     optuna_study_name = f"n1_b{batch_size}"
     return OptunaStats(
         studies = [
+            LabResult(OPTUNA_DB_NAME, optuna_study_name, f"Simple CNN N=1 B={batch_size} Results", CNN_LAB_PATH),
             LabResult(OPTUNA_DB_NAME, optuna_study_name, f"CNN N=1 B={batch_size} Results", CNN_LAB_PATH),
             LabResult(OPTUNA_DB_NAME, optuna_study_name, f"FNN N=1 B={batch_size} Results", FNN_LAB_PATH),
             LabResult(OPTUNA_DB_NAME, optuna_study_name, f"RNN N=1 B={batch_size} Results", RNN_LAB_PATH),

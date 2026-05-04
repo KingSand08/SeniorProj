@@ -25,15 +25,19 @@ def multi_preprocess(test_type: Literal['emotion', 'emo', 'e', 'intensity', 'int
     pdata = load_data(test_type, db_path, enable_threads = threaded_status, batch_size = n_batch_size)
     
     # Create ToneAI Optuna Test Classes Per Model
+    simple_cnn_test = test_gen("SimpleCNN", db_name, tmodels.SimpleCNNNetwork, n_batch_size, pdata)
     cnn_test = test_gen("CNN", db_name, tmodels.CNNNetwork, n_batch_size, pdata)
     fnn_test = test_gen("FNN", db_name, tmodels.FNNModel, n_batch_size, pdata)
     rnn_test = test_gen("RNN", db_name, tmodels.RNNModel, n_batch_size, pdata)
     gru_test = test_gen("GRU", db_name, tmodels.GRUModel, n_batch_size, pdata)
     lstm_test = test_gen("LSTM", db_name, tmodels.LSTMModel, n_batch_size, pdata)
-    attention_test = test_gen("Attention", db_name, tmodels.AttentionModel, n_batch_size, pdata)
+    # attention_test = test_gen("Attention", db_name, tmodels.AttentionModel, n_batch_size, pdata)
     yamnet_test = test_gen("YamNet", db_name, tmodels.YamNetHeadModel, n_batch_size, pdata)
     
-    return cnn_test, fnn_test, rnn_test, gru_test, lstm_test, attention_test, yamnet_test
+    # return simple_cnn_test, cnn_test, fnn_test, rnn_test, gru_test, lstm_test, attention_test, yamnet_test
+    return simple_cnn_test, cnn_test, fnn_test, rnn_test
+    # return gru_test, lstm_test, attention_test, yamnet_test
+
 
 
 def test_run(model_test: ToneAIOptunaTest, en: int, pn: int, tn: int):
@@ -82,7 +86,7 @@ def emotion_label_test(avoid_list: list[str], epoch_n: int, patience_n: int, tri
 
 
 def all_emotion_label_test(avoid_list: list[str], epoch_n: int, patience_n: int, trial_n: int, n_batch_size: int, threaded_status: bool):
-    for dir_name, model in [("CNN", tmodels.CNNNetwork), ("FNN", tmodels.FNNModel), ("RNN", tmodels.RNNModel), ("GRU", tmodels.GRUModel), ("LSTM", tmodels.LSTMModel), ("Attention", tmodels.AttentionModel), ("YamNet", tmodels.YamNetHeadModel)]:
+    for dir_name, model in [("SimpleCNN", tmodels.SimpleCNNNetwork), ("CNN", tmodels.CNNNetwork), ("FNN", tmodels.FNNModel), ("RNN", tmodels.RNNModel), ("GRU", tmodels.GRUModel), ("LSTM", tmodels.LSTMModel), ("Attention", tmodels.AttentionModel), ("YamNet", tmodels.YamNetHeadModel)]:
         emotion_label_test(avoid_list, epoch_n, patience_n, trial_n, dir_name, model, n_batch_size, threaded_status)
 
 

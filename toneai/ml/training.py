@@ -10,7 +10,7 @@ from toneai.ml.metrics import ToneAIMetrics
 from toneai_config import seed_everything
 
 class ToneAITrainingResults():
-    def __init__(self, trial_input: dict, best_train_metrics: dict | None, best_val_metrics: dict | None, test_metrics: dict | None, best_model_state_dict: dict | None, fin_epoch: int, model = None):
+    def __init__(self, trial_input: dict, best_train_metrics: dict | None, best_val_metrics: dict | None, test_metrics: dict | None,  fin_epoch: int, best_model_state_dict: dict | None = None, model = None):
         self._trial_input = trial_input
         self._best_train_metrics = best_train_metrics
         self._best_val_metrics = best_val_metrics
@@ -184,14 +184,14 @@ def train(
     prof = None, 
     trial_num: int = -1, 
     early_stop: bool = True,
-    early_stop_patience: int = 4, 
+    early_stop_patience: int = 80, 
     early_stop_min_delta: float = 0.0, 
     hard_early_stop: bool = True,
-    hard_early_stop_loss_lim: float = 2.1,
+    hard_early_stop_loss_lim: float = 4.5,
     hard_early_stop_epoch_lim: int = 4,
     grad_clip_norm: float = None,
     return_model: bool = False,
-) -> dict:
+) -> ToneAITrainingResults:
     """Tone AI PyTorch Training Function (Train + Evaluate)
     
     Note:
@@ -355,8 +355,8 @@ def train(
             best_train_metrics,
             best_val_metrics, 
             test_metrics, 
-            best_model_state_dict, 
             best_epoch,
+            best_model_state_dict, 
             model
         )
     else:
@@ -384,7 +384,5 @@ def train(
             best_train_metrics,
             best_val_metrics, 
             test_metrics, 
-            best_model_state_dict, 
             best_epoch,
-            model
         )

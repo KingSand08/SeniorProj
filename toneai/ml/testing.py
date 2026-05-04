@@ -389,7 +389,7 @@ class ToneAIOptunaTest:
 
         # print("+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-")
         # print_confusion_matrix(summary['test']['cm'], EMOTION_LABELS)
-        cm = summary["test"]["cm"]
+        cm = summary.get_test_metrics()["cm"]
 
         # make JSON-serializable
         if hasattr(cm, "detach"):
@@ -398,13 +398,13 @@ class ToneAIOptunaTest:
         print("===================================================================================================")
         
         trial.set_user_attr("test_cm", cm.astype(int).tolist())
-        trial.set_user_attr("test_accuracy", summary['test']['accuracy'])
-        trial.set_user_attr("test_precision", summary['test']['precision'])
-        trial.set_user_attr("test_recall", summary['test']['recall'])
-        trial.set_user_attr("test_auroc", summary['test']['auroc'])
+        trial.set_user_attr("test_accuracy", summary.get_test_metrics()['accuracy'])
+        trial.set_user_attr("test_precision", summary.get_test_metrics()['precision'])
+        trial.set_user_attr("test_recall", summary.get_test_metrics()['recall'])
+        trial.set_user_attr("test_auroc", summary.get_test_metrics()['auroc'])
         
         # Optuna objectives: (min val_loss, max val_f1)
-        return summary['val']['crossentropy_loss'], summary['val']['f1_score']
+        return summary.get_best_val_metrics()['crossentropy_loss'], summary.get_best_val_metrics()['f1_score']
 
     def _create_emotion_study(self):
         """Default emotion creation study. Necessary when changing the db_path and/or emotion study_name."""
