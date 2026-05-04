@@ -111,7 +111,6 @@ def all_batch_emotion_label_tests(avoid_list: list[str], batch_configs: list[tup
     for bs, en, pn, tn in batch_configs:
         all_emotion_label_test(avoid_list, en, pn, tn, bs, threaded_status)
 
-
 def run_training(model_type: tmodels, 
                  test_type: Literal['emotion', 'emo', 'e', 'intensity', 'inten' , 'i'], 
                  n_batch_size: int, 
