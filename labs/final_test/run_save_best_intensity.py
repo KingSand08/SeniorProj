@@ -82,10 +82,10 @@ for model_type, batch_size, n_trials, dataset_suffix, params in BEST_CONFIGS:
                 lr                        = params["lr"],
                 weight_decay              = params["weight_decay"],
                 early_stop                = True,
-                early_stop_patience       = 4,
+                early_stop_patience       = batch_size + 4,
                 hard_early_stop           = True,
-                hard_early_stop_loss_lim  = 2.1,
-                hard_early_stop_epoch_lim = 4,
+                hard_early_stop_loss_lim  = 3.2,
+                hard_early_stop_epoch_lim = 12,
                 initial_state             = warm_state,
             )
 

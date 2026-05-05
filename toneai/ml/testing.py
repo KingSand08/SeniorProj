@@ -6,7 +6,7 @@ from typing import List, Literal
 import numpy as np
 import optuna
 from torch import optim, nn
-from toneai_config import EMOTION_LABELS, SEED, seed_everything
+from toneai_config import EMOTION_LABELS, INTENSITY_LABELS, SEED, seed_everything
 from toneai.ml.loader import ToneAIDataManger
 from toneai.ml.metrics import print_confusion_matrix
 from toneai.ml.training import train, train_header
@@ -49,7 +49,8 @@ class OptunaStats:
     
     """
         
-    def __init__(self, studies: List[LabResult], lab_dir: Path = None, precision:int = 4):
+    def __init__(self, type: Literal['emotion', 'emo', 'e', 'intensity', 'inten' , 'i'], studies: List[LabResult], lab_dir: Path = None, precision:int = 4):
+        self._type = type
         self._studies = studies
         self._lab_dir = lab_dir
         self._precision = precision
@@ -143,8 +144,12 @@ class OptunaStats:
         
         if cm_enabled:
             cm_list = best_f1_trial.user_attrs.get("test_cm")
-            labels = best_f1_trial.user_attrs.get("cm_labels", EMOTION_LABELS)
-        
+            if (self._type in {'emotion', 'emo', 'e'}):
+                labels = best_f1_trial.user_attrs.get("cm_labels", EMOTION_LABELS)
+            elif (self._type in {'intensity', 'inten' , 'i'}):
+                labels = best_f1_trial.user_attrs.get("cm_labels", INTENSITY_LABELS)
+            else:
+                raise TypeError(f"Unsupported type: {self._type}")        
         if test_accuracy is not None:
             print(f"{'Accuracy:':4} {test_accuracy:{precision}},        ")
         if test_precision is not None:
@@ -234,11 +239,11 @@ class OptunaStats:
 class ToneAIOptunaTest:
     """Optuna Test Manager for Tone AI Model Tuning
     
-    Abstracts away managing a new emotion test method.
+    Abstracts away managing a new emotion/intensity test method.
     
     Args:
         - optuna_db_used_path (str): The path of the active optuna databse.
-        - emotion_study_name (str): The name of the active optuna study.
+        - toneai_study_name (str): The name of the active optuna study.
         - preprocessing_data (ToneAIDataManger): ToneAIDataManger object for reffering to preprocessing data.
         - epochs (int): Number of epochs that will be used per trial.
         - stop_patience (int): Patience value that will be used for each trial.
@@ -248,7 +253,7 @@ class ToneAIOptunaTest:
     def __init__(
         self,
         optuna_db_used_path: str,
-        emotion_study_name: str,
+        toneai_study_name: str,
         preprocessing_data: ToneAIDataManger,
         model_type: type[nn.Module],
         epochs: int = None,
@@ -259,9 +264,9 @@ class ToneAIOptunaTest:
         if not self.logger.handlers:
             self.logger.addHandler(logging.StreamHandler(sys.stdout))
         self.db_path = optuna_db_used_path
-        self.e_study_name = emotion_study_name
+        self.e_study_name = toneai_study_name
         self.tdata = preprocessing_data
-        self._create_emotion_study()
+        self._create_toneai_study()
         self._model_type = model_type
         if epochs:
             self._trial__epochs = epochs
@@ -272,6 +277,8 @@ class ToneAIOptunaTest:
         else:
             self._stop_patience = None
         self._grad_clip_norm = grad_clip_norm
+        
+        self._labels_used = EMOTION_LABELS if self.tdata.metrics._num_classes == len(EMOTION_LABELS) else INTENSITY_LABELS
     
     def set_epoch_n(self, epochs: int):
         """Set the new number of epochs that will be used per trial."""
@@ -314,8 +321,8 @@ class ToneAIOptunaTest:
         if self.study:
             return self.study
     
-    def emotion_objective(self, trial: optuna.Trial):
-        """Default objective function for emotions."""
+    def toneai_objective(self, trial: optuna.Trial):
+        """Default objective function for emotions/intensities."""
         
         if self._trial__epochs == None:
             raise ValueError("[!] The number of _epochs has not been set! Please select a value between [1, inf).")
@@ -342,7 +349,7 @@ class ToneAIOptunaTest:
         hidden_dim = trial.suggest_categorical("hidden_dim", [64, 128, 256])
         label_smoothing = trial.suggest_float("label_smoothing", 0.0, 0.1)
 
-        model = self._model_type(label_num=len(EMOTION_LABELS), hidden_dim=hidden_dim, dropout_p=dropout_p).to(self.tdata.device)
+        model = self._model_type(label_num=self.tdata.metrics._num_classes, hidden_dim=hidden_dim, dropout_p=dropout_p).to(self.tdata.device)
         loss_fn_trial = nn.CrossEntropyLoss(label_smoothing=label_smoothing)
         
         # opt_name = trial.suggest_categorical("optimizer", ["Adam", "AdamW", "SGD"]) # REMOVE SGD FOR NOW
@@ -366,7 +373,7 @@ class ToneAIOptunaTest:
             "optimizer": opt_name,
         }
 
-        log_path = f"./training-logs/emotion/test-{trial.number}.log"
+        log_path = f"./training-logs/toneai/test-{trial.number}.log"
         print("===================================================================================================")
         print(f" >> Trial {trial.number}:")
         print("===================================================================================================")
@@ -388,7 +395,7 @@ class ToneAIOptunaTest:
         )
 
         # print("+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-")
-        # print_confusion_matrix(summary['test']['cm'], EMOTION_LABELS)
+        # print_confusion_matrix(summary['test']['cm'])
         cm = summary.get_test_metrics()["cm"]
 
         # make JSON-serializable
@@ -406,8 +413,8 @@ class ToneAIOptunaTest:
         # Optuna objectives: (min val_loss, max val_f1)
         return summary.get_best_val_metrics()['crossentropy_loss'], summary.get_best_val_metrics()['f1_score']
 
-    def _create_emotion_study(self):
-        """Default emotion creation study. Necessary when changing the db_path and/or emotion study_name."""
+    def _create_toneai_study(self):
+        """Default emotion/intensity creation study. Necessary when changing the db_path and/or emotion/intensity study_name."""
         # Study Creation
         self.study = optuna.create_study(
             study_name=self.e_study_name,
@@ -420,4 +427,4 @@ class ToneAIOptunaTest:
     
     def start_emo_testing(self, trial_n: int):
         """Starts the optuna testing in the default objective function."""
-        self.study.optimize(self.emotion_objective, n_trials=trial_n)
+        self.study.optimize(self.toneai_objective, n_trials=trial_n)
