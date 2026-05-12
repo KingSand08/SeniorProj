@@ -240,8 +240,6 @@ def train(
     best_val_metrics = None
     # Container for best evaluation training metrics based on best evaluation metrics
     best_train_metrics = None
-    # Container for storing the last evaluation state for later comparison
-    last_val_state = None
     # Container for storing the best model state
     best_model_state_dict = None
     # For reference, useful for evaluating train tuning efforts
@@ -287,22 +285,27 @@ def train(
         metric_loader.reset()
         
         # Best epoch and early stop handling
-        if (early_stop and (bad_epochs >= early_stop_patience)) or (hard_early_stop and (cur_epoch > hard_early_stop_epoch_lim and val_m['crossentropy_loss'] > hard_early_stop_loss_lim)) or math.isnan(val_m['crossentropy_loss']) :
-            print(f"EARLY STOP ACTIVATED: no val_loss improvement for {early_stop_patience} epochs.")
-            break
-        elif last_val_state is not None and (val_m['crossentropy_loss'] - last_val_state['crossentropy_loss']) > early_stop_min_delta:
+        if best_val_metrics is None:
+            best_val_metrics = val_m
+            best_train_metrics = train_m
+            best_epoch = cur_epoch + 1
+            best_model_state_dict = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
+        elif val_m['crossentropy_loss'] >= best_val_metrics['crossentropy_loss'] - early_stop_min_delta:
             bad_epochs += 1
-        elif best_val_metrics is None or (best_val_metrics['crossentropy_loss'] - val_m['crossentropy_loss']) > early_stop_min_delta:
+        else:
             best_val_metrics = val_m
             best_train_metrics = train_m
             best_epoch = cur_epoch + 1
             best_model_state_dict = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
             bad_epochs = 0
 
+        # then check if we should stop
+        if (early_stop and bad_epochs >= early_stop_patience) or (hard_early_stop and cur_epoch > hard_early_stop_epoch_lim and val_m['crossentropy_loss'] > hard_early_stop_loss_lim) or math.isnan(val_m['crossentropy_loss']):
+            print(f"EARLY STOP ACTIVATED: no val_loss improvement for {early_stop_patience} epochs.")
+            break
+
         if bad_epochs > 0:
             print(f"EARLY STOP COUNTER ({bad_epochs}/{early_stop_patience})")
-        
-        last_val_state = val_m
         
         if batch_size >= 256:
             # Advance the warmup schedule -- during warmup this scales lr up

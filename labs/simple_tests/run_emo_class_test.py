@@ -20,9 +20,9 @@ all_batch_emotion_label_tests(
         "neu-joy-tru-fea-sur-sad-dis-ang-ant"   # all
         ],
     
-    # epoch_n, patience_n, trial_n, n_batch_size
+    # n_batch_size, epoch_n, patience_n, trial_n
     batch_configs=[
-        # (128, 250,  80, 15),
+        (128, 250,  80, 15),
         (75,  125,  40, 15),
         (50,  100,  20, 15),
         (25,  90,   8,  15),

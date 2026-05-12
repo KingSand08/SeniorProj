@@ -16,7 +16,8 @@ def dataset_normalization(
     normalize_mode: Literal[1, 2, 3],
     input_path: str | Path | None = None,
     output_path: str | Path | None = None,
-    emotion_cols: list[str] | None = None,
+    type_cols: list[str] | None = None,
+    type_labels: list[str] | None = EMOTION_LABELS,
     random_state: int = 42,
     verbose: bool = True,
 ) -> dict:    
@@ -61,7 +62,7 @@ def dataset_normalization(
             mode 2: partition add, mode 3: partition combiened).
         - input_path (str | Path): The path the original skewed dataset is loated at.
         - output_path (str | Path): The output path the file will be written to.
-        - emotion_cols (list[str]): The emotions that will be normalized
+        - type_cols (list[str]): The emotions that will be normalized
         - random_state (int): The random state used to randomize larger class audio picks.
         - verbose (bool): Print function details.
 
@@ -92,12 +93,12 @@ def dataset_normalization(
         )
 
     # Emotion labels from config (expected one-hot columns)
-    emotion_cols = list(emotion_cols) if emotion_cols else list(EMOTION_LABELS)
-    missing_emotion_cols = [c for c in emotion_cols if c not in df.columns]
-    if missing_emotion_cols:
+    type_cols = list(type_cols) if type_cols else list(type_labels)
+    missing_type_cols = [c for c in type_cols if c not in df.columns]
+    if missing_type_cols:
         raise ValueError(
             "Missing required emotion columns in Excel sheet: "
-            + ", ".join(missing_emotion_cols)
+            + ", ".join(missing_type_cols)
         )
 
     # Build dataset -> partition map from config
@@ -125,13 +126,13 @@ def dataset_normalization(
         )
 
     # Validate one-hot emotion labeling (exactly 1 active emotion per row)
-    emotion_matrix = df[emotion_cols].fillna(0)
+    emotion_matrix = df[type_cols].fillna(0)
     emotion_active_count = emotion_matrix.sum(axis=1)
     invalid_emotion_rows = int((emotion_active_count != 1).sum())
     if invalid_emotion_rows > 0:
         raise ValueError(
             f"Found {invalid_emotion_rows} row(s) where emotion one-hot labels are invalid "
-            f"(expected exactly one of {emotion_cols} to be 1)."
+            f"(expected exactly one of {type_cols} to be 1)."
         )
 
     df["_emotion"] = emotion_matrix.idxmax(axis=1)
@@ -192,7 +193,7 @@ def dataset_normalization(
         # Require all emotions to exist in both partitions (otherwise one partition min could be 0)
         missing_pairs = []
         for p in ["noise", "voice"]:
-            for e in emotion_cols:
+            for e in type_cols:
                 if e not in partition_emotion_counts.columns or int(partition_emotion_counts.loc[p, e]) == 0:
                     missing_pairs.append(f"({p}, {e})")
 
@@ -202,8 +203,8 @@ def dataset_normalization(
                 "but these combinations are missing: " + ", ".join(missing_pairs)
             )
 
-        noise_min = int(partition_emotion_counts.loc["noise", emotion_cols].min())
-        voice_min = int(partition_emotion_counts.loc["voice", emotion_cols].min())
+        noise_min = int(partition_emotion_counts.loc["noise", type_cols].min())
+        voice_min = int(partition_emotion_counts.loc["voice", type_cols].min())
 
         # Sample each partition/emotion using that partition's own minimum
         noise_df = (
@@ -253,7 +254,7 @@ def dataset_normalization(
 
         missing_pairs = []
         for p in ["noise", "voice"]:
-            for e in emotion_cols:
+            for e in type_cols:
                 if e not in combo_counts.columns or int(combo_counts.loc[p, e]) == 0:
                     missing_pairs.append(f"({p}, {e})")
 
@@ -263,7 +264,7 @@ def dataset_normalization(
                 "but these combos are missing: " + ", ".join(missing_pairs)
             )
 
-        shared_min = int(combo_counts.loc[["noise", "voice"], emotion_cols].min().min())
+        shared_min = int(combo_counts.loc[["noise", "voice"], type_cols].min().min())
 
         normalized_df = (
             df.groupby(["_partition", "_emotion"], group_keys=False)

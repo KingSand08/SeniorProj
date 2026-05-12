@@ -11,6 +11,9 @@ INTENSITY_LABELS = ["INeutral", "I1", "I2", "I3"]
 MIN_EMOTIONS = 4
 CODES = {e: e[:3].lower() for e in EMOTION_LABELS}
 
+MIN_INTENSITIES = 3
+I_CODES = {i: i[:3].lower() for i in INTENSITY_LABELS}
+
 DATASET_PARTITION = {
     "voice": ["CREMA-D", "JL Corpus", "MELD", "RAVDESS", "SAVEE", "TESS"],
     "noise": ["EmoGator", "VIVAE"]
@@ -28,6 +31,7 @@ DATASET_PATH = DATA_PATH / "categories"
 FULL_DATA_PATH = DATA_PATH / "categories" / "data.xlsx"
 EMOTION_CACHE_DIR = LAB_PATH / "cache"/ "waveform_cache" / "emotion"
 INTENSITY_CACHE_DIR = LAB_PATH / "cache"/ "waveform_cache" / "intensity"
+MODELS_DIR = ROOT_DIR / "models"
 
 SAMPLE_RATE = 16000
 LONGEST_VIDEO = 4 # In seconds
@@ -53,3 +57,17 @@ def seed_everything():
     pt.cuda.manual_seed_all(SEED)
     pt.backends.cudnn.deterministic = True
     pt.backends.cudnn.benchmark = False
+
+
+# Reports
+OPTUNA_EMOTION_DB_NAME = "optuna_emotion_simple"
+OPTUNA_INTENSITY_DB_NAME = "optuna_intensity_simple"
+
+SIMPLE_CNN_LAB_PATH = ROOT_DIR / "labs" / "SimpleCNN" / "stats"
+CNN_LAB_PATH = ROOT_DIR / "labs" / "CNN" / "stats"
+FNN_LAB_PATH = ROOT_DIR / "labs" / "FNN" / "stats"
+RNN_LAB_PATH = ROOT_DIR / "labs" / "RNN" / "stats"
+GRU_LAB_PATH = ROOT_DIR / "labs" / "GRU" / "stats"
+LSTM_LAB_PATH = ROOT_DIR / "labs" / "LSTM" / "stats"
+ATTENTION_LAB_PATH = ROOT_DIR / "labs" / "Attention" / "stats"
+YAMNET_LAB_PATH = ROOT_DIR / "labs" / "YamNet" / "stats"

@@ -8,6 +8,7 @@ from toneai.ml.run import all_batch_tests
 all_batch_tests(
     type='e',
     
+    # n_batch_size, epoch_n, patience_n, trial_n
     # Avoid emotions already known to be essential to model fitting
     batch_configs = [
         (128, 250,  80, 20),
