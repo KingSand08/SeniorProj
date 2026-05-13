@@ -32,6 +32,7 @@ Aliases:
     - normalize_soft                -> normalize_s
     - normalize_medium,             -> normalize_m
     - normalize_hard                -> normalize_h
+    - normalize_intensity           -> normalize_i
 
 Usage:
     - python3 cli_interpreter.py load_cremad
@@ -42,6 +43,7 @@ Usage:
     - python3 cli_interpreter.py load_meld
     - python3 cli_interpreter.py combine
     - python3 cli_interpreter.py normalize_s OR normalize_m OR normalize_h
+    - python3 cli_interpreter.py normalize_i (just n1)
 
 Returns:
     - 0 : Success
@@ -73,7 +75,7 @@ from dataset_manager import (
 
 DATASET_DIR = SCRIPT_DIR.resolve().parent / "categories"
 
-def verify_existance(fname:str, alt_dir:str = None):
+def verify_existance(fname:str, alt_dir:str = None) -> bool:
     if alt_dir:
         file_dir = DATASET_DIR/ alt_dir / f'{fname}.xlsx'
     else:
@@ -151,6 +153,10 @@ def main(argv: list[str]) -> int:
             if verify_existance("data_n_1"):
                 return
             dataset_normalization(1)
+        elif cmd in ("normalize_intensity", "normalize_i"):
+            if verify_existance("data_n_i1"):
+                return
+            dataset_normalization(4)
         else:
             print(f"[!] Unknown dataset command: {cmd}")
             print("╰─> Valid: load_cremad (🌿) | load_emogator (🐊) | load_jlcorpus (🤖) | load_ravdess (🗣️) | load_savee (✌️) | load_tess (🌳) | load_meld (🥘) | load_vivae(☕️) | combine (🪡) | normalize_soft/normalize_medium/normalize_hard (🟥🟦🟨🟩)")

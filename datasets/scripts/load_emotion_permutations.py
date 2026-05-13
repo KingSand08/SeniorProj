@@ -23,7 +23,7 @@ from tqdm import tqdm
 project_root = Path(__file__).resolve().parents[2]
 if str(project_root) not in sys.path:
     sys.path.insert(0, str(project_root))
-from toneai_config import EMOTION_LABELS, DATASET_PATH
+from toneai_config import EMOTION_LABELS, DATASET_PATH, MIN_EMOTIONS
 
 CODES = {e: e[:3].lower() for e in EMOTION_LABELS}  # neu joy tru fea sur sad dis ang ant
 
@@ -37,7 +37,6 @@ def main() -> int:
     outdir = DATASET_PATH / "emotion_combinations" / "raw"
     outdir.mkdir(parents=True, exist_ok=True)
 
-    MIN_EMOTIONS = 4
     SKIP_FULL = False  # set True to skip the 9-emotion subset
 
     if not infile.exists():

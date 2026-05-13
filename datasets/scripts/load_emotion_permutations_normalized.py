@@ -98,7 +98,7 @@ def main() -> int:
             NORM_TYPE,
             input_path = indir / f"data_{name}.xlsx",
             output_path = outpath,
-            emotion_cols = included,
+            type_cols = included,
             verbose = False,
         )
         total_written += 1

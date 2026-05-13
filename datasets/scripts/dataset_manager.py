@@ -84,11 +84,14 @@ def load_cremad_dataset():
     
     def path_resolver(file_abspath) -> dict:
         m = parse_file(file_abspath, CREMAD_PAT)
-        return {"found_emotion": m.group('emo').upper(), "found_intensity": m.group('inten').upper()}
-    
+        emo = m.group('emo').upper()
+        inten = m.group('inten').upper()
+        if emo == 'NEU':
+            return {"found_emotion": emo, "found_intensity": "INEUTRAL"}
+        return {"found_emotion": emo, "found_intensity": inten}
+
     dataset_loader("CREMA-D", emotion_mapper, intensity_mapper, path_resolver)
 
-#? def dataset_loader(dataset_name: str, emotion_mapper: dict, intensity_mapper: dict, file_parse_func: function,):
 # EmoGator
 def load_emogator_dataset():
     """Map + Generate EmoGator Dataset Excel File
@@ -117,12 +120,12 @@ def load_emogator_dataset():
             Disgust (Disgust, I1) = Disgust                     (emo id: 10)(toneai map: Disgust)
             Apprehension (Fear, I1) = Distress                  (emo id: 11)(toneai map: Fear)
             Ecstasy (Joy, I3) = Ecstasy                         (emo id: 12)(toneai map: Joy)
-            Joy/Ecstasy = Elation                               (emo id: 13)(toneai map: Joy)
+            Joy/Ecstasy (Joy, I1) = Elation                     (emo id: 13)(toneai map: Joy)
             #! Fear/Disgust = Embarrassment                     (emo id: 14)(toneai map: None)
             Fear (Fear, I2) = Fear                              (emo id: 15)(toneai map: Fear)
             Grief (Sad, I3) = Guilt                             (emo id: 16)(toneai map: Sad)
             Interest (Anticipation, I2) = Interest              (emo id: 17)(toneai map: Anticipation)
-            Neutral = Neutral                                   (emo id: 18)(toneai map: Neutral)
+            Neutral (Neutral, INeutral) = Neutral               (emo id: 18)(toneai map: Neutral)
             Terror (Fear, I3) = Pain                            (emo id: 19)(toneai map: Fear)
             #! Aggressiveness = Pride (annoyance/boredom)       (emo id: 20)(toneai map: None)
             Anticipation (Anticipation, I2) = Realization       (emo id: 21)(toneai map: Anticipation)
@@ -131,8 +134,8 @@ def load_emogator_dataset():
             Sad (Sadness, I2) = Sadness                         (emo id: 24)(toneai map: Sadness)
             Serenity (Joy, I1) = Serenity                       (emo id: 25)(toneai map: Joy)
             #! Remorse = Shame (loathing/grief)                 (emo id: 26)(toneai map: None)
-            Surprise = Surprise (Negative)                      (emo id: 27)(toneai map: Surprise)
-            Surprise = Surprise (Positive)                      (emo id: 28)(toneai map: Surprise)
+            Surprise (Negative, I2) = Surprise                  (emo id: 27)(toneai map: Surprise)
+            Surprise (Negative, I2) = Surprise                  (emo id: 28)(toneai map: Surprise)
             Acceptance (Trust, I1) = Sympathy                   (emo id: 29)(toneai map: Trust)
             Joy (Joy, I3) = Triumph                             (emo id: 30)(toneai map: Joy)
         
@@ -163,13 +166,20 @@ def load_emogator_dataset():
         '20': None, '22': None, '23': None, '26': None,
     }
     
-    intensity_mapper = {'1': 'I1', '2': 'I2', '3': 'I3'}
+    # intensity_mapper = {'1': 'I1', '2': 'I2', '3': 'I3'} # using instance as reference
+    intensity_mapper = {
+        '18': 'INeutral', 
+        '07': 'I1', '07': 'I1', '10': 'I1', '11': 'I1', '13': 'I1', '25': 'I1', '29': 'I1', 
+        '02': 'I2', '03': 'I2', '15': 'I2', '17': 'I2', '21': 'I2', '24': 'I2', '27': 'I2', '28': 'I2', 
+        '01': 'I3', '04': 'I3', '12': 'I3', '16': 'I3', '19': 'I3', '30': 'I3'
+        } # using Tone AI mapping as reference
     
-    EMOGATOR_PAT = re.compile(r'^(?P<id>\d{6})-(?P<emo>\d{2})-(?P<inten>\d)\.wav$', re.I)
+    # EMOGATOR_PAT = re.compile(r'^(?P<id>\d{6})-(?P<emo>\d{2})-(?P<inten>\d)\.wav$', re.I)  # using instance as reference
+    EMOGATOR_PAT = re.compile(r'^(?P<id>\d{6})-(?P<emo>\d{2})-(?P<inten>\d)\.wav$', re.I) # using Tone AI mapping as reference
     
     def path_resolver(file_abspath) -> dict:
         m = parse_file(file_abspath, EMOGATOR_PAT)
-        return {"found_emotion": m.group('emo'), "found_intensity": m.group('inten')}
+        return {"found_emotion": m.group('emo'), "found_intensity": m.group('emo')}
     
     dataset_loader("EmoGator", emotion_mapper, intensity_mapper, path_resolver)
 
@@ -362,13 +372,16 @@ def load_savee_dataset():
         #! None
     }
     
+    intensity_mapper = {'n': 'INeutral'}
+    
     SAVEE_PAT = re.compile(r'^(?P<id>[A-Z]{2})_(?P<emo>[a-z]{1,2})(?P<sentence_num>\d{2})\.(?:wav)$', re.I)
     
     def path_resolver(file_abspath) -> dict:
         m = parse_file(file_abspath, SAVEE_PAT)
-        return {"found_emotion": m.group('emo'), "found_intensity": None}
+        return {"found_emotion": m.group('emo'),  "found_intensity": m.group('emo') if m.group('emo') == 'n' else None}
     
-    dataset_loader("SAVEE", emotion_mapper, None, path_resolver)
+    
+    dataset_loader("SAVEE", emotion_mapper, intensity_mapper, path_resolver)
 
 # TESS
 def load_tess_dataset():
@@ -419,13 +432,15 @@ def load_tess_dataset():
         #! None
     }
     
+    intensity_mapper = {'neutral': 'INeutral'}
+    
     TESS_PAT = re.compile(r'^(?P<speaker>OA|OAF|YAF)_(?P<word>[A-Za-z]+)_(?P<emo>angry|disgust|fear|happy|neutral|sad|ps)\.(?:wav)$', re.I)
     
     def path_resolver(file_abspath) -> dict:
         m = parse_file(file_abspath, TESS_PAT)
-        return {"found_emotion": m.group('emo'), "found_intensity": None}
+        return {"found_emotion": m.group('emo'), "found_intensity": m.group('emo') if m.group('emo') == 'neutral' else None}
     
-    dataset_loader("TESS", emotion_mapper, None, path_resolver)
+    dataset_loader("TESS", emotion_mapper, intensity_mapper, path_resolver)
 
 # MELD
 def load_meld_dataset():
@@ -542,6 +557,8 @@ def load_meld_dataset():
                         "File": rel_file,
                         tone_emo: 1,
                     }
+                    if tone_emo == 'Neutral':
+                        row['INeutral'] = 1
                     rows.append(row)
                     rid += 1
 
@@ -621,6 +638,7 @@ def load_vivae_dataset():
     
     dataset_loader("VIVAE", emotion_mapper, intensity_mapper, path_resolver)
 
+# DATASET COMBINE FUNCTION
 def call_combine_datasets(disunion: set = None, out_name:str = None, out_dir:str = None):
     """The function for calling all the datasets setup in this manager"""
     complete_list = ['CREMA-D', 'EmoGator', 'JL Corpus', 'RAVDESS', 'SAVEE', 'TESS', 'MELD', 'VIVAE']
