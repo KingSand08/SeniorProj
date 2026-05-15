@@ -15,18 +15,54 @@ EMOTION_LABELS = [
     "Surprise", "Sadness", "Disgust", "Anger", "Anticipation",
 ]
 
+# Plutchik petal depth: (primary emotion, intensity) → specific named emotion
+PLUTCHIK_PETAL: dict[tuple[str, str], str] = {
+    ("Joy",          "Low"):    "Serenity",
+    ("Joy",          "Medium"): "Joy",
+    ("Joy",          "High"):   "Ecstasy",
+    ("Trust",        "Low"):    "Acceptance",
+    ("Trust",        "Medium"): "Trust",
+    ("Trust",        "High"):   "Admiration",
+    ("Fear",         "Low"):    "Apprehension",
+    ("Fear",         "Medium"): "Fear",
+    ("Fear",         "High"):   "Terror",
+    ("Surprise",     "Low"):    "Distraction",
+    ("Surprise",     "Medium"): "Surprise",
+    ("Surprise",     "High"):   "Amazement",
+    ("Sadness",      "Low"):    "Pensiveness",
+    ("Sadness",      "Medium"): "Sadness",
+    ("Sadness",      "High"):   "Grief",
+    ("Disgust",      "Low"):    "Boredom",
+    ("Disgust",      "Medium"): "Disgust",
+    ("Disgust",      "High"):   "Loathing",
+    ("Anger",        "Low"):    "Annoyance",
+    ("Anger",        "Medium"): "Anger",
+    ("Anger",        "High"):   "Rage",
+    ("Anticipation", "Low"):    "Interest",
+    ("Anticipation", "Medium"): "Anticipation",
+    ("Anticipation", "High"):   "Vigilance",
+}
+
+
+def resolve_petal(emotion: str, intensity: str) -> str:
+    """Return the Plutchik petal name for a given emotion + intensity pair."""
+    if emotion == "Neutral":
+        return "Neutral"
+    return PLUTCHIK_PETAL.get((emotion, intensity), emotion)
+
 
 @dataclass
 class Prediction:
     """Result returned by any EmotionModel.
 
     Attributes:
-        label                (str):   Winning emotion name (e.g. "Joy").
+        label                (str):   Winning primary emotion (e.g. "Joy").
         index                (int):   Index into EMOTION_LABELS.
         confidence           (float): Softmax probability of the winning class [0, 1].
         scores               (list):  Full softmax distribution over all 9 classes.
         intensity            (str):   Intensity label ("Neutral", "Low", "Medium", "High").
         intensity_confidence (float): Softmax probability of the winning intensity class.
+        petal_emotion        (str):   Resolved Plutchik petal name (e.g. "Ecstasy").
     """
     label: str
     index: int
@@ -34,9 +70,10 @@ class Prediction:
     scores: list[float]
     intensity: str = "—"
     intensity_confidence: float = 0.0
+    petal_emotion: str = "—"
 
     def __str__(self):
-        return f"{self.label} ({self.confidence:.0%}) [{self.intensity}]"
+        return f"{self.petal_emotion} [{self.label} · {self.intensity}] ({self.confidence:.0%})"
 
 
 class EmotionModel(ABC):

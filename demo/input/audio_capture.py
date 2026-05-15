@@ -7,10 +7,11 @@ Each chunk is a numpy float32 array of shape (num_samples,) at SAMPLE_RATE.
 import queue
 import numpy as np
 import sounddevice as sd
+from toneai_config import SECS_CAPTURED
 
 # Must match the model's expected input
 SAMPLE_RATE = 16_000       # Hz
-CHUNK_DURATION = 4         # seconds per inference window
+CHUNK_DURATION = SECS_CAPTURED         # seconds per inference window
 CHUNK_SAMPLES = SAMPLE_RATE * CHUNK_DURATION  # 64 000 samples
 
 
