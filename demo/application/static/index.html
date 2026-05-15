@@ -10,9 +10,9 @@
 
   <div id="status-banner" class="connecting">Connecting…</div>
 
-  <!-- Mic level indicator -->
+  <!-- Mic level indicator + mute button -->
   <div id="mic-widget">
-    <span id="mic-icon">&#127897;</span>
+    <button id="mute-btn" title="Toggle mute">&#127897;</button>
     <div id="mic-track">
       <div id="mic-fill"></div>
     </div>
@@ -20,15 +20,16 @@
   </div>
 
   <main>
+    <!-- Primary emotion — large headline -->
     <h1 id="emotion-label">—</h1>
-    <p  id="confidence">Waiting for audio…</p>
 
-    <div id="intensity-display">
-      <span id="intensity-label">—</span>
-      <span id="intensity-badge">intensity</span>
-    </div>
+    <!-- Plutchik petal name — resolved from emotion + intensity -->
+    <p id="petal-label">Waiting for audio…</p>
 
-    <!-- Plutchik bar — one segment per emotion -->
+    <!-- Confidence + intensity -->
+    <p id="confidence"></p>
+
+    <!-- Plutchik score bars — one per primary emotion -->
     <div id="score-bars">
       <div class="bar-row" id="bar-Neutral">
         <span class="bar-name">Neutral</span>
@@ -81,7 +82,18 @@
   <script>
     const statusBanner = document.getElementById("status-banner");
     const emotionLabel = document.getElementById("emotion-label");
+    const petalLabel   = document.getElementById("petal-label");
     const confidenceEl = document.getElementById("confidence");
+    const muteBtn      = document.getElementById("mute-btn");
+    const micLabel     = document.getElementById("mic-label");
+
+    let muted = false;
+    muteBtn.addEventListener("click", () => {
+      muted = !muted;
+      muteBtn.textContent    = muted ? "🔇" : "🎙️";
+      muteBtn.classList.toggle("muted", muted);
+      micLabel.textContent   = muted ? "muted" : "listening";
+    });
 
     function connect() {
       const ws = new WebSocket(`ws://${location.host}/ws`);
@@ -89,14 +101,10 @@
       ws.onopen = () => {
         statusBanner.textContent = "Live";
         statusBanner.className   = "live";
-        // Send periodic pings to keep the connection alive
         setInterval(() => ws.readyState === WebSocket.OPEN && ws.send("ping"), 5000);
       };
 
-      ws.onmessage = (event) => {
-        const data = JSON.parse(event.data);
-        applyPrediction(data);
-      };
+      ws.onmessage = (event) => { if (!muted) applyPrediction(JSON.parse(event.data)); };
 
       ws.onclose = () => {
         statusBanner.textContent = "Reconnecting…";
@@ -105,25 +113,28 @@
       };
     }
 
-    function applyPrediction({ label, confidence, intensity, intensity_confidence, scores }) {
-      // Background color
+    function applyPrediction({ label, confidence, intensity, intensity_confidence, petal_emotion, scores }) {
       document.body.className = `emotion-${label.toLowerCase()}`;
 
-      // Main display
+      // Primary emotion — large
       emotionLabel.textContent = label;
-      confidenceEl.textContent = `${confidence}% confidence`;
 
-      // Intensity display
-      const intensityLabel = document.getElementById("intensity-label");
-      const intensityBadge = document.getElementById("intensity-badge");
-      if (intensity && intensity !== "—") {
-        intensityLabel.textContent = intensity;
-        intensityBadge.textContent = `${intensity_confidence}% intensity`;
+      // Plutchik petal name — subtitle
+      if (petal_emotion && petal_emotion !== "—") {
+        petalLabel.textContent = intensity && intensity !== "—"
+          ? `${petal_emotion} · ${intensity}`
+          : petal_emotion;
+      } else {
+        petalLabel.textContent = "";
       }
+
+      confidenceEl.textContent = intensity && intensity !== "—"
+        ? `${confidence}% emotion · ${intensity_confidence}% intensity`
+        : `${confidence}% confidence`;
 
       // Score bars
       for (const [emotion, pct] of Object.entries(scores)) {
-        const row  = document.getElementById(`bar-${emotion}`);
+        const row = document.getElementById(`bar-${emotion}`);
         if (!row) continue;
         row.querySelector(".bar-fill").style.width = `${pct}%`;
         row.querySelector(".bar-pct").textContent  = `${pct}%`;
@@ -134,9 +145,7 @@
     connect();
 
     // ── Mic level meter (Web Audio API) ──────────────────────────────
-    const micFill  = document.getElementById("mic-fill");
-    const micLabel = document.getElementById("mic-label");
-    let   animFrame;
+    const micFill = document.getElementById("mic-fill");
 
     async function startMicMeter() {
       try {
@@ -151,17 +160,19 @@
         micLabel.textContent = "listening";
 
         function tick() {
-          analyser.getByteFrequencyData(buf);
-          // RMS of frequency bins as a 0-100 level
-          const rms   = Math.sqrt(buf.reduce((s, v) => s + v * v, 0) / buf.length);
-          const level = Math.min(100, (rms / 128) * 100 * 2.5);
-          micFill.style.width = `${level}%`;
-          // Color: green → yellow → red
-          micFill.style.background =
-            level < 40 ? "rgba(0,200,80,0.8)"  :
-            level < 75 ? "rgba(255,200,0,0.8)" :
-                         "rgba(220,50,50,0.8)";
-          animFrame = requestAnimationFrame(tick);
+          if (muted) {
+            micFill.style.width = "0%";
+          } else {
+            analyser.getByteFrequencyData(buf);
+            const rms   = Math.sqrt(buf.reduce((s, v) => s + v * v, 0) / buf.length);
+            const level = Math.min(100, (rms / 128) * 100 * 2.5);
+            micFill.style.width = `${level}%`;
+            micFill.style.background =
+              level < 40 ? "rgba(0,200,80,0.8)"  :
+              level < 75 ? "rgba(255,200,0,0.8)" :
+                           "rgba(220,50,50,0.8)";
+          }
+          requestAnimationFrame(tick);
         }
         tick();
       } catch (e) {

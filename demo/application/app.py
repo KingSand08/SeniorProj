@@ -51,6 +51,7 @@ class _DemoServer:
             "confidence":           round(prediction.confidence * 100),
             "intensity":            prediction.intensity,
             "intensity_confidence": round(prediction.intensity_confidence * 100),
+            "petal_emotion":        prediction.petal_emotion,
             "scores": {
                 label: round(score * 100)
                 for label, score in zip(EMOTION_LABELS, prediction.scores)

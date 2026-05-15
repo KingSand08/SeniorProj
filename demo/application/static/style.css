@@ -40,7 +40,18 @@ body.emotion-anticipation { background-color: #FFA726; color: #1a1a1a; }
   letter-spacing: 0.04em;
 }
 
-#mic-icon { font-size: 1rem; }
+#mute-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 0;
+  line-height: 1;
+  opacity: 0.9;
+  transition: opacity 0.2s, transform 0.15s;
+}
+#mute-btn:hover    { opacity: 1; transform: scale(1.15); }
+#mute-btn.muted    { opacity: 0.5; }
 
 #mic-track {
   width: 120px;
@@ -80,11 +91,12 @@ main {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.35rem;
   width: 100%;
   max-width: 480px;
 }
 
+/* Primary emotion — large headline (restored) */
 #emotion-label {
   font-size: clamp(3rem, 12vw, 6rem);
   font-weight: 700;
@@ -92,29 +104,19 @@ main {
   line-height: 1;
 }
 
+/* Plutchik petal name · intensity — subtitle */
+#petal-label {
+  font-size: 1.25rem;
+  font-weight: 500;
+  opacity: 0.85;
+  letter-spacing: 0.01em;
+}
+
 #confidence {
-  font-size: 1.1rem;
-  opacity: 0.75;
-}
-
-/* ── Intensity display ───────────────────────────────────────────── */
-#intensity-display {
-  display: flex;
-  align-items: baseline;
-  gap: 0.6rem;
-  margin-bottom: 1.5rem;
-}
-
-#intensity-label {
-  font-size: 1.6rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-}
-
-#intensity-badge {
-  font-size: 0.8rem;
-  opacity: 0.65;
+  font-size: 0.85rem;
+  opacity: 0.6;
   font-variant-numeric: tabular-nums;
+  margin-bottom: 1.5rem;
 }
 
 /* ── Score bars ──────────────────────────────────────────────────── */
@@ -130,7 +132,7 @@ main {
   grid-template-columns: 6rem 1fr 2.5rem;
   align-items: center;
   gap: 0.5rem;
-  opacity: 0.55;
+  opacity: 0.45;
   transition: opacity 0.3s;
 }
 .bar-row.active { opacity: 1; }

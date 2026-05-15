@@ -7,7 +7,7 @@ a Prediction; it never touches audio preprocessing or model internals.
 
 from typing import Optional
 import numpy as np
-from .base import EmotionModel, Prediction
+from .base import EmotionModel, Prediction, resolve_petal
 from .lstm_intensity import LSTMIntensityModel
 from ..input.audio_processor import AudioProcessor
 
@@ -49,4 +49,5 @@ class Predictor:
             prediction.intensity = label
             prediction.intensity_confidence = conf
 
+        prediction.petal_emotion = resolve_petal(prediction.label, prediction.intensity)
         return prediction
