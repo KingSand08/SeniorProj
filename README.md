@@ -115,7 +115,66 @@ class_test_stats.print_all(title="",) # For ALL scores
 ```
 
 ### 5. Using a Model
-*This is currently under development and will be expanded upon later...*
+ToneAI includes a real-time demo that runs a trained emotion and intensity model against live microphone input and displays predictions in a browser.
+
+#### Demo Requirements
+The demo requires the following additional libraries (install into your virtual environment):
+```bash
+pip install fastapi "uvicorn[standard]" sounddevice
+```
+Microphone access must also be granted to your terminal application via **System Settings → Privacy & Security → Microphone**.
+
+#### Demo Structure
+The demo is located in `./demo/` and is split into three layers:
+
+```
+demo/
+├── input/            # Mic capture and audio preprocessing (MelSpectrogram)
+├── model/            # Model wrappers and predictor
+│   ├── cnn_emotion.py       # CNN emotion classifier (9 Plutchik classes)
+│   ├── lstm_intensity.py    # Bidirectional LSTM intensity classifier (4 levels)
+│   └── predictor.py         # Combines both models into one prediction
+├── application/      # FastAPI server + browser frontend
+│   └── static/       # HTML/CSS frontend (WebSocket-driven)
+└── Model_files/      # Trained model weights (.pt)
+    ├── emo-cnnnetwork-b50-no_neutral.pt
+    └── inten-lstmmodel-b1.pt
+```
+
+#### Running the Demo
+From the root of the repository, run:
+```bash
+.venv/bin/python -m demo
+```
+Then open **http://127.0.0.1:8000** in a browser. The page will display:
+- The predicted **emotion** (e.g. Joy, Anger, Sadness) with a Plutchik color background
+- The predicted **intensity** level (Neutral, Low, Medium, High)
+- A live **microphone level bar** showing audio input activity
+- Per-class confidence scores for all 9 emotion classes
+
+To run on a different port:
+```bash
+.venv/bin/python -m demo --port 8080
+```
+
+To run with a mock model (no trained weights required, useful for UI testing):
+```bash
+.venv/bin/python -m demo --mock
+```
+
+#### Swapping in a New Model
+The demo is model-agnostic. To use a different trained model, subclass `EmotionModel` from `demo/model/base.py`, implement the `forward()` method, and pass an instance to the `Predictor` in `demo/__main__.py`:
+```python
+from demo.model.base import EmotionModel
+import torch
+
+class MyModel(EmotionModel):
+    def forward(self, waveform: torch.Tensor) -> torch.Tensor:
+        # waveform shape: (1, n_mels=64, time_frames)
+        ...
+
+predictor = Predictor(model=MyModel(), processor=processor, intensity_model=intensity_model)
+```
 ## (Optional) Modifications
 ### Config
 Feel free to change any of the values here for modifying structure of all tests if that is the desired intention. This is located in the `./toneai_config.py` file.
