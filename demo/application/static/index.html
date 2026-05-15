@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ToneAI — Emotion Recognition</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body class="emotion-neutral">
+
+  <div id="status-banner" class="connecting">Connecting…</div>
+
+  <!-- Mic level indicator -->
+  <div id="mic-widget">
+    <span id="mic-icon">&#127897;</span>
+    <div id="mic-track">
+      <div id="mic-fill"></div>
+    </div>
+    <span id="mic-label">mic off</span>
+  </div>
+
+  <main>
+    <h1 id="emotion-label">—</h1>
+    <p  id="confidence">Waiting for audio…</p>
+
+    <div id="intensity-display">
+      <span id="intensity-label">—</span>
+      <span id="intensity-badge">intensity</span>
+    </div>
+
+    <!-- Plutchik bar — one segment per emotion -->
+    <div id="score-bars">
+      <div class="bar-row" id="bar-Neutral">
+        <span class="bar-name">Neutral</span>
+        <div class="bar-track"><div class="bar-fill"></div></div>
+        <span class="bar-pct">0%</span>
+      </div>
+      <div class="bar-row" id="bar-Joy">
+        <span class="bar-name">Joy</span>
+        <div class="bar-track"><div class="bar-fill"></div></div>
+        <span class="bar-pct">0%</span>
+      </div>
+      <div class="bar-row" id="bar-Trust">
+        <span class="bar-name">Trust</span>
+        <div class="bar-track"><div class="bar-fill"></div></div>
+        <span class="bar-pct">0%</span>
+      </div>
+      <div class="bar-row" id="bar-Fear">
+        <span class="bar-name">Fear</span>
+        <div class="bar-track"><div class="bar-fill"></div></div>
+        <span class="bar-pct">0%</span>
+      </div>
+      <div class="bar-row" id="bar-Surprise">
+        <span class="bar-name">Surprise</span>
+        <div class="bar-track"><div class="bar-fill"></div></div>
+        <span class="bar-pct">0%</span>
+      </div>
+      <div class="bar-row" id="bar-Sadness">
+        <span class="bar-name">Sadness</span>
+        <div class="bar-track"><div class="bar-fill"></div></div>
+        <span class="bar-pct">0%</span>
+      </div>
+      <div class="bar-row" id="bar-Disgust">
+        <span class="bar-name">Disgust</span>
+        <div class="bar-track"><div class="bar-fill"></div></div>
+        <span class="bar-pct">0%</span>
+      </div>
+      <div class="bar-row" id="bar-Anger">
+        <span class="bar-name">Anger</span>
+        <div class="bar-track"><div class="bar-fill"></div></div>
+        <span class="bar-pct">0%</span>
+      </div>
+      <div class="bar-row" id="bar-Anticipation">
+        <span class="bar-name">Anticipation</span>
+        <div class="bar-track"><div class="bar-fill"></div></div>
+        <span class="bar-pct">0%</span>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const statusBanner = document.getElementById("status-banner");
+    const emotionLabel = document.getElementById("emotion-label");
+    const confidenceEl = document.getElementById("confidence");
+
+    function connect() {
+      const ws = new WebSocket(`ws://${location.host}/ws`);
+
+      ws.onopen = () => {
+        statusBanner.textContent = "Live";
+        statusBanner.className   = "live";
+        // Send periodic pings to keep the connection alive
+        setInterval(() => ws.readyState === WebSocket.OPEN && ws.send("ping"), 5000);
+      };
+
+      ws.onmessage = (event) => {
+        const data = JSON.parse(event.data);
+        applyPrediction(data);
+      };
+
+      ws.onclose = () => {
+        statusBanner.textContent = "Reconnecting…";
+        statusBanner.className   = "connecting";
+        setTimeout(connect, 2000);
+      };
+    }
+
+    function applyPrediction({ label, confidence, intensity, intensity_confidence, scores }) {
+      // Background color
+      document.body.className = `emotion-${label.toLowerCase()}`;
+
+      // Main display
+      emotionLabel.textContent = label;
+      confidenceEl.textContent = `${confidence}% confidence`;
+
+      // Intensity display
+      const intensityLabel = document.getElementById("intensity-label");
+      const intensityBadge = document.getElementById("intensity-badge");
+      if (intensity && intensity !== "—") {
+        intensityLabel.textContent = intensity;
+        intensityBadge.textContent = `${intensity_confidence}% intensity`;
+      }
+
+      // Score bars
+      for (const [emotion, pct] of Object.entries(scores)) {
+        const row  = document.getElementById(`bar-${emotion}`);
+        if (!row) continue;
+        row.querySelector(".bar-fill").style.width = `${pct}%`;
+        row.querySelector(".bar-pct").textContent  = `${pct}%`;
+        row.classList.toggle("active", emotion === label);
+      }
+    }
+
+    connect();
+
+    // ── Mic level meter (Web Audio API) ──────────────────────────────
+    const micFill  = document.getElementById("mic-fill");
+    const micLabel = document.getElementById("mic-label");
+    let   animFrame;
+
+    async function startMicMeter() {
+      try {
+        const stream   = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+        const ctx      = new AudioContext();
+        const source   = ctx.createMediaStreamSource(stream);
+        const analyser = ctx.createAnalyser();
+        analyser.fftSize = 256;
+        source.connect(analyser);
+
+        const buf = new Uint8Array(analyser.frequencyBinCount);
+        micLabel.textContent = "listening";
+
+        function tick() {
+          analyser.getByteFrequencyData(buf);
+          // RMS of frequency bins as a 0-100 level
+          const rms   = Math.sqrt(buf.reduce((s, v) => s + v * v, 0) / buf.length);
+          const level = Math.min(100, (rms / 128) * 100 * 2.5);
+          micFill.style.width = `${level}%`;
+          // Color: green → yellow → red
+          micFill.style.background =
+            level < 40 ? "rgba(0,200,80,0.8)"  :
+            level < 75 ? "rgba(255,200,0,0.8)" :
+                         "rgba(220,50,50,0.8)";
+          animFrame = requestAnimationFrame(tick);
+        }
+        tick();
+      } catch (e) {
+        micLabel.textContent = "no mic";
+        console.warn("Mic access denied:", e);
+      }
+    }
+
+    startMicMeter();
+  </script>
+</body>
+</html>
