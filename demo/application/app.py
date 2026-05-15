@@ -1,7 +1,7 @@
 """ToneAI demo application server.
 
-Serves the frontend and streams real-time emotion predictions to the
-browser over WebSocket.
+Serves the frontend and streams real-time emotion + intensity predictions
+to the browser over WebSocket.
 
 Architecture:
     Audio thread  →  asyncio.Queue  →  WebSocket broadcaster  →  Browser
@@ -9,10 +9,8 @@ Architecture:
 
 Usage:
     from demo.application import run
-    from demo.model import MockEmotionModel
-
-    run(model=MockEmotionModel())          # uses mock model
-    run(model=MyTrainedModel(), port=8000) # uses real model
+    from demo.model.predictor import Predictor
+    run(predictor=predictor)
 """
 
 import asyncio
@@ -27,8 +25,7 @@ from fastapi.responses import HTMLResponse
 import uvicorn
 
 from ..input.audio_capture import AudioCapture
-from ..input.audio_processor import AudioProcessor
-from ..model.base import EmotionModel, EMOTION_LABELS, Prediction
+from ..model.base import EMOTION_LABELS, Prediction
 from ..model.predictor import Predictor
 
 STATIC_DIR = pathlib.Path(__file__).parent / "static"
@@ -41,10 +38,6 @@ class _DemoServer:
         self.clients: list[WebSocket] = []
         self.queue: asyncio.Queue[Prediction] = asyncio.Queue()
 
-    # ------------------------------------------------------------------
-    # WebSocket client management
-    # ------------------------------------------------------------------
-
     async def connect(self, ws: WebSocket):
         await ws.accept()
         self.clients.append(ws)
@@ -54,8 +47,10 @@ class _DemoServer:
 
     async def broadcast(self, prediction: Prediction):
         payload = json.dumps({
-            "label":      prediction.label,
-            "confidence": round(prediction.confidence * 100),
+            "label":                prediction.label,
+            "confidence":           round(prediction.confidence * 100),
+            "intensity":            prediction.intensity,
+            "intensity_confidence": round(prediction.intensity_confidence * 100),
             "scores": {
                 label: round(score * 100)
                 for label, score in zip(EMOTION_LABELS, prediction.scores)
@@ -70,41 +65,24 @@ class _DemoServer:
         for client in dead:
             self.clients.remove(client)
 
-    # ------------------------------------------------------------------
-    # Async broadcast loop (runs as a FastAPI background task)
-    # ------------------------------------------------------------------
-
     async def broadcast_loop(self):
         while True:
             prediction = await self.queue.get()
             await self.broadcast(prediction)
-
-    # ------------------------------------------------------------------
-    # Audio pipeline (runs in a daemon thread)
-    # ------------------------------------------------------------------
 
     def start_audio_thread(self, predictor: Predictor, loop: asyncio.AbstractEventLoop):
         def _run():
             with AudioCapture() as capture:
                 for chunk in capture:
                     prediction = predictor.run(chunk)
-                    asyncio.run_coroutine_threadsafe(
-                        self.queue.put(prediction), loop
-                    )
+                    asyncio.run_coroutine_threadsafe(self.queue.put(prediction), loop)
 
-        thread = threading.Thread(target=_run, daemon=True)
-        thread.start()
+        threading.Thread(target=_run, daemon=True).start()
 
 
-def create_app(model: EmotionModel) -> FastAPI:
-    """Build and return the FastAPI application.
-
-    Args:
-        model: Any EmotionModel subclass. Swap this out when the real
-               trained model is ready.
-    """
+def create_app(predictor: Predictor) -> FastAPI:
+    """Build and return the FastAPI application."""
     server = _DemoServer()
-    predictor = Predictor(model=model, processor=AudioProcessor())
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
@@ -125,22 +103,15 @@ def create_app(model: EmotionModel) -> FastAPI:
         await server.connect(ws)
         try:
             while True:
-                await ws.receive_text()   # keep-alive ping from client
+                await ws.receive_text()
         except WebSocketDisconnect:
             server.disconnect(ws)
 
     app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
-
     return app
 
 
-def run(model: EmotionModel, host: str = "127.0.0.1", port: int = 8000):
-    """Start the ToneAI demo server.
-
-    Args:
-        model: EmotionModel instance to use for inference.
-        host:  Bind address. Default: localhost only.
-        port:  HTTP port. Default: 8000.
-    """
-    app = create_app(model)
+def run(predictor: Predictor, host: str = "127.0.0.1", port: int = 8000):
+    """Start the ToneAI demo server."""
+    app = create_app(predictor)
     uvicorn.run(app, host=host, port=port)

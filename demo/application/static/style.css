@@ -95,7 +95,26 @@ main {
 #confidence {
   font-size: 1.1rem;
   opacity: 0.75;
-  margin-bottom: 2rem;
+}
+
+/* ── Intensity display ───────────────────────────────────────────── */
+#intensity-display {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+}
+
+#intensity-label {
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+#intensity-badge {
+  font-size: 0.8rem;
+  opacity: 0.65;
+  font-variant-numeric: tabular-nums;
 }
 
 /* ── Score bars ──────────────────────────────────────────────────── */

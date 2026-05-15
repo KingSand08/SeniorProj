@@ -23,6 +23,11 @@
     <h1 id="emotion-label">—</h1>
     <p  id="confidence">Waiting for audio…</p>
 
+    <div id="intensity-display">
+      <span id="intensity-label">—</span>
+      <span id="intensity-badge">intensity</span>
+    </div>
+
     <!-- Plutchik bar — one segment per emotion -->
     <div id="score-bars">
       <div class="bar-row" id="bar-Neutral">
@@ -100,13 +105,21 @@
       };
     }
 
-    function applyPrediction({ label, confidence, scores }) {
+    function applyPrediction({ label, confidence, intensity, intensity_confidence, scores }) {
       // Background color
       document.body.className = `emotion-${label.toLowerCase()}`;
 
       // Main display
       emotionLabel.textContent = label;
       confidenceEl.textContent = `${confidence}% confidence`;
+
+      // Intensity display
+      const intensityLabel = document.getElementById("intensity-label");
+      const intensityBadge = document.getElementById("intensity-badge");
+      if (intensity && intensity !== "—") {
+        intensityLabel.textContent = intensity;
+        intensityBadge.textContent = `${intensity_confidence}% intensity`;
+      }
 
       // Score bars
       for (const [emotion, pct] of Object.entries(scores)) {

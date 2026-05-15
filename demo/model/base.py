@@ -21,18 +21,22 @@ class Prediction:
     """Result returned by any EmotionModel.
 
     Attributes:
-        label     (str):   Winning emotion name (e.g. "Joy").
-        index     (int):   Index into EMOTION_LABELS.
-        confidence(float): Softmax probability of the winning class [0, 1].
-        scores    (list):  Full softmax distribution over all 9 classes.
+        label                (str):   Winning emotion name (e.g. "Joy").
+        index                (int):   Index into EMOTION_LABELS.
+        confidence           (float): Softmax probability of the winning class [0, 1].
+        scores               (list):  Full softmax distribution over all 9 classes.
+        intensity            (str):   Intensity label ("Neutral", "Low", "Medium", "High").
+        intensity_confidence (float): Softmax probability of the winning intensity class.
     """
     label: str
     index: int
     confidence: float
     scores: list[float]
+    intensity: str = "—"
+    intensity_confidence: float = 0.0
 
     def __str__(self):
-        return f"{self.label} ({self.confidence:.0%})"
+        return f"{self.label} ({self.confidence:.0%}) [{self.intensity}]"
 
 
 class EmotionModel(ABC):
