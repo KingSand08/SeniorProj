@@ -88,13 +88,51 @@
     const micLabel     = document.getElementById("mic-label");
 
     let muted = false;
+
     muteBtn.addEventListener("click", () => {
       muted = !muted;
-      muteBtn.textContent    = muted ? "🔇" : "🎙️";
+      muteBtn.textContent = muted ? "🔇" : "🎙️";
       muteBtn.classList.toggle("muted", muted);
-      micLabel.textContent   = muted ? "muted" : "listening";
-    });
+      micLabel.textContent = muted ? "muted" : "listening";
 
+      if (muted) {
+        showMuted();
+      } else {
+        showNeutral("Listening...");
+      }
+    });
+    
+    function resetBars() {
+      for (const row of document.querySelectorAll(".bar-row")) {
+        row.classList.remove("active");
+        row.querySelector(".bar-fill").style.width = "0%";
+        row.querySelector(".bar-pct").textContent = "0%";
+      }
+    }
+
+    function showMuted() {
+    document.body.className = "emotion-neutral";
+    emotionLabel.textContent = "—";
+    petalLabel.textContent = "Muted";
+    confidenceEl.textContent = "";
+    resetBars();
+    }
+
+    function showNeutral(message = "No sound detected") {
+    document.body.className = "emotion-neutral";
+    emotionLabel.textContent = "Neutral";
+    petalLabel.textContent = message;
+    confidenceEl.textContent = "";
+    resetBars();
+
+    const neutralRow = document.getElementById("bar-Neutral");
+    if (neutralRow) {
+      neutralRow.classList.add("active");
+      neutralRow.querySelector(".bar-fill").style.width = "100%";
+      neutralRow.querySelector(".bar-pct").textContent = "100%";
+    }
+    }
+    
     function connect() {
       const ws = new WebSocket(`ws://${location.host}/ws`);
 

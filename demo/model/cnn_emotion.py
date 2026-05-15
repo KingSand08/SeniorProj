@@ -4,8 +4,9 @@ import pathlib
 import torch
 import torch.nn as nn
 from .base import EmotionModel
+from toneai_config import EMOTION_MODEL_USED
 
-MODEL_PATH = pathlib.Path(__file__).parent.parent / "Model_files" / "emo-cnnnetwork-b50-no_neutral.pt"
+MODEL_PATH = EMOTION_MODEL_USED
 
 
 class _CNNNetwork(nn.Module):

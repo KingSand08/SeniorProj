@@ -3,8 +3,9 @@
 import pathlib
 import torch
 import torch.nn as nn
+from toneai_config import INTENSITY_MODEL_USED
 
-MODEL_PATH = pathlib.Path(__file__).parent.parent / "Model_files" / "inten-lstmmodel-b1.pt"
+MODEL_PATH = INTENSITY_MODEL_USED
 
 INTENSITY_LABELS = ["Neutral", "Low", "Medium", "High"]
 
